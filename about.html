@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about Softina Ventures, our purpose and values.">
+    <title>About Us | Softina Ventures</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+    <div class="container">
+        <span data-i18n="welcome">Welcome to Softina Ventures</span>
+        <span data-i18n="topValues">Quality • Trust • Excellence</span>
+    </div>
+</div>
+
+<header class="header">
+    <div class="container navbar">
+
+        <a href="index.html" class="brand">
+            <span class="brand-icon">S</span>
+            <span><strong>SOFTINA</strong><small>VENTURES</small></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Toggle navigation" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav id="mainNav">
+            <a href="index.html" data-i18n="home">Home</a>
+            <a href="about.html" class="active" data-i18n="about">About Us</a>
+            <a href="products.html" data-i18n="products">Products</a>
+            <a href="services.html" data-i18n="services">Services</a>
+            <a href="contact.html" data-i18n="contact">Contact</a>
+            <a href="track-order.html" data-i18n="trackOrder">Track Order</a>
+            <a href="cart.html" data-i18n="shoppingCart">Shopping Cart</a>
+            <a href="account.html" data-i18n="myAccount">My Account</a>
+        </nav>
+
+        <div class="language-switcher" aria-label="Select language">
+            <button type="button" data-language="ha">HA</button>
+            <span>|</span>
+            <button type="button" data-language="en">EN</button>
+        </div>
+
+        <a href="cart.html" class="nav-btn">
+            <span data-i18n="cart">Cart</span>
+            (<span id="cart-count">0</span>)
+        </a>
+
+    </div>
+</header>
+
+<main>
+
+    <section class="page-hero">
+        <div class="container">
+            <span class="eyebrow" data-i18n="aboutEyebrow">GET TO KNOW US</span>
+
+            <h1 data-i18n="aboutPageTitle">About Softina Ventures</h1>
+
+            <p data-i18n="aboutPageText">Our identity, our values and our commitment to our customers.</p>
+
+            <div class="breadcrumbs">
+                <a href="index.html" data-i18n="home">Home</a> /
+                <span data-i18n="about">About Us</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container about-grid">
+
+            <div class="about-photo">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=85" alt="Fresh products">
+            </div>
+
+            <div class="about-text">
+                <span class="eyebrow" data-i18n="whoWeAre">WHO WE ARE</span>
+
+                <h2 data-i18n="aboutIntroTitle">Introducing Softina Ventures</h2>
+
+                <p data-i18n="aboutIntroText">
+                    Softina Ventures is a business focused on products and services. Our website is designed to make it easier for customers to discover our offerings and connect with our business.
+                </p>
+
+                <p data-i18n="aboutCommitmentText">
+                    We aim to build lasting customer relationships through quality, professionalism, integrity and dependable service.
+                </p>
+
+                <a href="products.html" class="btn btn-primary" data-i18n="exploreProducts">
+                    Explore Our Products →
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOUNDER PROFILE -->
+<section class="founder-section">
+    <div class="founder-container">
+
+        <div class="founder-heading">
+            <span>FOUNDER & LEADERSHIP</span>
+            <h2>Meet the Founder of Softina Ventures</h2>
+        </div>
+
+        <div class="founder-content">
+
+            <div class="founder-info">
+                <h3>Muhammad Sidi Ibrahim</h3>
+                <h4>“Likitan Softina”</h4>
+
+                <p class="founder-qualification">
+                    BSc Herbal Medicine – First Class Upper
+                </p>
+
+                <p>
+                    Muhammad Sidi Ibrahim is the founder of Softina Ventures.
+                    He is a Herbal Medicine graduate with a strong interest
+                    in natural health, herbal medicine education, research,
+                    and responsible wellness practices.
+                </p>
+
+                <p>
+                    Through Softina Ventures, he aims to promote informed
+                    health decisions, quality natural products, professional
+                    consultation, and public awareness about responsible
+                    healthcare practices.
+                </p>
+            </div>
+
+            <div class="founder-vision">
+                <h3>Our Vision</h3>
+                <p>
+                    To become a trusted name in natural health, herbal
+                    medicine education, and wellness services by promoting
+                    quality, integrity, knowledge, and responsible practices.
+                </p>
+
+                <h3>Our Mission</h3>
+                <p>
+                    To provide accessible health education, quality natural
+                    products, and professional services while encouraging
+                    informed choices and responsible approaches to wellness.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+.founder-section {
+    padding: 75px 6%;
+    background: #f7faf8;
+}
+
+.founder-container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.founder-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.founder-heading span {
+    color: #087443;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.founder-heading h2 {
+    color: #10251b;
+    font-size: 30px;
+    margin-top: 12px;
+}
+
+.founder-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.founder-info,
+.founder-vision {
+    background: #fff;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.founder-info h3,
+.founder-vision h3 {
+    color: #087443;
+    margin-bottom: 12px;
+}
+
+.founder-info h4 {
+    color: #53665b;
+    margin-bottom: 15px;
+}
+
+.founder-qualification {
+    font-weight: 700;
+    color: #087443;
+}
+
+.founder-info p,
+.founder-vision p {
+    color: #5c6b62;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 768px) {
+    .founder-content {
+        grid-template-columns: 1fr;
+    }
+
+    .founder-heading h2 {
+        font-size: 24px;
+    }
+}
+</style>
+
+
+    <section class="values-section section">
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="eyebrow" data-i18n="valuesEyebrow">WHAT GUIDES US</span>
+
+                <h2 data-i18n="coreValuesTitle">Our Core Values</h2>
+
+                <p data-i18n="coreValuesText">
+                    The principles that guide the way we serve our customers.
+                </p>
+            </div>
+
+            <div class="value-grid">
+
+                <article class="value-card">
+                    <div>◆</div>
+                    <h3 data-i18n="valueQuality">Quality</h3>
+                    <p data-i18n="valueQualityText">
+                        We aim to offer products and services that meet appropriate quality expectations.
+                    </p>
+                </article>
+
+                <article class="value-card">
+                    <div>🤝</div>
+                    <h3 data-i18n="valueIntegrity">Integrity</h3>
+                    <p data-i18n="valueIntegrityText">
+                        We value honesty, transparency and responsible business practices.
+                    </p>
+                </article>
+
+                <article class="value-card">
+                    <div>♡</div>
+                    <h3 data-i18n="valueCare">Customer Care</h3>
+                    <p data-i18n="valueCareText">
+                        We aim to make customer needs and satisfaction central to our work.
+                    </p>
+                </article>
+
+                <article class="value-card">
+                    <div>↗</div>
+                    <h3 data-i18n="valueGrowth">Growth</h3>
+                    <p data-i18n="valueGrowthText">
+                        We are committed to learning, improving and developing our business.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container cta-inner">
+
+            <div>
+                <span class="eyebrow" data-i18n="connectEyebrow">CONNECT WITH US</span>
+
+                <h2 data-i18n="aboutCtaTitle">We Look Forward to Serving You.</h2>
+
+                <p data-i18n="aboutCtaText">
+                    Discover our products or get in touch with our team.
+                </p>
+            </div>
+
+            <a href="contact.html" class="btn btn-light" data-i18n="contactUs">
+                Contact Us →
+            </a>
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+
+    <div class="container footer-grid">
+
+        <div>
+            <a href="index.html" class="brand footer-brand">
+                <span class="brand-icon">S</span>
+                <span><strong>SOFTINA</strong><small>VENTURES</small></span>
+            </a>
+
+            <p data-i18n="footerDescription">
+                Quality products and trusted services for everyday needs.
+            </p>
+        </div>
+
+        <div>
+            <h3 data-i18n="quickLinks">Quick Links</h3>
+            <a href="index.html" data-i18n="home">Home</a>
+            <a href="about.html" data-i18n="about">About Us</a>
+            <a href="products.html" data-i18n="products">Products</a>
+            <a href="services.html" data-i18n="services">Services</a>
+            <a href="contact.html" data-i18n="contact">Contact</a>
+        </div>
+
+        <div>
+            <h3 data-i18n="customerSupport">Customer Support</h3>
+            <a href="contact.html" data-i18n="contactUs">Contact Us</a>
+            <a href="track-order.html" data-i18n="trackOrder">Track Order</a>
+            <a href="cart.html" data-i18n="shoppingCart">Shopping Cart</a>
+        </div>
+
+        <div>
+            <h3 data-i18n="myAccount">My Account</h3>
+            <a href="account.html" data-i18n="accountDashboard">Account Dashboard</a>
+            <a href="login.html" data-i18n="login">Login</a>
+            <a href="register.html" data-i18n="register">Create Account</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container">
+            © <span class="current-year"></span> Softina Ventures.
+            <span data-i18n="rightsReserved">All Rights Reserved.</span>
+        </div>
+    </div>
+
+</footer>
+
+<script src="assets/js/translations.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/cart.js"></script>
+
+</body>
+</html>

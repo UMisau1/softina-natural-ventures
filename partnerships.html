@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore international partnerships, wholesale distribution and business cooperation opportunities with Softina Ventures.">
+
+    <title>Partnerships | Softina Ventures</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        .partnership-hero {
+            padding: 100px 6%;
+            background: linear-gradient(135deg, #073d29, #087443);
+            color: #fff;
+            text-align: center;
+        }
+
+        .partnership-hero .hero-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .partnership-hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .partnership-hero p {
+            max-width: 720px;
+            margin: auto;
+            font-size: 1.08rem;
+            line-height: 1.8;
+            color: #e5f3eb;
+        }
+
+        .partnership-section {
+            padding: 75px 6%;
+        }
+
+        .partnership-container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .partnership-heading {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 45px;
+        }
+
+        .partnership-heading span {
+            display: inline-block;
+            color: #087443;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .partnership-heading h2 {
+            color: #10251b;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 15px;
+        }
+
+        .partnership-heading p {
+            color: #66756c;
+            line-height: 1.8;
+        }
+
+        .partnership-intro {
+            background: #f7faf8;
+        }
+
+        .partnership-intro-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .partnership-intro-text h2 {
+            color: #10251b;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .partnership-intro-text p {
+            color: #66756c;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        .partnership-highlight {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #087443;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+        }
+
+        .partnership-highlight h3 {
+            color: #087443;
+            margin-bottom: 15px;
+        }
+
+        .partnership-highlight p {
+            color: #66756c;
+            line-height: 1.8;
+        }
+
+        .partner-card {
+            background: #fff;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+            border: 1px solid #e8eee9;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .partner-card h3 {
+            color: #10251b;
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+
+        .partner-location {
+            color: #087443;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .partner-card p {
+            color: #66756c;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .partnership-services {
+            background: #f7faf8;
+        }
+
+        .partnership-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .partnership-item {
+            background: #fff;
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid #e7eee8;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .partnership-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.07);
+        }
+
+        .partnership-item .item-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            background: #e8f5ed;
+            color: #087443;
+            border-radius: 50%;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .partnership-item h3 {
+            color: #10251b;
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+
+        .partnership-item p {
+            color: #66756c;
+            line-height: 1.8;
+        }
+
+        .acceptance-section {
+            background: #fff;
+        }
+
+        .acceptance-box {
+            max-width: 900px;
+            margin: auto;
+            padding: 35px;
+            background: #f7faf8;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .acceptance-box h2 {
+            color: #10251b;
+            margin-bottom: 15px;
+        }
+
+        .acceptance-box p {
+            color: #66756c;
+            line-height: 1.9;
+        }
+
+        .partnership-cta {
+            padding: 75px 6%;
+            background: linear-gradient(135deg, #073d29, #087443);
+            text-align: center;
+            color: #fff;
+        }
+
+        .partnership-cta .cta-content {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .partnership-cta h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 18px;
+        }
+
+        .partnership-cta p {
+            color: #e5f3eb;
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        .partnership-cta .cta-button {
+            display: inline-block;
+            padding: 14px 30px;
+            background: #fff;
+            color: #087443;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s ease;
+        }
+
+        .partnership-cta .cta-button:hover {
+            background: #e8f5ed;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .partnership-hero {
+                padding: 75px 6%;
+            }
+
+            .partnership-section {
+                padding: 55px 6%;
+            }
+
+            .partnership-intro-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .partnership-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .partner-card,
+            .acceptance-box {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <div class="container">
+        <p>Softina Ventures | Amana • Gaskiya • Inganci</p>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="container navbar">
+
+        <a href="index.html" class="brand">
+            <span>Softina</span> Ventures
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-menu" id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="products.html">Products</a>
+            <a href="services.html">Services</a>
+            <a href="contact.html">Contact</a>
+
+            <div class="language-switcher">
+                <button type="button" data-language="ha">HA</button>
+                <button type="button" data-language="en">EN</button>
+            </div>
+
+            <a href="contact.html" class="nav-btn">Get in Touch</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="partnership-hero">
+    <div class="hero-content">
+
+        <h1>International Partnerships & Distribution</h1>
+
+        <p>
+            Building trusted business relationships, expanding
+            distribution opportunities and creating sustainable
+            partnerships in the natural health and wellness sector.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- INTRODUCTION -->
+<section class="partnership-section partnership-intro">
+    <div class="partnership-container">
+
+        <div class="partnership-intro-grid">
+
+            <div class="partnership-intro-text">
+
+                <h2>Growing Through Strategic Partnerships</h2>
+
+                <p>
+                    At Softina Ventures, we believe that meaningful
+                    partnerships create opportunities for growth,
+                    innovation and wider access to quality products.
+                </p>
+
+                <p>
+                    Our international cooperation approach focuses
+                    on building reliable relationships with businesses,
+                    manufacturers, suppliers and distribution partners.
+                </p>
+
+                <p>
+                    We welcome opportunities that support responsible
+                    business development and long-term cooperation
+                    in the natural products sector.
+                </p>
+
+            </div>
+
+            <div class="partnership-highlight">
+
+                <h3>Our Partnership Approach</h3>
+
+                <p>
+                    We value trust, transparency, mutual respect
+                    and clearly defined business agreements.
+                    Every partnership opportunity is considered
+                    with attention to quality and sustainability.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- INTERNATIONAL PARTNER -->
+<section class="partnership-section">
+    <div class="partnership-container">
+
+        <div class="partnership-heading">
+
+            <span>International Cooperation</span>
+
+            <h2>Our International Partner</h2>
+
+            <p>
+                Developing business relationships that connect
+                opportunities across international markets.
+            </p>
+
+        </div>
+
+        <div class="partner-card">
+
+            <h3>El Yasmina Herbs & Spices</h3>
+
+            <div class="partner-location">
+                Beni Suef, Egypt
+            </div>
+
+            <p>
+                Softina Ventures has received a partnership
+                acceptance from El Yasmina Herbs & Spices
+                in Beni Suef, Egypt.
+            </p>
+
+            <p>
+                This cooperation provides a foundation for
+                exploring opportunities in product distribution,
+                wholesale supply and further business development.
+            </p>
+
+            <p>
+                Specific commercial arrangements, responsibilities
+                and operational terms remain subject to mutual
+                agreement between the parties.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PARTNERSHIP OPPORTUNITIES -->
+<section class="partnership-section partnership-services">
+    <div class="partnership-container">
+
+        <div class="partnership-heading">
+
+            <span>Business Opportunities</span>
+
+            <h2>Areas of Cooperation</h2>
+
+            <p>
+                Our partnership interests include the following
+                areas of business cooperation and development.
+            </p>
+
+        </div>
+
+        <div class="partnership-grid">
+
+            <div class="partnership-item">
+                <span class="item-number">01</span>
+
+                <h3>Distribution & Wholesale</h3>
+
+                <p>
+                    Exploring wholesale supply and distribution
+                    opportunities for suitable products across
+                    relevant markets.
+                </p>
+            </div>
+
+            <div class="partnership-item">
+                <span class="item-number">02</span>
+
+                <h3>Softina Private Label</h3>
+
+                <p>
+                    Exploring private-label opportunities and
+                    product branding arrangements in line with
+                    agreed quality and business requirements.
+                </p>
+            </div>
+
+            <div class="partnership-item">
+                <span class="item-number">03</span>
+
+                <h3>Market Development</h3>
+
+                <p>
+                    Identifying market opportunities, developing
+                    business relationships and supporting
+                    responsible market expansion.
+                </p>
+            </div>
+
+            <div class="partnership-item">
+                <span class="item-number">04</span>
+
+                <h3>Business Cooperation</h3>
+
+                <p>
+                    Building mutually beneficial relationships
+                    with suppliers, manufacturers, distributors
+                    and other potential business partners.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PARTNERSHIP ACCEPTANCE -->
+<section class="partnership-section acceptance-section">
+    <div class="partnership-container">
+
+        <div class="acceptance-box">
+
+            <h2>Partnership Recognition</h2>
+
+            <p>
+                Softina Ventures has received a Partnership
+                Acceptance Letter from El Yasmina Herbs & Spices.
+                This represents an important step in our
+                international business cooperation efforts.
+            </p>
+
+            <p>
+                Further details and formal commercial arrangements
+                are subject to agreement between the parties.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- OFFICIAL PARTNERSHIP DOCUMENTS -->
+<section class="official-partnership">
+    <div class="official-partnership-container">
+
+        <div class="official-heading">
+            <span>OFFICIAL DOCUMENTATION</span>
+            <h2>Our Partnership Recognition</h2>
+            <p>
+                A formal partnership between Softina Ventures, Nigeria,
+                and El Yasmina Herbs & Spices, Egypt.
+            </p>
+        </div>
+
+        <div class="partnership-logos">
+
+            <div class="partnership-logo-card">
+                <img src="images/softina-ventures-logo.png"
+                     alt="Softina Ventures Logo">
+                <h3>Softina Ventures</h3>
+                <p>Nigeria</p>
+            </div>
+
+            <div class="partnership-divider">&</div>
+
+            <div class="partnership-logo-card">
+                <img src="images/el-yasmina-logo.png"
+                     alt="El Yasmina Herbs and Spices Logo">
+                <h3>El Yasmina Herbs & Spices</h3>
+                <p>Beni Suef, Egypt</p>
+            </div>
+
+        </div>
+
+        <div class="acceptance-letter">
+
+            <div class="letter-heading">
+                <h3>Partnership Acceptance Letter</h3>
+                <p>Reference: EY-SNV/2026/011</p>
+                <p>Date: 22 November 2026</p>
+            </div>
+
+            <a href="images/partnership-acceptance-letter.jpg"
+               target="_blank"
+               rel="noopener noreferrer">
+                <img src="images/partnership-acceptance-letter.jpg"
+                     alt="Official Partnership Acceptance Letter from El Yasmina Herbs and Spices">
+            </a>
+
+            <a class="letter-button"
+               href="images/partnership-acceptance-letter.jpg"
+               target="_blank"
+               rel="noopener noreferrer">
+                View Official Acceptance Letter
+            </a>
+
+        </div>
+
+    </div>
+</section>
+<!-- END OFFICIAL PARTNERSHIP DOCUMENTS -->
+ 
+<!-- CALL TO ACTION -->
+<section class="partnership-cta">
+    <div class="cta-content">
+
+        <h2>Let's Build a Successful Partnership</h2>
+
+        <p>
+            Are you a supplier, distributor, manufacturer
+            or business organisation interested in working
+            with Softina Ventures? We welcome genuine
+            business cooperation enquiries.
+        </p>
+
+        <a href="contact.html" class="cta-button">
+            Contact Softina Ventures
+        </a>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-column">
+                <h3>Softina Ventures</h3>
+
+                <p>
+                    Amana • Gaskiya • Inganci.
+                    Promoting knowledge, quality and responsible
+                    business in natural health and wellness.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="products.html">Products</a>
+                <a href="services.html">Services</a>
+                <a href="partnerships.html">Partnerships</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Customer Support</h3>
+
+                <a href="contact.html">Contact Us</a>
+                <a href="account.html">My Account</a>
+                <a href="track-order.html">Track Order</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Our Values</h3>
+
+                <p>Trust</p>
+                <p>Research</p>
+                <p>Professionalism</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; <span class="current-year"></span>
+                Softina Ventures. All Rights Reserved.
+            </p>
+        </div>
+
+    </div>
+</footer>
+
+
+<script src="assets/js/translations.js"></script>
+<script src="assets/js/main.js"></script>
+
+</body>
+</html>

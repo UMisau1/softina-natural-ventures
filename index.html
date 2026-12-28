@@ -1,3123 +1,754 @@
+
 <!DOCTYPE html>
-<html lang="ha">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Softina Natural Ventures | Kwararrun Masana Maganin Gargajiya</title>
-
-  <meta name="description"
-        content="Softina Natural Ventures - Bincike, consultation, natural cosmetics, supplements, herbal medicine, diet & lifestyle, natural oils, spices da Softina Academy of Herbal Medicine.">
-
-  <meta name="keywords"
-        content="Softina Natural Ventures, Likitan Softina, Herbal Medicine, Natural Products, Supplements, Natural Cosmetics, Nigeria">
-
-  <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    :root {
-      --primary: #087443;
-      --primary-dark: #04532f;
-      --secondary: #d8a927;
-      --light: #f6fbf7;
-      --dark: #10251b;
-      --white: #fff;
-      --text: #425047;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--text);
-      background: var(--white);
-      line-height: 1.7;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    .container {
-      width: 90%;
-      max-width: 1200px;
-      margin: auto;
-    }
-
-    /* TOP BAR */
-    .topbar {
-      background: var(--dark);
-      color: white;
-      padding: 9px 0;
-      font-size: 14px;
-    }
-
-    .topbar-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
-
-    .topbar i {
-      color: var(--secondary);
-      margin-right: 5px;
-    }
-
-    /* NAVBAR */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 999;
-      background: white;
-      box-shadow: 0 3px 18px rgba(0,0,0,.08);
-    }
-
-    nav {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      color: var(--primary);
-      font-size: 19px;
-    }
-
-    .logo-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: white;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 22px;
-    }
-
-    .logo span {
-      display: block;
-      color: var(--secondary);
-      font-size: 11px;
-      letter-spacing: 1px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--dark);
-      transition: .3s;
-    }
-
-    .nav-links a:hover {
-      color: var(--primary);
-    }
-
-    .nav-btn {
-      background: var(--primary);
-      color: white !important;
-      padding: 10px 17px;
-      border-radius: 30px;
-    }
-
-    .menu-btn {
-      display: none;
-      font-size: 25px;
-      cursor: pointer;
-      color: var(--primary);
-    }
-
-    /* HERO */
-    .hero {
-      min-height: 650px;
-      display: flex;
-      align-items: center;
-      background:
-        linear-gradient(90deg, rgba(4,45,27,.96), rgba(4,83,47,.82)),
-        url("images/hero.jpg") center/cover no-repeat;
-      color: white;
-    }
-
-    .hero-content {
-      max-width: 760px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 7px 16px;
-      border: 1px solid rgba(255,255,255,.35);
-      border-radius: 30px;
-      margin-bottom: 20px;
-      color: #ffe49a;
-      font-weight: bold;
-    }
-
-    .hero h1 {
-      font-size: clamp(38px, 6vw, 68px);
-      line-height: 1.08;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 span {
-      color: #f2cf58;
-    }
-
-    .hero p {
-      font-size: 18px;
-      max-width: 700px;
-      color: #edf8f1;
-      margin-bottom: 30px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 13px 22px;
-      border-radius: 30px;
-      font-weight: bold;
-      border: none;
-      cursor: pointer;
-      transition: .3s;
-    }
-
-    .btn-primary {
-      background: var(--secondary);
-      color: var(--dark);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-3px);
-    }
-
-    .btn-outline {
-      border: 1px solid white;
-      color: white;
-    }
-
-    .btn-outline:hover {
-      background: white;
-      color: var(--primary);
-    }
-
-    /* STATS */
-    .stats {
-      background: var(--primary);
-      color: white;
-      padding: 35px 0;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      text-align: center;
-    }
-
-    .stat h2 {
-      font-size: 35px;
-      color: #f3d25b;
-    }
-
-    .stat p {
-      font-size: 14px;
-    }
-
-    /* SECTIONS */
-    section {
-      padding: 90px 0;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 760px;
-      margin: 0 auto 50px;
-    }
-
-    .section-header .mini-title {
-      color: var(--primary);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-size: 13px;
-    }
-
-    .section-header h2 {
-      font-size: clamp(30px, 4vw, 44px);
-      color: var(--dark);
-      margin: 8px 0 15px;
-    }
-
-    .section-header p {
-      color: #66736b;
-    }
-
-    /* ABOUT */
-    .about {
-      background: var(--light);
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 50px;
-      align-items: center;
-    }
-
-    .doctor-card {
-      background: white;
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 15px 40px rgba(0,0,0,.1);
-    }
-
-    .doctor-image {
-      height: 430px;
-      background:
-        linear-gradient(rgba(8,116,67,.15),rgba(8,116,67,.15)),
-        url("images/likitan-softina.jpg") center/cover no-repeat;
-    }
-
-
-    .doctor-image img{width:100%;height:100%;object-fit:cover;}
-
-    .doctor-info {
-      padding: 25px;
-    }
-
-    .doctor-info h3 {
-      color: var(--dark);
-      font-size: 25px;
-    }
-
-    .doctor-info p {
-      color: var(--primary);
-      font-weight: bold;
-    }
-
-    .about-text h3 {
-      font-size: 30px;
-      color: var(--dark);
-      margin-bottom: 15px;
-    }
-
-    .about-text p {
-      margin-bottom: 15px;
-    }
-
-    .qualification {
-      margin-top: 25px;
-      display: grid;
-      gap: 12px;
-    }
-
-    .qualification div {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
-
-    .qualification i {
-      color: var(--primary);
-      margin-top: 5px;
-    }
-
-    /* SERVICES */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .service-card {
-      padding: 30px 24px;
-      border-radius: 18px;
-      border: 1px solid #e4ebe6;
-      background: white;
-      transition: .3s;
-    }
-
-    .service-card:hover {
-      transform: translateY(-7px);
-      box-shadow: 0 15px 35px rgba(0,0,0,.09);
-      border-color: var(--primary);
-    }
-
-    .service-icon {
-      width: 58px;
-      height: 58px;
-      border-radius: 15px;
-      background: #e7f5ed;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      margin-bottom: 18px;
-    }
-
-    .service-card h3 {
-      color: var(--dark);
-      margin-bottom: 9px;
-    }
-
-    /* PRODUCTS */
-    .products {
-      background: var(--light);
-    }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-
-    .product-card {
-      background: white;
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 8px 25px rgba(0,0,0,.07);
-    }
-
-    .product-image {
-      height: 220px;
-      background: #edf4ef center/cover no-repeat;
-    }
-
-    .product-card:nth-child(1) .product-image {
-      background-image: url("images/product-1.jpg");
-    }
-
-    .product-card:nth-child(2) .product-image {
-      background-image: url("images/product-2.jpg");
-    }
-
-    .product-card:nth-child(3) .product-image {
-      background-image: url("images/product-3.jpg");
-    }
-
-    .product-card:nth-child(4) .product-image {
-      background-image: url("images/product-4.jpg");
-    }
-
-    .product-info {
-      padding: 20px;
-    }
-
-    .product-info h3 {
-      color: var(--dark);
-      margin-bottom: 7px;
-    }
-
-    .product-info p {
-      font-size: 14px;
-      margin-bottom: 15px;
-    }
-
-    .order-btn {
-      display: block;
-      text-align: center;
-      background: var(--primary);
-      color: white;
-      padding: 10px;
-      border-radius: 25px;
-      font-weight: bold;
-    }
-
-    /* HOME PRODUCTS SHOWCASE */
-    .products {
-      background: var(--light);
-    }
-
-    .home-products-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 22px;
-    }
-
-    .home-product-card {
-      background: white;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid #e4ebe6;
-      box-shadow: 0 8px 25px rgba(0,0,0,.07);
-      transition: .3s;
-    }
-
-    .home-product-card:hover {
-      transform: translateY(-7px);
-      box-shadow: 0 16px 35px rgba(0,0,0,.11);
-    }
-
-    .home-product-image {
-      position: relative;
-      height: 230px;
-      overflow: hidden;
-      background: #edf4ef;
-    }
-
-    .home-product-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .4s ease;
-    }
-
-    .home-product-card:hover .home-product-image img {
-      transform: scale(1.06);
-    }
-
-    .home-product-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      z-index: 2;
-      padding: 5px 10px;
-      border-radius: 30px;
-      background: var(--secondary);
-      color: var(--dark);
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .home-product-content {
-      padding: 20px;
-    }
-
-    .home-product-category {
-      display: block;
-      color: var(--primary);
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: .6px;
-      margin-bottom: 8px;
-    }
-
-    .home-product-content h3 {
-      color: var(--dark);
-      font-size: 20px;
-      margin-bottom: 8px;
-    }
-
-    .home-product-content p {
-      color: #66736b;
-      font-size: 14px;
-      line-height: 1.6;
-      min-height: 45px;
-      margin-bottom: 18px;
-    }
-
-    .home-product-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 11px 15px;
-      border-radius: 25px;
-      background: var(--primary);
-      color: white;
-      font-size: 13px;
-      font-weight: 800;
-      transition: .3s;
-    }
-
-    .home-product-btn:hover {
-      background: var(--primary-dark);
-    }
-
-    .products-showcase-action {
-      text-align: center;
-      margin-top: 38px;
-    }
-
-    .view-all-products {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 13px 24px;
-      border: 2px solid var(--primary);
-      border-radius: 30px;
-      color: var(--primary);
-      font-weight: 800;
-      transition: .3s;
-    }
-
-    .view-all-products:hover {
-      background: var(--primary);
-      color: white;
-    }
-
-    /* WHY US */
-    .why-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 25px;
-    }
-
-    .why-card {
-      padding: 35px 25px;
-      text-align: center;
-      background: white;
-      border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.06);
-    }
-
-    .why-card i {
-      font-size: 38px;
-      color: var(--primary);
-      margin-bottom: 15px;
-    }
-
-    .why-card h3 {
-      color: var(--dark);
-      margin-bottom: 10px;
-    }
-
-    /* ACADEMY */
-    .academy {
-      background:
-        linear-gradient(90deg, rgba(4,65,37,.96), rgba(4,83,47,.88)),
-        url("images/academy.jpg") center/cover;
-      color: white;
-    }
-
-    .academy-content {
-      max-width: 750px;
-    }
-
-    .academy h2 {
-      font-size: 43px;
-      margin-bottom: 15px;
-    }
-
-    .academy p {
-      margin-bottom: 25px;
-      color: #e8f5ed;
-    }
-
-    /* SOCIAL */
-    .social {
-      background: var(--light);
-      text-align: center;
-    }
-
-    .social-links {
-      display: flex;
-      justify-content: center;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
-
-    .social-link {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: white;
-      color: var(--primary);
-      font-size: 21px;
-      box-shadow: 0 7px 20px rgba(0,0,0,.08);
-      transition: .3s;
-    }
-
-    .social-link:hover {
-      background: var(--primary);
-      color: white;
-      transform: translateY(-4px);
-    }
-
-    /* CONTACT */
-    .contact {
-      background: var(--dark);
-      color: white;
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 45px;
-    }
-
-    .contact h2 {
-      font-size: 40px;
-      margin-bottom: 15px;
-    }
-
-    .contact p {
-      color: #cbd9d0;
-    }
-
-    .contact-items {
-      margin-top: 25px;
-      display: grid;
-      gap: 15px;
-    }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .contact-item i {
-      width: 45px;
-      height: 45px;
-      background: var(--primary);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-    }
-
-    .contact-box {
-      background: white;
-      color: var(--dark);
-      padding: 30px;
-      border-radius: 20px;
-    }
-
-    .contact-box h3 {
-      margin-bottom: 15px;
-      color: var(--primary);
-    }
-
-    .phone {
-      display: block;
-      padding: 13px;
-      background: #eef8f2;
-      margin: 10px 0;
-      border-radius: 10px;
-      color: var(--primary);
-      font-weight: bold;
-    }
-
-    /* FOOTER */
-    footer {
-      background: #071a11;
-      color: #b9c8bf;
-      text-align: center;
-      padding: 25px 0;
-      font-size: 14px;
-    }
-
-    footer strong {
-      color: #f0cf57;
-    }
-
-    /* WHATSAPP */
-    .whatsapp {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: #25d366;
-      color: white;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 28px;
-      z-index: 1000;
-      box-shadow: 0 8px 25px rgba(0,0,0,.25);
-    }
-
-
-    /* BRAND LOGO */
-    .brand-logo-img{
-      width:52px;
-      height:52px;
-      object-fit:contain;
-      border-radius:12px;
-      background:#fff;
-      padding:4px;
-      box-shadow:0 4px 14px rgba(0,0,0,.08);
-    }
-
-    /* LANGUAGE SWITCHER */
-    .language-switcher{
-      display:flex;
-      align-items:center;
-      gap:7px;
-      margin-left:10px;
-    }
-    .language-switcher select{
-      border:1px solid #dfe8e2;
-      background:#fff;
-      color:var(--dark);
-      border-radius:20px;
-      padding:8px 11px;
-      font-weight:700;
-      font-size:12px;
-      cursor:pointer;
-      outline:none;
-    }
-
-    /* YOUTUBE VIDEO SECTION */
-    .videos-section{background:#fff;}
-    .youtube-grid{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:22px;
-    }
-    .youtube-card{
-      background:#fff;
-      border-radius:20px;
-      overflow:hidden;
-      border:1px solid #e5ece7;
-      box-shadow:0 10px 28px rgba(0,0,0,.07);
-      transition:.3s;
-    }
-    .youtube-card:hover{transform:translateY(-6px);box-shadow:0 16px 35px rgba(0,0,0,.11);}
-    .youtube-frame{position:relative;aspect-ratio:16/9;background:#111;}
-    .youtube-frame iframe{width:100%;height:100%;border:0;display:block;}
-    .youtube-info{padding:18px 20px 20px;}
-    .youtube-info h3{color:var(--dark);margin-bottom:6px;}
-    .youtube-info p{font-size:14px;color:#66736b;}
-    .youtube-channel-btn{
-      display:inline-flex;align-items:center;gap:8px;margin-top:24px;
-      background:#ff0000;color:#fff;padding:12px 20px;border-radius:30px;font-weight:800;
-    }
-
-    /* LANGUAGE NOTICE */
-    .language-note{font-size:12px;color:#718078;margin-top:8px;}
-
-    /* HOMEPAGE PRODUCT MANAGEMENT NOTE */
-    .products-management-note{
-      margin-top:18px;text-align:center;font-size:13px;color:#718078;
-    }
-
-    @media(max-width:950px){
-      .youtube-grid{grid-template-columns:repeat(2,1fr);}
-      .language-switcher{margin:4px 0 8px;}
-    }
-    @media(max-width:600px){
-      .youtube-grid{grid-template-columns:1fr;}
-      .brand-logo-img{width:46px;height:46px;}
-      .language-switcher select{width:100%;}
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 950px) {
-
-      .nav-links {
-        position: absolute;
-        top: 76px;
-        left: 0;
-        width: 100%;
-        background: white;
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 20px;
-        box-shadow: 0 10px 25px rgba(0,0,0,.1);
-      }
-
-      .nav-links.active {
-        display: flex;
-      }
-
-      .nav-links a {
-        display: block;
-        padding: 10px;
-      }
-
-      .menu-btn {
-        display: block;
-      }
-
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .about-grid,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .services-grid,
-      .why-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .home-products-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 600px) {
-
-      .topbar {
-        text-align: center;
-      }
-
-      .topbar-content {
-        justify-content: center;
-      }
-
-      .hero {
-        min-height: 580px;
-      }
-
-      .hero h1 {
-        font-size: 39px;
-      }
-
-      .hero p {
-        font-size: 16px;
-      }
-
-      section {
-        padding: 65px 0;
-      }
-
-      .stats-grid,
-      .services-grid,
-      .home-products-grid,
-      .why-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .doctor-image {
-        height: 350px;
-      }
-
-      .academy h2 {
-        font-size: 32px;
-      }
-
-      .contact h2 {
-        font-size: 32px;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Softina Ventures - Quality products and trusted services.">
+    <title>Softina Ventures | Quality Products & Trusted Services</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
-
 <body>
 
-<!-- TOP BAR -->
 <div class="topbar">
-  <div class="container topbar-content">
-    <div>
-      <i class="fa-solid fa-phone"></i>
-      Kasuwanci: 07036270880
+    <div class="container">
+        <span data-i18n="welcome">Welcome to Softina Ventures</span>
+        <span data-i18n="topValues">Quality • Trust • Excellence</span>
     </div>
-
-    <div>
-      <i class="fa-solid fa-location-dot"></i>
-      Softina Natural Ventures
-    </div>
-
-    <div>
-      <i class="fa-solid fa-shield-heart"></i>
-      Amana • Gaskiya • Inganci
-    </div>
-  </div>
 </div>
 
+<header class="header">
+    <div class="container navbar">
 
-<!-- NAVIGATION -->
-<header>
-  <nav class="container">
-
-    <a href="#home" class="logo" aria-label="Softina Natural Ventures">
-      <img src="images/softina-logo.png"
-           alt="Softina Natural Ventures Logo"
-           class="brand-logo-img">
-      <div>
-        SOFTINA
-        <span>NATURAL VENTURES</span>
-      </div>
-    </a>
-
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#home">Gida</a></li>
-      <li><a href="#about">Game da Mu</a></li>
-      <li><a href="#services">Ayyuka</a></li>
-      <li><a href="#partnerships" id="navPartnershipsLink">Haɗin Gwiwa</a></li>
-      <li><a href="products.html">Products</a></li>
-      <li><a href="customer-account.html" id="navAccountLink">My Account</a></li>
-      <li><a href="admin-login.html">Admin</a></li>
-      <li><a href="#academy">Academy</a></li>
-      <li><a href="#videos">Videos</a></li>
-      <li><a href="#contact" class="nav-btn">Tuntube Mu</a></li>
-    </ul>
-
-    <div class="language-switcher">
-      <i class="fa-solid fa-language" style="color:var(--primary);"></i>
-      <select id="languageSelect" aria-label="Select language">
-        <option value="ha">Hausa</option>
-        <option value="en">English</option>
-      </select>
-    </div>
-
-    <a href="distributors.html">
-    <i class="fas fa-truck"></i>
-    Distributors
+        <a href="index.html" class="brand">
+    <img src="images/softina-ventures-logo.png"
+         alt="Softina Ventures Official Logo"
+         class="official-softina-logo">
 </a>
 
-    <div class="menu-btn" id="menuBtn">
-      <i class="fa-solid fa-bars"></i>
-    </div>
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false">☰</button>
 
-  </nav>
+        <nav id="mainNav">
+            <a href="index.html" class="active" data-i18n="home">Home</a>
+            <a href="about.html" data-i18n="about">About Us</a>
+            <a href="products.html" data-i18n="products">Products</a>
+            <a href="services.html" data-i18n="services">Services</a>
+            <a href="distributors.html">Distributors</a>
+            <a href="partnerships.html">Partnerships</a>
+            <a href="contact.html" data-i18n="contact">Contact</a>
+            <a href="track-order.html" data-i18n="trackOrder">Track Order</a>
+            <a href="cart.html" data-i18n="shoppingCart">Shopping Cart</a>
+            <a href="account.html" data-i18n="myAccount">My Account</a>
+            <a href="admin/login.html">Admin Login</a>
+        </nav>
+
+        <div class="language-switcher" aria-label="Select language">
+            <button type="button" data-language="ha">HA</button>
+            <span>|</span>
+            <button type="button" data-language="en">EN</button>
+        </div>
+
+        <a href="cart.html" class="nav-btn">
+            <span data-i18n="cart">Cart</span>
+            (<span class="cart-count">0</span>)
+        </a>
+
+    </div>
 </header>
 
+<main>
 
-<!-- HERO -->
-<section class="hero" id="home">
+<section class="hero">
+    <div class="container hero-content">
+        <span class="eyebrow" data-i18n="heroEyebrow">WELCOME TO SOFTINA VENTURES</span>
 
-  <div class="container">
+        <h1 data-i18n="heroTitle">Quality Products.<br><span>Better Living.</span></h1>
 
-    <div class="hero-content">
-
-      <div class="badge">
-        <i class="fa-solid fa-leaf"></i>
-        SOFTINA NATURAL VENTURES
-      </div>
-
-      <h1>
-        Lafiya ta hanyar
-        <span>Ilimi da Nature</span>
-      </h1>
-
-      <p>
-        Muna samar da kayayyaki da ayyuka na Natural & Herbal Medicine,
-        Natural Cosmetics, Supplements, Diet & Lifestyle da sauran
-        hanyoyin kula da lafiya karkashin jagorancin kwararru.
-      </p>
-
-      <div class="hero-buttons">
-
-        <a href="products.html" class="btn btn-primary">
-          <i class="fa-solid fa-basket-shopping"></i>
-          Duba Products
-        </a>
-
-        <a href="#contact" class="btn btn-outline">
-          <i class="fa-solid fa-phone"></i>
-          Tuntube Mu
-        </a>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-<!-- SOFTINA NATURE: HEALTH AWARENESS SLIDER START -->
-<style>
-  #sn-health-slider,
-  #sn-health-slider * {
-    box-sizing: border-box;
-  }
-
-  #sn-health-slider {
-    --sn-green: #16834a;
-    --sn-dark: #103b2b;
-    --sn-white: #fff;
-
-    position: relative;
-    width: 100%;
-    max-width: 1200px;
-    margin: 25px auto;
-    overflow: hidden;
-    border-radius: 22px;
-    background: #103b2b;
-    color: var(--sn-white);
-    font-family: inherit;
-    isolation: isolate;
-  }
-
-  #sn-health-slider .sn-track {
-    position: relative;
-    width: 100%;
-  }
-
-  #sn-health-slider .sn-slide {
-    display: none;
-    grid-template-columns: 1fr 1fr;
-    min-height: 350px;
-    animation: snFadeIn .45s ease;
-  }
-
-  #sn-health-slider .sn-slide.sn-active {
-    display: grid;
-  }
-
-  #sn-health-slider .sn-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding: clamp(22px, 4vw, 48px);
-    background: linear-gradient(135deg, #103b2b, #176b43);
-  }
-
-  #sn-health-slider .sn-label {
-    display: inline-block;
-    margin-bottom: 15px;
-    padding: 7px 13px;
-    border: 1px solid rgba(255,255,255,.4);
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .6px;
-    text-transform: uppercase;
-  }
-
-  #sn-health-slider .sn-content h3 {
-    margin: 0 0 14px;
-    color: #fff;
-    font-size: clamp(23px, 3vw, 36px);
-    line-height: 1.2;
-    font-weight: 800;
-  }
-
-  #sn-health-slider .sn-content p {
-    margin: 0 0 20px;
-    color: rgba(255,255,255,.92);
-    font-size: 15px;
-    line-height: 1.8;
-  }
-
-  #sn-health-slider .sn-image {
-    position: relative;
-    min-height: 350px;
-    overflow: hidden;
-    background: #dce9df;
-  }
-
-  #sn-health-slider .sn-image img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 350px;
-    object-fit: cover;
-    object-position: center;
-  }
-
-  #sn-health-slider .sn-read-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 11px 18px;
-    border: 1px solid rgba(255,255,255,.7);
-    border-radius: 30px;
-    background: #fff;
-    color: #145a35;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
-    cursor: pointer;
-    transition: .2s ease;
-  }
-
-  #sn-health-slider .sn-read-btn:hover {
-    background: #e8f5ec;
-    transform: translateY(-2px);
-  }
-
-  #sn-health-slider .sn-controls {
-    position: absolute;
-    right: 18px;
-    bottom: 18px;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 12px;
-    border-radius: 40px;
-    background: rgba(8, 32, 21, .85);
-    backdrop-filter: blur(8px);
-  }
-
-  #sn-health-slider .sn-arrow,
-  #sn-health-slider .sn-dot,
-  #sn-health-slider .sn-audio {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 34px;
-    min-height: 34px;
-    border: 1px solid rgba(255,255,255,.45);
-    border-radius: 50%;
-    background: transparent;
-    color: #fff;
-    font: inherit;
-    cursor: pointer;
-  }
-
-  #sn-health-slider .sn-arrow:hover,
-  #sn-health-slider .sn-audio:hover {
-    background: rgba(255,255,255,.18);
-  }
-
-  #sn-health-slider .sn-dots {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-
-  #sn-health-slider .sn-dot {
-    min-width: 10px;
-    min-height: 10px;
-    width: 10px;
-    height: 10px;
-    padding: 0;
-    border: 0;
-    background: rgba(255,255,255,.5);
-  }
-
-  #sn-health-slider .sn-dot.sn-current {
-    width: 23px;
-    border-radius: 10px;
-    background: #fff;
-  }
-
-  #sn-health-slider .sn-status {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  @keyframes snFadeIn {
-    from { opacity: .45; }
-    to { opacity: 1; }
-  }
-
-  @media (max-width: 700px) {
-    #sn-health-slider .sn-slide,
-    #sn-health-slider .sn-slide.sn-active {
-      grid-template-columns: 1fr;
-    }
-
-    #sn-health-slider .sn-image {
-      order: 1;
-      min-height: 220px;
-    }
-
-    #sn-health-slider .sn-image img {
-      min-height: 220px;
-      max-height: 280px;
-    }
-
-    #sn-health-slider .sn-content {
-      order: 2;
-      padding: 25px 22px 85px;
-    }
-
-    #sn-health-slider .sn-content h3 {
-      font-size: 25px;
-    }
-
-    #sn-health-slider .sn-content p {
-      font-size: 14px;
-    }
-
-    #sn-health-slider .sn-controls {
-      right: 12px;
-      bottom: 12px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    #sn-health-slider *,
-    #sn-health-slider *::before,
-    #sn-health-slider *::after {
-      animation: none !important;
-      transition: none !important;
-      scroll-behavior: auto !important;
-    }
-  }
-</style>
-
-<section id="sn-health-slider"
-         aria-label="Softina Nature Health Awareness"
-         aria-roledescription="carousel">
-
-  <div class="sn-track">
-
-    <!-- SLIDE 1: SAFE MEDICINE -->
-    <article class="sn-slide sn-active"
-             aria-roledescription="slide"
-             aria-label="1 na 3">
-
-      <div class="sn-content">
-        <span class="sn-label">Lafiya da Kariya</span>
-
-        <h3>Ka Yi Amfani da Magunguna Cikin Tsaro</h3>
-
-        <p>
-          Ka yi amfani da magani bisa umarnin likita ko ƙwararren
-          ma'aikacin lafiya. Ka duba sunan magani, adadinsa da ranar
-          ƙarewar amfani. Kada ka sha maganin wani ko ka haɗa magunguna
-          ba tare da shawarar ƙwararre ba.
+        <p data-i18n="heroText">
+            Discover quality products and dependable services
+            designed to support your everyday needs.
+            Experience convenience, quality and trust with Softina Ventures.
         </p>
 
-        <button class="sn-read-btn" type="button"
-                data-sn-speak="0">
-          🔊 Saurari Saƙo
-        </button>
-      </div>
-
-      <div class="sn-image">
-        <img
-          src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1000&q=85"
-          alt="Magunguna da kayan kula da lafiya"
-          loading="lazy">
-      </div>
-    </article>
-
-    <!-- SLIDE 2: VACCINATION -->
-    <article class="sn-slide"
-             aria-roledescription="slide"
-             aria-label="2 na 3">
-
-      <div class="sn-content">
-        <span class="sn-label">Rigakafi ga Kowa</span>
-
-        <h3>Rigakafi Yana Taimakawa Kare Lafiya</h3>
-
-        <p>
-          Rigakafi yana taimakawa wajen kare mutane daga wasu
-          cututtuka masu yaɗuwa. Ka tambayi cibiyar lafiya game da
-          alluran da suka dace da kai ko yaranka, da lokacin da ya
-          kamata a karɓe su.
-        </p>
-
-        <button class="sn-read-btn" type="button"
-                data-sn-speak="1">
-          🔊 Saurari Saƙo
-        </button>
-      </div>
-
-      <div class="sn-image">
-        <img
-          src="https://images.unsplash.com/photo-1603398938378-e54eab446dde?auto=format&fit=crop&w=1000&q=85"
-          alt="Kula da lafiya da rigakafi"
-          loading="lazy">
-      </div>
-    </article>
-
-    <!-- SLIDE 3: HEALTHY LIVING -->
-    <article class="sn-slide"
-             aria-roledescription="slide"
-             aria-label="3 na 3">
-
-      <div class="sn-content">
-        <span class="sn-label">Rayuwa Mai Kyau</span>
-
-        <h3>Ka Kare Lafiyarka Kowace Rana</h3>
-
-        <p>
-          Ka riƙa wanke hannu, shan ruwa mai tsafta, cin abinci
-          mai gina jiki da kiyaye tsaftar muhalli. Idan kana da
-          wata alama ta rashin lafiya, ka nemi shawarar ma'aikacin
-          lafiya maimakon dogaro da zato kawai.
-        </p>
-
-        <button class="sn-read-btn" type="button"
-                data-sn-speak="2">
-          🔊 Saurari Saƙo
-        </button>
-      </div>
-
-      <div class="sn-image">
-        <img
-          src="https://images.unsplash.com/photo-1505576399274-565b52d4ac71?auto=format&fit=crop&w=1000&q=85"
-          alt="Abinci mai gina jiki don kula da lafiya"
-          loading="lazy">
-      </div>
-    </article>
-
-  </div>
-
-  <!-- SABON SLIDE: Ka kwafi wannan sashen duk lokacin da kake son ƙara sabo -->
-<div class="sn-slide">
-
-  <!-- Hoton da kake son nunawa -->
-  <img
-    src="PASTE-YOUR-IMAGE-URL-HERE"
-    alt="Bayanin hoton"
-    loading="lazy"
-  >
-
-  <!-- Rubutu a gefen hoton -->
-  <div class="sn-copy">
-
-    <span class="sn-tag">SOFTINA NATURE</span>
-
-    <h2>RUBUTA TAKENKA A NAN</h2>
-
-    <p>
-      Rubuta cikakken bayaninka a nan.
-      Za ka iya rubuta Hausa ko Turanci,
-      gwargwadon saƙon da kake son isarwa.
-    </p>
-
-    <p>
-      Ƙara wani bayani a nan idan kana buƙata.
-    </p>
-
-  </div>
-</div>
-<!-- ƘARSHEN SABON SLIDE -->
-
-
-  <!-- MANUAL CONTROLS -->
-  <div class="sn-controls" aria-label="Sarrafa slides">
-
-    <button class="sn-arrow sn-prev"
-            type="button"
-            aria-label="Slide na baya"
-            title="Na baya">
-      &#10094;
-    </button>
-
-    <div class="sn-dots" aria-label="Zaɓi slide">
-      <button class="sn-dot sn-current"
-              type="button"
-              aria-label="Je zuwa slide na 1"></button>
-      <button class="sn-dot"
-              type="button"
-              aria-label="Je zuwa slide na 2"></button>
-      <button class="sn-dot"
-              type="button"
-              aria-label="Je zuwa slide na 3"></button>
-    </div>
-
-    <button class="sn-arrow sn-next"
-            type="button"
-            aria-label="Slide na gaba"
-            title="Na gaba">
-      &#10095;
-    </button>
-
-    <button class="sn-audio"
-            type="button"
-            aria-label="Dakatar da audio"
-            title="Dakatar da audio">
-      ■
-    </button>
-  </div>
-
-  <div class="sn-status" aria-live="polite"></div>
-</section>
-
-<script>
-(function () {
-  "use strict";
-
-  const root = document.getElementById("sn-health-slider");
-  if (!root || root.dataset.snInitialized === "true") return;
-  root.dataset.snInitialized = "true";
-
-  const slides = Array.from(root.querySelectorAll(".sn-slide"));
-  const dots = Array.from(root.querySelectorAll(".sn-dot"));
-  const prev = root.querySelector(".sn-prev");
-  const next = root.querySelector(".sn-next");
-  const audioStop = root.querySelector(".sn-audio");
-  const status = root.querySelector(".sn-status");
-
-  const messages = [
-    "Ka yi amfani da magani bisa umarnin likita ko ƙwararren ma'aikacin lafiya. Ka duba sunan magani, adadinsa da ranar ƙarewar amfani. Kada ka sha maganin wani ko ka haɗa magunguna ba tare da shawarar ƙwararre ba.",
-    "Rigakafi yana taimakawa wajen kare mutane daga wasu cututtuka masu yaɗuwa. Ka tambayi cibiyar lafiya game da alluran da suka dace da kai ko yaranka.",
-    "Ka riƙa wanke hannu, shan ruwa mai tsafta, cin abinci mai gina jiki da kiyaye tsaftar muhalli."
-  ];
-
-  let current = 0;
-  let timer = null;
-
-  function stopSpeech() {
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
-  }
-
-  function showSlide(index) {
-    current = (index + slides.length) % slides.length;
-
-    slides.forEach((slide, i) => {
-      slide.classList.toggle("sn-active", i === current);
-      slide.setAttribute("aria-hidden", i === current ? "false" : "true");
-    });
-
-    dots.forEach((dot, i) => {
-      dot.classList.toggle("sn-current", i === current);
-      if (i === current) {
-        dot.setAttribute("aria-current", "true");
-      } else {
-        dot.removeAttribute("aria-current");
-      }
-    });
-
-    if (status) {
-      status.textContent = "Slide na " + (current + 1) +
-        " cikin " + slides.length;
-    }
-
-    stopSpeech();
-  }
-
-  // Canza slide kai tsaye duk bayan sakan 5.
-  function startAutoSlide() {
-    clearInterval(timer);
-    timer = setInterval(() => {
-      if (!document.hidden) {
-        showSlide(current + 1);
-      }
-    }, 5000);
-  }
-
-  prev.addEventListener("click", () => {
-    showSlide(current - 1);
-    startAutoSlide();
-  });
-
-  next.addEventListener("click", () => {
-    showSlide(current + 1);
-    startAutoSlide();
-  });
-
-  dots.forEach((dot, index) => {
-    dot.addEventListener("click", () => {
-      showSlide(index);
-      startAutoSlide();
-    });
-  });
-
-  root.querySelectorAll("[data-sn-speak]").forEach(button => {
-    button.addEventListener("click", () => {
-      if (!("speechSynthesis" in window)) {
-        if (status) status.textContent =
-          "Browser ɗinka ba ya goyon bayan audio.";
-        return;
-      }
-
-      stopSpeech();
-
-      const index = Number(button.getAttribute("data-sn-speak"));
-      const utterance = new SpeechSynthesisUtterance(messages[index]);
-      utterance.lang = "ha-NG";
-      utterance.rate = 0.88;
-
-      window.speechSynthesis.speak(utterance);
-    });
-  });
-
-  audioStop.addEventListener("click", stopSpeech);
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      clearInterval(timer);
-      stopSpeech();
-    } else {
-      startAutoSlide();
-    }
-  });
-
-  showSlide(0);
-  startAutoSlide();
-})();
-</script>
-<!-- SOFTINA NATURE: HEALTH AWARENESS SLIDER END -->
-<!-- STATS -->
-<section class="stats">
-
-  <div class="container stats-grid">
-
-    <div class="stat">
-      <h2>500+</h2>
-      <p>Shirye-shiryen Magunguna</p>
-    </div>
-
-    <div class="stat">
-      <h2>10</h2>
-      <p>Manyan Sassan Ayyuka</p>
-    </div>
-
-    <div class="stat">
-      <h2>30K+</h2>
-      <p>Mabiyan TikTok</p>
-    </div>
-
-    <div class="stat">
-      <h2>100%</h2>
-      <p>Mayar da Hankali kan Inganci</p>
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- ABOUT -->
-<section class="about" id="about">
-
-  <div class="container">
-
-    <div class="section-header">
-      <div class="mini-title">Game da Mu</div>
-      <h2>Waye Likitan Softina?</h2>
-      <p>
-        Mutumin da ke bayan hangen nesa na Softina Natural Ventures.
-      </p>
-    </div>
-
-    <div class="about-grid">
-
-      <div class="doctor-card">
-
-        <div class="doctor-image">
-          <img src="images/likitan-softina.jpg" alt="Muhammad Sidi Ibrahim - Likitan Softina" loading="lazy">
+        <div class="hero-actions">
+            <a href="products.html" class="btn btn-primary" data-i18n="exploreOurProducts">Explore Our Products →</a>
+            <a href="about.html" class="btn btn-outline" data-i18n="discoverSoftina">Discover Softina</a>
         </div>
 
-        <div class="doctor-info">
+        <div class="hero-trust">
+            <span data-i18n="quality">QUALITY</span>
+            <span data-i18n="integrity">INTEGRITY</span>
+            <span data-i18n="excellence">EXCELLENCE</span>
+        </div>
+    </div>
+</section>
 
-          <h3>Muhammad Sidi Ibrahim</h3>
+<!-- HEALTH AWARENESS SLIDER -->
+<section class="health-awareness">
 
-          <p>
-            Wanda aka fi sani da “Likitan Softina”
-          </p>
+    <div class="health-slider-container">
 
+        <div class="health-slider-heading">
+            <span class="eyebrow">HEALTH EDUCATION & AWARENESS</span>
+            <h2>Knowledge for Better Living</h2>
+            <p>
+                Promoting health awareness through education,
+                responsible choices and healthy living.
+            </p>
         </div>
 
-      </div>
+        <div class="health-slider" id="healthAwarenessSlider">
 
+           <!-- SLIDE 1 -->
+<article class="health-slide active">
 
-      <div class="about-text">
+    <div class="health-slide-icon">💊</div>
 
-        <h3>
-          Ilimi, Bincike da Kula da Lafiya
+    <div class="health-slide-content">
+        <span data-health-en="SAFE MEDICINE USE"
+               data-health-ha="AMFANI DA MAGUNGUNA CIKIN TSARI">
+            SAFE MEDICINE USE
+        </span>
+
+        <h3
+            data-health-en="Use Medicines Responsibly"
+            data-health-ha="Yi Amfani da Magunguna Cikin Tsari">
+            Use Medicines Responsibly
         </h3>
 
-        <p>
-          Muhammad Sidi Ibrahim, wanda aka fi sani da Likitan Softina,
-          masani ne a fannin Herbal Medicine. Hangen nesansa
-          shi ne hada ilimi, bincike da kwarewar masana domin samar da
-          kayayyakin lafiya masu inganci.
+        <p
+            data-health-en="Always understand the medicines you use. Follow professional instructions, observe recommended doses and avoid using medicines without appropriate guidance."
+            data-health-ha="Ka fahimci magungunan da kake amfani da su. Ka bi umarnin kwararru, ka kiyaye adadin da aka ba da shawara, kuma kada ka yi amfani da magani ba tare da ingantacciyar shawara ba.">
+            Always understand the medicines you use. Follow professional instructions, observe recommended doses and avoid using medicines without appropriate guidance.
         </p>
-
-        <p>
-          Softina Natural Ventures ta hada masana daga fannoni daban-daban,
-          ciki har da Herbalists da Nutritionists, domin samar da kayayyaki
-          da ayyuka da suka dace da bukatun jama'a.
-        </p>
-
-        <div class="qualification">
-
-          <div>
-            <i class="fa-solid fa-circle-check"></i>
-            <span><strong>BSc Herbal Medicine</strong> – First Class Upper</span>
-          </div>
-
-          <div>
-            <i class="fa-solid fa-circle-check"></i>
-            <span><strong>Herbal Medicine</strong></span>
-          </div>
-
-          <div>
-            <i class="fa-solid fa-circle-check"></i>
-            <span>
-              Bincike da hada kwararru daga fannoni daban-daban.
-            </span>
-          </div>
-
-          <div>
-            <i class="fa-solid fa-circle-check"></i>
-            <span>
-              Mayar da hankali kan inganci, gaskiya da amana.
-            </span>
-          </div>
-
-        </div>
-
-      </div>
-
     </div>
 
-  </div>
+</article>
 
-</section>
+<!-- SLIDE 2 -->
+<article class="health-slide">
 
+    <div class="health-slide-icon">💉</div>
 
-<!-- SERVICES -->
-<section id="services">
+    <div class="health-slide-content">
+        <span data-health-en="VACCINATION AWARENESS"
+               data-health-ha="WAYAR DA KAN JAMA'A KAN RIGAKAFI">
+            VACCINATION AWARENESS
+        </span>
 
-  <div class="container">
-
-    <div class="section-header">
-
-      <div class="mini-title">Abin da Muke Yi</div>
-
-      <h2>Sassan Ayyukanmu</h2>
-
-      <p>
-        Softina Natural Ventures tana aiki ta hanyar sassa daban-daban
-        domin biyan bukatun customers da patients.
-      </p>
-
-    </div>
-
-
-    <div class="services-grid">
-
-      <div class="service-card">
-        <div class="service-icon">
-          <i class="fa-solid fa-magnifying-glass-chart"></i>
-        </div>
-        <h3>Bincike & Shawarwari</h3>
-        <p>
-          Bincike da shawarwari kan abubuwan da suka shafi lafiya
-          da natural products.
-        </p>
-      </div>
-
-
-      <div class="service-card">
-        <div class="service-icon">
-          <i class="fa-solid fa-user-doctor"></i>
-        </div>
-        <h3>Consultation</h3>
-        <p>
-          Online consultation da physical consultation karkashin
-          tsarin kamfanin.
-        </p>
-      </div>
-
-
-      <div class="service-card">
-        <div class="service-icon">
-          <i class="fa-solid fa-spa"></i>
-        </div>
-        <h3>Natural Cosmetics</h3>
-        <p>
-          Kayan kwalliya na natural da aka tsara domin kula da fata.
-        </p>
-      </div>
-
-
-      <div class="service-card">
-        <div class="service-icon">
-          <i class="fa-solid fa-pills"></i>
-        </div>
-        <h3>Natural Supplements</h3>
-        <p>
-          Natural supplements domin taimakawa wajen kula da lafiyar jiki.
-        </p>
-      </div>
-
-
-      <div class="service-card">
-        <div class="service-icon">
-          <i class="fa-solid fa-mug-hot"></i>
-        </div>
-        <h3>Herbal Tea</h3>
-        <p>
-          Magungunan ganyen shayi da ake shirya su cikin Tea Bags
-          domin saukin amfani.
-        </p>
-      </div>
-
-
-      <div class="service-card">
-        <div class="service-icon">
-          <i class="fa-solid fa-utensils"></i>
-        </div>
-        <h3>Diet & Lifestyle</h3>
-        <p>
-          Tsarin abinci da salon rayuwa domin taimakawa wajen
-          inganta lafiyar mutum.
-        </p>
-      </div>
-
-
-      <div class="service-card">
-        <div class="service-icon">
-          <i class="fa-solid fa-flask"></i>
-        </div>
-        <h3>Homeopathy</h3>
-        <p>
-          Ayyuka da kayayyakin da suka shafi tsarin Homeopathic
-          medicine.
-        </p>
-      </div>
-
-
-      <div class="service-card">
-        <div class="service-icon">
-          <i class="fa-solid fa-graduation-cap"></i>
-        </div>
-        <h3>Softina Academy</h3>
-        <p>
-          Cibiyar koyar da ilimi da dabarun Herbal Medicine.
-        </p>
-      </div>
-
-
-      <div class="service-card">
-        <div class="service-icon">
-          <i class="fa-solid fa-droplet"></i>
-        </div>
-        <h3>Natural Oils</h3>
-        <p>
-          Ingantattun natural oils da aka samar daga kayan halitta.
-        </p>
-      </div>
-
-
-      <div class="service-card">
-        <div class="service-icon">
-          <i class="fa-solid fa-pepper-hot"></i>
-        </div>
-        <h3>Spices & Seasoning</h3>
-        <p>
-          Kayan kamshi da kayan girki domin masu neman natural
-          seasoning.
-        </p>
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- INTERNATIONAL PARTNERSHIPS -->
-<section id="partnerships">
-  <div class="container">
-
-    <div class="section-header">
-      <div class="mini-title" id="partnershipsMini">
-        International Business Cooperation
-      </div>
-      <h2 id="partnershipsTitle">
-        International Partnerships & Distribution
-      </h2>
-      <p id="partnershipsIntro">
-        Softina Natural Ventures is expanding its business through
-        international cooperation, product distribution and private
-        label development.
-      </p>
-    </div>
-
-    <!-- EL YASMINA BRAND & PARTNERSHIP LETTER -->
-<div class="service-card" style="text-align:center; margin-bottom:25px;">
-
-  <div style="margin-bottom:20px;">
-    <img
-      src="images/el-yasmina-logo.png"
-      alt="El Yasmina Herbs & Spices"
-      style="max-width:180px; max-height:130px; object-fit:contain;"
-      onerror="this.style.display='none';"
-    >
-  </div>
-
-  <h3 id="elYasminaLetterTitle">
-    Partnership Acceptance Letter
-  </h3>
-
-  <p id="elYasminaLetterDescription">
-    View the official cooperation acceptance letter from
-    El Yasmina Herbs & Spices, Beni Suef, Egypt.
-  </p>
-
-  <a
-    href="images/el-yasmina-partnership-letter.jpg"
-    target="_blank"
-    rel="noopener"
-    class="btn btn-primary"
-    id="elYasminaLetterButton"
-  >
-    <i class="fa-solid fa-file-lines"></i>
-    View Partnership Letter
-  </a>
-
-</div>
-
-    <div class="services-grid">
-
-      <!-- EL YASMINA PARTNERSHIP -->
-      <div class="service-card">
-
-        <div class="service-icon">
-          <i class="fa-solid fa-earth-africa"></i>
-        </div>
-
-        <h3>El Yasmina Herbs &amp; Spices</h3>
-
-        <p id="elYasminaDescription">
-          A business cooperation initiative with El Yasmina Herbs
-          &amp; Spices, based in Beni Suef, Egypt, covering herbs,
-          spices, seeds and flowers for the Nigerian market.
-        </p>
-
-        <p>
-          <strong>Location:</strong> Beni Suef, Egypt
-        </p>
-
-        <p>
-          <strong>Status:</strong>
-          <span id="partnershipStatus">
-            Partnership acceptance received; formal terms subject
-            to agreement.
-          </span>
-        </p>
-
-      </div>
-
-      <!-- DISTRIBUTION -->
-      <div class="service-card">
-
-        <div class="service-icon">
-          <i class="fa-solid fa-truck-fast"></i>
-        </div>
-
-        <h3 id="distributionTitle">Distribution &amp; Wholesale</h3>
-
-        <p id="distributionDescription">
-          Developing opportunities to distribute herbs, spices,
-          seeds and flowers to wholesalers, retailers and customers
-          across Nigeria.
-        </p>
-
-      </div>
-
-      <!-- PRIVATE LABEL -->
-      <div class="service-card">
-
-        <div class="service-icon">
-          <i class="fa-solid fa-box-open"></i>
-        </div>
-
-        <h3 id="privateLabelTitle">Softina Private Label</h3>
-
-        <p id="privateLabelDescription">
-          Exploring the production of selected products under the
-          Softina Natural Ventures brand through agreed private
-          label manufacturing arrangements.
-        </p>
-
-      </div>
-
-      <!-- MARKET DEVELOPMENT -->
-      <div class="service-card">
-
-        <div class="service-icon">
-          <i class="fa-solid fa-chart-line"></i>
-        </div>
-
-        <h3 id="marketDevelopmentTitle">
-          Market Development
+        <h3
+            data-health-en="Prevention Through Vaccination"
+            data-health-ha="Kariya Ta Hanyar Rigakafi">
+            Prevention Through Vaccination
         </h3>
 
-        <p id="marketDevelopmentDescription">
-          Building business relationships, expanding product
-          access and developing distribution opportunities
-          within the Nigerian market.
+        <p
+            data-health-en="Vaccination helps protect individuals and communities against preventable diseases. Seek reliable information from qualified healthcare professionals."
+            data-health-ha="Rigakafi yana taimakawa wajen kare mutane da al'umma daga cututtukan da za a iya yin rigakafinsu. Ka nemi sahihin bayani daga kwararrun ma'aikatan lafiya.">
+            Vaccination helps protect individuals and communities against preventable diseases. Seek reliable information from qualified healthcare professionals.
         </p>
-
-      </div>
-
     </div>
 
-    <div class="section-header" style="margin-top:35px;">
-      <p id="partnershipContactText">
-        Interested in distribution, wholesale supply or business
-        cooperation? Contact Softina Natural Ventures.
-      </p>
+</article>
 
-      <a href="#contact" class="btn btn-primary"
-         id="partnershipContactButton">
-        <i class="fa-solid fa-handshake"></i>
-        Discuss Business Cooperation
-      </a>
-    </div>
+<!-- SLIDE 3 -->
+<article class="health-slide">
 
-  </div>
-</section>
+    <div class="health-slide-icon">🥗</div>
 
-<!-- PRODUCTS SHOWCASE -->
-<section class="products" id="products">
+    <div class="health-slide-content">
+        <span data-health-en="HEALTHY LIFESTYLE"
+               data-health-ha="SALON RAYUWA MAI KYAU">
+            HEALTHY LIFESTYLE
+        </span>
 
-  <div class="container">
+        <h3
+            data-health-en="Make Healthy Living a Priority"
+            data-health-ha="Mayar da Lafiya Muhimmin Abu">
+            Make Healthy Living a Priority
+        </h3>
 
-    <div class="section-header">
-      <div class="mini-title">Our Store</div>
-      <h2>Kayayyakin Softina</h2>
-      <p>
-        Bincika wasu daga cikin kayayyakinmu. Danna "View Product"
-        domin samun cikakken bayani ko yin oda ta sabon tsarin Store dinmu.
-      </p>
-    </div>
-
-    <div class="home-products-grid">
-
-      <article class="home-product-card">
-        <div class="home-product-image">
-          <span class="home-product-badge">Featured</span>
-          <img src="images/products/product-1.jpg"
-               alt="Natural Supplement"
-               loading="lazy">
-        </div>
-        <div class="home-product-content">
-          <span class="home-product-category">Natural Supplements</span>
-          <h3>Natural Supplement</h3>
-          <p>Natural supplement products daga Softina Natural Ventures.</p>
-          <a href="product-details.html?id=1" class="home-product-btn">
-            View Product <i class="fa-solid fa-arrow-right"></i>
-          </a>
-        </div>
-      </article>
-
-      <article class="home-product-card">
-        <div class="home-product-image">
-          <span class="home-product-badge">Featured</span>
-          <img src="images/products/product-2.jpg"
-               alt="Herbal Tea"
-               loading="lazy">
-        </div>
-        <div class="home-product-content">
-          <span class="home-product-category">Herbal Tea</span>
-          <h3>Herbal Tea</h3>
-          <p>Herbal tea da Tea Bag products domin saukin amfani.</p>
-          <a href="product-details.html?id=2" class="home-product-btn">
-            View Product <i class="fa-solid fa-arrow-right"></i>
-          </a>
-        </div>
-      </article>
-
-      <article class="home-product-card">
-        <div class="home-product-image">
-          <span class="home-product-badge">Featured</span>
-          <img src="images/products/product-3.jpg"
-               alt="Natural Cosmetics"
-               loading="lazy">
-        </div>
-        <div class="home-product-content">
-          <span class="home-product-category">Natural Cosmetics</span>
-          <h3>Natural Cosmetics</h3>
-          <p>Natural cosmetic products domin kula da personal care.</p>
-          <a href="product-details.html?id=3" class="home-product-btn">
-            View Product <i class="fa-solid fa-arrow-right"></i>
-          </a>
-        </div>
-      </article>
-
-      <article class="home-product-card">
-        <div class="home-product-image">
-          <span class="home-product-badge">Featured</span>
-          <img src="images/products/product-4.jpg"
-               alt="Natural Oil"
-               loading="lazy">
-        </div>
-        <div class="home-product-content">
-          <span class="home-product-category">Natural Oils</span>
-          <h3>Natural Oil</h3>
-          <p>Natural extracted oils daga Softina Natural Ventures.</p>
-          <a href="product-details.html?id=4" class="home-product-btn">
-            View Product <i class="fa-solid fa-arrow-right"></i>
-          </a>
-        </div>
-      </article>
-
-    </div>
-
-    <div class="products-showcase-action">
-      <a href="products.html" class="view-all-products">
-        View All Products
-        <i class="fa-solid fa-arrow-right"></i>
-      </a>
-    </div>
-
-    <p class="products-management-note">
-      
-    </p>
-
-  </div>
-
-</section>
-
-
-<!-- WHY US -->
-<section>
-
-  <div class="container">
-
-    <div class="section-header">
-
-      <div class="mini-title">Me Ya Sa Softina?</div>
-
-      <h2>Amana da Gaskiya</h2>
-
-      <p>
-        Manufofinmu sun ginu ne akan ilimi, bincike, inganci da amana.
-      </p>
-
-    </div>
-
-
-    <div class="why-grid">
-
-      <div class="why-card">
-
-        <i class="fa-solid fa-user-shield"></i>
-
-        <h3>Amana</h3>
-
-        <p>
-          Mun dauki amana da gaskiya a matsayin ginshikin harkokinmu.
+        <p
+            data-health-en="Balanced nutrition, regular physical activity, adequate rest and good hygiene contribute to a healthier lifestyle."
+            data-health-ha="Cin abinci mai gina jiki, motsa jiki akai-akai, samun isasshen hutu da tsafta suna taimakawa wajen samun ingantaccen salon rayuwa.">
+            Balanced nutrition, regular physical activity, adequate rest and good hygiene contribute to a healthier lifestyle.
         </p>
-
-      </div>
-
-
-      <div class="why-card">
-
-        <i class="fa-solid fa-microscope"></i>
-
-        <h3>Bincike</h3>
-
-        <p>
-          Muna mayar da hankali kan bincike da samar da kayayyaki masu inganci.
-        </p>
-
-      </div>
-
-
-      <div class="why-card">
-
-        <i class="fa-solid fa-people-group"></i>
-
-        <h3>Kwararru</h3>
-
-        <p>
-          Muna hada masana daga fannoni daban-daban domin inganta ayyukanmu.
-        </p>
-
-      </div>
-
     </div>
 
-  </div>
-
-</section>
-
-
-<!-- ACADEMY -->
-<section class="academy" id="academy">
-
-  <div class="container">
-
-    <div class="academy-content">
-
-      <div class="badge">
-        SOFTINA ACADEMY OF HERBAL MEDICINE
-      </div>
-
-      <h2>
-        Koyi Ilimin Herbal Medicine
-      </h2>
-
-      <p>
-        Softina Academy of Herbal Medicine wata cibiya ce da aka tsara
-        domin koyar da ilimi da fahimta game da Herbal Medicine da
-        natural health practices.
-      </p>
-
-      <a href="#contact" class="btn btn-primary">
-        <i class="fa-solid fa-graduation-cap"></i>
-        Nemi Karin Bayani
-      </a>
-
-    </div>
-
-  </div>
-
-</section>
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
-
-  <div class="container contact-grid">
-
-    <div>
-
-      <div class="mini-title" style="color:#f2cf58;">
-        Tuntube Mu
-      </div>
-
-      <h2>
-        Kuna son yin magana da Softina?
-      </h2>
-
-      <p>
-        Domin oda, consultation, products, partnership ko karin bayani,
-        ku tuntube mu ta lambobin kasuwancinmu.
-      </p>
-
-
-      <div class="contact-items">
-
-        <div class="contact-item">
-
-          <i class="fa-solid fa-phone"></i>
-
-          <div>
-            <strong>Business Line</strong>
-            <br>
-            07036270880
-          </div>
+</article>
 
         </div>
 
+        <div class="health-slider-controls">
 
-        <div class="contact-item">
+            <button type="button" id="healthPrev"
+                aria-label="Previous slide">‹</button>
 
-          <i class="fa-solid fa-phone"></i>
+            <div class="health-slider-dots" id="healthSliderDots">
+                <button type="button" class="active"
+                    aria-label="Go to slide 1"></button>
 
-          <div>
-            <strong>Faruq</strong>
-            <br>
-            09030406251
-          </div>
+                <button type="button"
+                    aria-label="Go to slide 2"></button>
 
-        </div>
+                <button type="button"
+                    aria-label="Go to slide 3"></button>
+            </div>
 
-
-        <div class="contact-item">
-
-          <i class="fa-solid fa-phone"></i>
-
-          <div>
-            <strong>Ma'aikaci</strong>
-            <br>
-            09066629790
-          </div>
+            <button type="button" id="healthNext"
+                aria-label="Next slide">›</button>
 
         </div>
 
-      </div>
-
     </div>
-
-
-    <div class="contact-box">
-
-      <h3>
-        <i class="fa-brands fa-whatsapp"></i>
-        Yi Magana da Mu a WhatsApp
-      </h3>
-
-      <p>
-        Danna lambar da kake son tuntuba:
-      </p>
-
-      <a href="https://wa.me/2347036270880" class="phone">
-        <i class="fa-solid fa-phone"></i>
-        07036270880
-      </a>
-
-      <a href="https://wa.me/2349030406251" class="phone">
-        <i class="fa-solid fa-phone"></i>
-        09030406251
-      </a>
-
-      <a href="https://wa.me/2349066629790" class="phone">
-        <i class="fa-solid fa-phone"></i>
-        09066629790
-      </a>
-
-    </div>
-
-  </div>
 
 </section>
 
+<section class="intro section">
+    <div class="container intro-grid">
+        <div>
+            <span class="eyebrow" data-i18n="whoWeAre">WHO WE ARE</span>
+            <h2 data-i18n="introTitle">More Than Products.<br><span>A Commitment to Quality.</span></h2>
+        </div>
 
-<!-- FOOTER -->
-<footer>
-
-  <div class="container">
-   
-</footer>
-
-
-<!-- WHATSAPP FLOAT -->
-<a href="https://wa.me/2347036270880"
-   class="whatsapp"
-   target="_blank"
-   aria-label="WhatsApp">
-
-  <i class="fa-brands fa-whatsapp"></i>
-
-</a>
-
-
-<script>
-
-  /* MOBILE MENU */
-  const menuBtn = document.getElementById("menuBtn");
-  const navLinks = document.getElementById("navLinks");
-
-  if (menuBtn && navLinks) {
-    menuBtn.addEventListener("click", () => {
-      navLinks.classList.toggle("active");
-      const icon = menuBtn.querySelector("i");
-      if (icon) {
-        icon.classList.toggle("fa-bars");
-        icon.classList.toggle("fa-xmark");
-      }
-    });
-
-    document.querySelectorAll(".nav-links a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
-        const icon = menuBtn.querySelector("i");
-        if (icon) {
-          icon.classList.remove("fa-xmark");
-          icon.classList.add("fa-bars");
-        }
-      });
-    });
-  }
-
-  /* LANGUAGE SYSTEM: Hausa / English */
-  const languageSelect = document.getElementById("languageSelect");
-
-  const translations = {
-    ha: {
-      navHome: "Gida",
-      navAbout: "Game da Mu",
-      navServices: "Ayyuka",
-      navProducts: "Products",
-      navAccount: "My Account",
-      navAdmin: "Admin",
-      navAcademy: "Academy",
-      navVideos: "Videos",
-      navContact: "Tuntube Mu",
-      heroBadge: "SOFTINA NATURAL VENTURES",
-      heroTitle: "Lafiya ta hanyar <span>Ilimi da Nature</span>",
-      heroText: "Muna samar da kayayyaki da ayyuka na Natural & Herbal Medicine, Natural Cosmetics, Supplements, Diet & Lifestyle da sauran hanyoyin kula da lafiya karkashin jagorancin kwararru.",
-      heroProducts: "Duba Products",
-      heroContact: "Tuntube Mu",
-      aboutMini: "Game da Mu",
-      aboutTitle: "Waye Likitan Softina?",
-      servicesMini: "Abin da Muke Yi",
-      servicesTitle: "Sassan Ayyukanmu",
-      productsMini: "Our Store",
-      productsTitle: "Kayayyakin Softina",
-      productsBtn: "View All Products",
-      videosMini: "YouTube",
-      videosTitle: "Bidiyon Softina",
-      videosText: "Ku kalli sabbin bayanai, ilmantarwa da shirye-shiryen Softina kai tsaye daga YouTube.",
-      socialMini: "Kasance Tare da Mu",
-      socialTitle: "Social Media",
-      contactMini: "Tuntube Mu",
-      languageNote: "Za ka iya canza harshe daga nan.",
-      youtubeBtn: "Visit YouTube Channel"
-    },
-    en: {
-      navHome: "Home",
-      navAbout: "About Us",
-      navServices: "Services",
-      navProducts: "Products",
-      navAccount: "My Account",
-      navAdmin: "Admin",
-      navAcademy: "Academy",
-      navVideos: "Videos",
-      navContact: "Contact Us",
-      heroBadge: "SOFTINA NATURAL VENTURES",
-      heroTitle: "Health through <span>Knowledge & Nature</span>",
-      heroText: "We provide Natural & Herbal Medicine, Natural Cosmetics, Supplements, Diet & Lifestyle services and other natural health solutions under professional guidance.",
-      heroProducts: "View Products",
-      heroContact: "Contact Us",
-      aboutMini: "About Us",
-      aboutTitle: "Who is Likitan Softina?",
-      servicesMini: "What We Do",
-      servicesTitle: "Our Services",
-      productsMini: "Our Store",
-      productsTitle: "Softina Products",
-      productsBtn: "View All Products",
-      videosMini: "YouTube",
-      videosTitle: "Softina Videos",
-      videosText: "Watch Softina's latest educational content and updates directly from YouTube.",
-      socialMini: "Stay Connected",
-      socialTitle: "Social Media",
-      contactMini: "Contact Us",
-      languageNote: "You can change the language here.",
-      youtubeBtn: "Visit YouTube Channel"
-    }
-  };
-
-  function setText(selector, value, html = false) {
-    const el = document.querySelector(selector);
-    if (el) html ? el.innerHTML = value : el.textContent = value;
-  }
-
-  function applyLanguage(lang) {
-    const t = translations[lang] || translations.ha;
-    // PARTNERSHIPS HEADINGS - HAUSA / ENGLISH
-
-// INTERNATIONAL PARTNERSHIPS - CARDS TRANSLATION
-
-const partnershipCards = {
-  elYasminaDescription: [
-    "Shirin haɗin gwiwar kasuwanci da El Yasmina Herbs & Spices dake Beni Suef, Egypt, domin kayayyakin ganye, kayan kamshi, iri da furanni ga kasuwar Najeriya.",
-    "A business cooperation initiative with El Yasmina Herbs & Spices, based in Beni Suef, Egypt, covering herbs, spices, seeds and flowers for the Nigerian market."
-  ],
-
-  partnershipStatus: [
-    "An samu wasiƙar amincewa da haɗin gwiwa; cikakkun sharudda za su kasance ƙarƙashin yarjejeniya.",
-    "Partnership acceptance received; formal terms subject to agreement."
-  ],
-
-  distributionTitle: [
-    "Rarraba Kayayyaki da Dillanci",
-    "Distribution & Wholesale"
-  ],
-
-  distributionDescription: [
-    "Bunkasa damar rarraba ganye, kayan kamshi, iri da furanni ga manyan dillalai, shaguna da masu saye a faɗin Najeriya.",
-    "Developing opportunities to distribute herbs, spices, seeds and flowers to wholesalers, retailers and customers across Nigeria."
-  ],
-
-  privateLabelTitle: [
-    "Kayayyakin Sunan Softina",
-    "Softina Private Label"
-  ],
-
-  privateLabelDescription: [
-    "Binciken samar da zaɓaɓɓun kayayyaki ƙarƙashin sunan Softina Natural Ventures ta hanyar yarjejeniyar kera kayayyaki.",
-    "Exploring the production of selected products under the Softina Natural Ventures brand through agreed private label manufacturing arrangements."
-  ],
-
-  marketDevelopmentTitle: [
-    "Bunkasa Kasuwa",
-    "Market Development"
-  ],
-
-  marketDevelopmentDescription: [
-    "Gina dangantakar kasuwanci, faɗaɗa damar samun kayayyaki da bunƙasa hanyoyin rarraba su a kasuwar Najeriya.",
-    "Building business relationships, expanding product access and developing distribution opportunities within the Nigerian market."
-  ],
-
-  partnershipContactText: [
-    "Kana sha'awar rarraba kayayyaki, dillanci ko haɗin gwiwar kasuwanci? Tuntuɓi Softina Natural Ventures.",
-    "Interested in distribution, wholesale supply or business cooperation? Contact Softina Natural Ventures."
-  ],
-
-  partnershipContactButton: [
-    "Tattauna Haɗin Gwiwar Kasuwanci",
-    "Discuss Business Cooperation"
-  ]
-};
-
-Object.entries(partnershipCards).forEach(([id, translations]) => {
-  const element = document.getElementById(id);
-
-  if (element) {
-    element.textContent = lang === "en"
-      ? translations[1]
-      : translations[0];
-  }
-});
-
-const partnershipMini = document.getElementById("partnershipsMini");
-const partnershipTitle = document.getElementById("partnershipsTitle");
-
-if (partnershipMini) {
-  partnershipMini.textContent = lang === "en"
-    ? "International Business Cooperation"
-    : "Haɗin Gwiwar Kasuwanci na Ƙasa da Ƙasa";
-}
-
-if (partnershipTitle) {
-  partnershipTitle.textContent = lang === "en"
-    ? "International Partnerships & Distribution"
-    : "Haɗin Gwiwa da Rarraba Kayayyaki na Ƙasa da Ƙasa";
-}
-
-    const nav = document.querySelectorAll(".nav-links li a");
-
-if (nav[0]) nav[0].textContent = t.navHome;
-if (nav[1]) nav[1].textContent = t.navAbout;
-if (nav[2]) nav[2].textContent = t.navServices;
-if (nav[3]) nav[3].textContent = lang === "en" ? "Partnerships" : "Haɗin Gwiwa";
-if (nav[4]) nav[4].textContent = t.navProducts;
-if (nav[5]) nav[5].textContent = t.navAccount;
-if (nav[6]) nav[6].textContent = t.navAdmin;
-if (nav[7]) nav[7].textContent = t.navAcademy;
-if (nav[8]) nav[8].textContent = t.navVideos;
-if (nav[9]) nav[9].textContent = t.navContact;
-
-    setText(".hero .badge", '<i class="fa-solid fa-leaf"></i> ' + t.heroBadge, true);
-    setText(".hero h1", t.heroTitle, true);
-    setText(".hero p", t.heroText);
-    setText(".hero-buttons .btn-primary", '<i class="fa-solid fa-basket-shopping"></i> ' + t.heroProducts, true);
-    setText(".hero-buttons .btn-outline", '<i class="fa-solid fa-phone"></i> ' + t.heroContact, true);
-
-    setText(".about .mini-title", t.aboutMini);
-    setText(".about .section-header h2", t.aboutTitle);
-    setText("#services .mini-title", t.servicesMini);
-    setText("#services .section-header h2", t.servicesTitle);
-    setText("#products .mini-title", t.productsMini);
-    setText("#products .section-header h2", t.productsTitle);
-    setText(".view-all-products", t.productsBtn, false);
-    setText("#videos .mini-title", t.videosMini);
-    setText("#videos .section-header h2", t.videosTitle);
-    setText("#videos .section-header p", t.videosText);
-    setText(".social .mini-title", t.socialMini);
-    setText(".social .section-header h2", t.socialTitle);
-    setText("#contact .mini-title", t.contactMini);
-    setText(".youtube-channel-btn", '<i class="fa-brands fa-youtube"></i> ' + t.youtubeBtn, true);
-
-    document.documentElement.lang = lang;
-    localStorage.setItem("softinaLanguage", lang);
-    if (languageSelect) languageSelect.value = lang;
-  }
-
-  if (languageSelect) {
-    languageSelect.addEventListener("change", e => applyLanguage(e.target.value));
-    applyLanguage(localStorage.getItem("softinaLanguage") || "ha");
-  }
-
-// INTERNATIONAL PARTNERSHIPS TRANSLATION
-setText("#partnershipsMini",
-  lang === "en" ? "International Business Cooperation" : "Haɗin Gwiwar Kasuwanci na Ƙasa da Ƙasa"
-);
-
-setText("#partnershipsTitle",
-  lang === "en" ? "International Partnerships & Distribution" : "Haɗin Gwiwar Ƙasashen Waje da Rarraba Kayayyaki"
-);
-
-setText("#partnershipsIntro",
-  lang === "en"
-    ? "Softina Natural Ventures is expanding its business through international cooperation, product distribution and private label development."
-    : "Softina Natural Ventures tana faɗaɗa kasuwancinta ta hanyar haɗin gwiwar ƙasashen waje, rarraba kayayyaki da samar da kayayyaki ƙarƙashin nata suna."
-);
-
-setText("#elYasminaDescription",
-  lang === "en"
-    ? "A business cooperation initiative with El Yasmina Herbs & Spices, based in Beni Suef, Egypt, covering herbs, spices, seeds and flowers for the Nigerian market."
-    : "Shirin haɗin gwiwar kasuwanci da El Yasmina Herbs & Spices dake Beni Suef, Egypt, domin kayayyakin ganye, kayan kamshi, iri da furanni ga kasuwar Najeriya."
-);
-
-setText("#partnershipStatus",
-  lang === "en"
-    ? "Partnership acceptance received; formal terms subject to agreement."
-    : "An samu wasiƙar amincewa da haɗin gwiwa; cikakkun sharudda za su kasance ƙarƙashin yarjejeniya."
-);
-
-setText("#distributionTitle",
-  lang === "en" ? "Distribution & Wholesale" : "Rarraba Kayayyaki da Dillanci"
-);
-
-setText("#distributionDescription",
-  lang === "en"
-    ? "Developing opportunities to distribute herbs, spices, seeds and flowers to wholesalers, retailers and customers across Nigeria."
-    : "Bunkasa damar rarraba ganye, kayan kamshi, iri da furanni ga manyan dillalai, shaguna da masu saye a faɗin Najeriya."
-);
-
-setText("#privateLabelTitle",
-  lang === "en" ? "Softina Private Label" : "Kayayyakin Sunan Softina"
-);
-
-setText("#privateLabelDescription",
-  lang === "en"
-    ? "Exploring the production of selected products under the Softina Natural Ventures brand through agreed private label manufacturing arrangements."
-    : "Binciken samar da zaɓaɓɓun kayayyaki ƙarƙashin sunan Softina Natural Ventures ta hanyar yarjejeniyar kera kayayyaki."
-);
-
-setText("#marketDevelopmentTitle",
-  lang === "en" ? "Market Development" : "Bunkasa Kasuwa"
-);
-
-setText("#marketDevelopmentDescription",
-  lang === "en"
-    ? "Building business relationships, expanding product access and developing distribution opportunities within the Nigerian market."
-    : "Gina dangantakar kasuwanci, faɗaɗa damar samun kayayyaki da bunƙasa hanyoyin rarraba su a kasuwar Najeriya."
-);
-
-setText("#partnershipContactText",
-  lang === "en"
-    ? "Interested in distribution, wholesale supply or business cooperation? Contact Softina Natural Ventures."
-    : "Kana sha'awar rarraba kayayyaki, dillanci ko haɗin gwiwar kasuwanci? Tuntuɓi Softina Natural Ventures."
-);
-
-setText("#partnershipContactButton",
-  '<i class="fa-solid fa-handshake"></i> ' +
-  (lang === "en" ? "Discuss Business Cooperation" : "Tattauna Haɗin Gwiwar Kasuwanci"),
-  true
-);
-
-</script>
-
-<!-- SOFTINA NATURAL VENTURES FOOTER -->
-<footer class="softina-footer">
-
-    <h3>Softina Natural Ventures</h3>
-
-    <p>
-        Natural Products, Quality and Care.
-        Connect with us on our social media platforms
-        for product updates and business information.
-    </p>
-
-    <div class="softina-social-icons">
-
-        <!-- FACEBOOK -->
-        <a href="https://www.facebook.com/likitansoftina"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="softina-facebook"
-           aria-label="Facebook">
-            <i class="fa-brands fa-facebook-f"></i>
-        </a>
-
-         <!-- FACEBOOK -->
-        <a href="https://www.facebook.com/SoftinaNaturalVentures"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="softina-facebook"
-           aria-label="Facebook">
-            <i class="fa-brands fa-facebook-f"></i>
-        </a>
-
-        <!-- INSTAGRAM -->
-        <a href="https://www.instagram.com/likitan_softina1/"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="softina-instagram"
-           aria-label="Instagram">
-            <i class="fa-brands fa-instagram"></i>
-        </a>
-
-        <!-- X - SOFTINA HERBAL -->
-        <a href="https://x.com/softina_herbal"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="softina-x"
-           aria-label="X Softina Herbal">
-            <i class="fa-brands fa-x-twitter"></i>
-        </a>
-
-        <!-- X - SOFTINA GLOBAL -->
-        <a href="https://x.com/Softina_Global"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="softina-x"
-           aria-label="X Softina Global">
-            <i class="fa-brands fa-x-twitter"></i>
-        </a>
-
-        <!-- TIKTOK -->
-        <a href="https://www.tiktok.com/@likitan_softina"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="softina-tiktok"
-           aria-label="TikTok">
-            <i class="fa-brands fa-tiktok"></i>
-        </a>
-
-        <!-- YOUTUBE -->
-        <a href="https://www.youtube.com/@Likitan_Softina"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="softina-youtube"
-           aria-label="YouTube">
-            <i class="fa-brands fa-youtube"></i>
-        </a>
-
+        <div>
+            <p data-i18n="introText">
+                Softina Ventures is focused on providing quality products
+                and reliable services to individuals, families and businesses.
+                We believe customer satisfaction begins with quality,
+                integrity and dependable service.
+            </p>
+            <a href="about.html" class="text-link" data-i18n="learnMore">Learn More About Us →</a>
+        </div>
     </div>
-
-     
-<!-- SUPABASE CONNECTION -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase-config.js"></script>
-<script src="js/checkout.js"></script>
-
-
-<!-- SOFTINA NATURE: PUBLIC COMMENTS -->
-
-<section id="sn-public-comments">
-
-  <div class="sn-comments-header">
-    <span class="sn-comments-label">RA'AYOYIN MAZIYARTA</span>
-    <h2>Me kake tunani?</h2>
-    <p>Ka rubuta ra'ayinka. Sauran maziyarta za su iya karantawa.</p>
-  </div>
-
-  <form id="sn-comment-form" autocomplete="on">
-
-    <label for="sn-comment-name">Sunanka</label>
-
-    <input
-      id="sn-comment-name"
-      name="name"
-      type="text"
-      maxlength="80"
-      minlength="2"
-      placeholder="Rubuta sunanka"
-      required
-    >
-
-    <label for="sn-comment-message">Comment ɗinka</label>
-
-    <textarea
-      id="sn-comment-message"
-      name="message"
-      maxlength="2000"
-      minlength="2"
-      rows="5"
-      placeholder="Rubuta ra'ayinka a nan..."
-      required
-    ></textarea>
-
-    <button type="submit" id="sn-comment-submit">
-      Aika Comment
-    </button>
-
-    <p id="sn-comment-status" role="status" aria-live="polite"></p>
-
-  </form>
-
-  <div class="sn-comments-list">
-
-    <h3>Ra'ayoyin da aka wallafa</h3>
-
-    <div id="sn-comments-results">
-      Ana loda comments...
-    </div>
-
-  </div>
-
 </section>
 
-<!-- SOFTINA PUBLIC COMMENTS JAVASCRIPT -->
+<section class="categories section">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow" data-i18n="exploreCollection">EXPLORE OUR COLLECTION</span>
+            <h2 data-i18n="shopCategory">Shop by Category</h2>
+            <p data-i18n="categoryText">Explore our growing range of products.</p>
+        </div>
 
+        <div class="category-grid">
 
-<style>
-#sn-public-comments {
-  max-width: 850px;
-  margin: 40px auto;
-  padding: 24px;
-  color: #243329;
-  background: #fff;
-  border: 1px solid #e4e9e4;
-  border-radius: 16px;
-  font-family: Arial, sans-serif;
-}
-#sn-public-comments * { box-sizing: border-box; }
-#sn-public-comments .sn-comments-header { margin-bottom: 24px; }
-#sn-public-comments .sn-comments-label {
-  color: #27834b;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-#sn-public-comments h2 { margin: 10px 0; font-size: 28px; }
-#sn-public-comments h3 { margin-top: 28px; }
-#sn-public-comments label {
-  display: block;
-  margin: 16px 0 7px;
-  font-weight: 600;
-}
-#sn-public-comments input,
-#sn-public-comments textarea {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #ccd5cc;
-  border-radius: 9px;
-  font: inherit;
-}
-#sn-public-comments textarea { resize: vertical; }
-#sn-public-comments button {
-  margin-top: 15px;
-  padding: 13px 20px;
-  border: 0;
-  border-radius: 9px;
-  background: #267a43;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-}
-#sn-public-comments .sn-comment-card {
-  margin-top: 14px;
-  padding: 16px;
-  background: #f5f8f5;
-  border-radius: 10px;
-  overflow-wrap: anywhere;
-}
-#sn-public-comments .sn-comment-card strong { color: #267a43; }
-#sn-public-comments .sn-comment-date {
-  display: block;
-  margin-top: 8px;
-  color: #68756b;
-  font-size: 12px;
-}
-#sn-public-comments #sn-comment-status {
-  overflow-wrap: anywhere;
-}
-</style>
+            <a href="products.html?category=natural-supplements" class="category-card">
+                <div class="category-icon">🌿</div>
+                <h3 data-i18n="naturalSupplements">Natural Supplements</h3>
+                <p data-i18n="naturalText">Explore our natural product collection.</p>
+                <span data-i18n="exploreCollectionLink">Explore Collection →</span>
+            </a>
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
+            <a href="products.html?category=health-wellness" class="category-card">
+                <div class="category-icon">💚</div>
+                <h3 data-i18n="healthWellness">Health & Wellness</h3>
+                <p data-i18n="healthText">Discover health and wellness products.</p>
+                <span data-i18n="exploreCollectionLink">Explore Collection →</span>
+            </a>
 
-  "use strict";
+            <a href="products.html?category=beauty-care" class="category-card">
+                <div class="category-icon">✨</div>
+                <h3 data-i18n="beautyCare">Beauty & Personal Care</h3>
+                <p data-i18n="beautyText">Discover beauty and personal care items.</p>
+                <span data-i18n="exploreCollectionLink">Explore Collection →</span>
+            </a>
 
-  const supabase = window.softinaSupabase;
+            <a href="products.html?category=other-products" class="category-card">
+                <div class="category-icon">🛍️</div>
+                <h3 data-i18n="otherProducts">Other Products</h3>
+                <p data-i18n="otherText">Explore more from Softina Ventures.</p>
+                <span data-i18n="exploreCollectionLink">Explore Collection →</span>
+            </a>
 
-  const form = document.getElementById("sn-comment-form");
-  const nameInput = document.getElementById("sn-comment-name");
-  const messageInput = document.getElementById("sn-comment-message");
-  const submitButton = document.getElementById("sn-comment-submit");
-  const status = document.getElementById("sn-comment-status");
-  const results = document.getElementById("sn-comments-results");
+        </div>
+    </div>
+</section>
 
-  if (!form || !nameInput || !messageInput || !submitButton || !status || !results) {
-    console.error("Softina Comments: An kasa samun HTML elements.");
-    return;
-  }
+<section class="featured section">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow" data-i18n="ourCollection">OUR COLLECTION</span>
+            <h2 data-i18n="featuredProducts">Featured Products</h2>
+            <p data-i18n="featuredText">Discover products available from Softina Ventures.</p>
+        </div>
 
-  // Duba haɗin Supabase
-  if (!supabase) {
-    status.textContent = "Ba a samu haɗin Supabase ba.";
-    results.textContent = "A duba js/supabase-config.js.";
-    return;
-  }
+        <div id="featuredProducts" class="product-grid">
+            <div class="loading-message" data-i18n="productsWillAppear">
+                Our product collection will appear here.
+            </div>
+        </div>
 
-  // Nuna saƙo
-  function showStatus(message, type) {
-    status.textContent = message;
-    status.className = type || "";
-  }
+        <div class="center">
+            <a href="products.html" class="btn btn-primary" data-i18n="viewAllProducts">View All Products →</a>
+        </div>
+    </div>
+</section>
 
-  // Loda comments daga Supabase
-  async function loadComments() {
+<!-- FOUNDER PROFILE -->
+<section class="founder-profile section" id="founder">
+    <div class="container">
 
-    results.textContent = "Ana loda comments...";
+        <div class="founder-heading">
+            <span class="founder-tag">GAME DA MU</span>
+            <h2>Waye Likitan Softina?</h2>
+            <p>Mutumin da ke bayan hangen nesa na Softina Natural Ventures.</p>
+        </div>
 
-    try {
+        <div class="founder-grid">
 
-      const { data, error } = await supabase
-        .from("public_comments")
-        .select("id, name, message, created_at")
-        .eq("is_public", true)
-        .order("created_at", { ascending: false })
-        .limit(100);
+            <div class="founder-card">
+                <div class="founder-image">
+                    <img src="images/likitan-softina.jpg"
+                         alt="Muhammad Sidi Ibrahim - Likitan Softina"
+                         loading="lazy">
+                </div>
 
-      if (error) throw error;
+                <div class="founder-info">
+                    <h3>Muhammad Sidi Ibrahim</h3>
+                    <p>Wanda aka fi sani da “Likitan Softina”</p>
+                </div>
+            </div>
 
-      results.replaceChildren();
+            <div class="founder-content">
 
-      if (!data || data.length === 0) {
-        results.textContent =
-          "Har yanzu babu comments. Ka fara rubuta naka!";
-        return;
-      }
+                <h3>Ilimi, Bincike da Kula da Lafiya</h3>
 
-      data.forEach(function (comment) {
+                <p>
+                    Muhammad Sidi Ibrahim, wanda aka fi sani da Likitan Softina,
+                    masani ne a fannin Herbal Medicine. Hangen nesansa
+                    shi ne hada ilimi, bincike da kwarewar masana domin samar da
+                    kayayyakin lafiya masu inganci.
+                </p>
 
-        const card = document.createElement("article");
-        card.className = "sn-comment-card";
+                <p>
+                    Softina Natural Ventures ta hada masana daga fannoni daban-daban,
+                    ciki har da Herbalists da Nutritionists, domin samar da kayayyaki
+                    da ayyuka da suka dace da bukatun jama'a.
+                </p>
 
-        const author = document.createElement("strong");
-        author.textContent = comment.name;
+                <div class="founder-qualifications">
 
-        const message = document.createElement("p");
-        message.textContent = comment.message;
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span><strong>BSc Herbal Medicine</strong> – First Class Upper</span>
+                    </div>
 
-        const date = document.createElement("span");
-        date.className = "sn-comment-date";
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span><strong>Herbal Medicine</strong></span>
+                    </div>
 
-        date.textContent = comment.created_at
-          ? new Date(comment.created_at).toLocaleString()
-          : "";
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Bincike da hada kwararru daga fannoni daban-daban.</span>
+                    </div>
 
-        card.appendChild(author);
-        card.appendChild(message);
-        card.appendChild(date);
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Mayar da hankali kan inganci, gaskiya da amana.</span>
+                    </div>
 
-        results.appendChild(card);
+                </div>
 
-      });
+            </div>
 
-    } catch (error) {
+        </div>
+    </div>
+</section>
+<!-- END FOUNDER PROFILE -->
 
-      console.error("Softina Comments Loading Error:", error);
+<!-- COMPANY VISION & CORE VALUES -->
+<section class="vision-values-section">
+    <div class="container">
 
-      results.textContent =
-        "An kasa loda comments. A sake gwadawa daga baya.";
+        <div class="vision-box">
+            <span class="vision-label">OUR VISION</span>
+            <h2>Our Vision</h2>
+            <p>
+                To combine knowledge, research and professional expertise
+                to provide quality products and services that support better
+                living and meet the needs of our customers.
+            </p>
+        </div>
 
-    }
+        <div class="values-heading">
+            <span>WHAT GUIDES US</span>
+            <h2>Our Core Values</h2>
+            <p>
+                The principles that guide our work, decisions and relationships.
+            </p>
+        </div>
 
-  }
+        <div class="values-grid">
 
-  // Aika comment
-  form.addEventListener("submit", async function (event) {
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <h3>Quality</h3>
+                <p>
+                    We focus on quality in our products, services and customer experience.
+                </p>
+            </div>
 
-    event.preventDefault();
-    event.stopPropagation();
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fa-solid fa-handshake"></i>
+                </div>
+                <h3>Integrity & Trust</h3>
+                <p>
+                    We value honesty, transparency and trust in everything we do.
+                </p>
+            </div>
 
-    const name = nameInput.value.trim();
-    const message = messageInput.value.trim();
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fa-solid fa-microscope"></i>
+                </div>
+                <h3>Research & Knowledge</h3>
+                <p>
+                    We encourage research, learning and the use of professional knowledge.
+                </p>
+            </div>
 
-    if (name.length < 2 || name.length > 80) {
-      showStatus("Suna ya kasance tsakanin haruffa 2 zuwa 80.", "error");
-      nameInput.focus();
-      return;
-    }
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <h3>Professional Collaboration</h3>
+                <p>
+                    We value cooperation among experts from different fields.
+                </p>
+            </div>
 
-    if (message.length < 2 || message.length > 2000) {
-      showStatus("Comment ya kasance tsakanin haruffa 2 zuwa 2000.", "error");
-      messageInput.focus();
-      return;
-    }
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+                <h3>Customer Commitment</h3>
+                <p>
+                    We remain committed to understanding and serving our customers.
+                </p>
+            </div>
 
-    submitButton.disabled = true;
-    submitButton.textContent = "Ana aikawa...";
+        </div>
 
-    showStatus("Ana aika comment ɗinka zuwa Supabase...", "loading");
+    </div>
+</section>
+<!-- END COMPANY VISION & CORE VALUES -->
 
-    try {
+<section class="services section">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow" data-i18n="whatWeOffer">WHAT WE OFFER</span>
+            <h2 data-i18n="ourServices">Our Services</h2>
+            <p data-i18n="servicesText">We aim to deliver a convenient and dependable experience.</p>
+        </div>
 
-      const { data, error } = await supabase
-        .from("public_comments")
-        .insert([
-          {
-            name: name,
-            message: message
-          }
-        ])
-        .select();
+        <div class="service-grid">
 
-      if (error) {
-        throw error;
-      }
+            <article class="service-card">
+                <span>01</span>
+                <div>🛍️</div>
+                <h3 data-i18n="productSales">Product Sales</h3>
+                <p data-i18n="productSalesText">Explore our products through online and physical sales channels.</p>
+            </article>
 
-      form.reset();
+            <article class="service-card">
+                <span>02</span>
+                <div>📦</div>
+                <h3 data-i18n="orderSupport">Order Support</h3>
+                <p data-i18n="orderSupportText">Get assistance with product enquiries and orders.</p>
+            </article>
 
-      showStatus(
-        "An aika comment ɗinka cikin nasara!",
-        "success"
-      );
+            <article class="service-card">
+                <span>03</span>
+                <div>🤝</div>
+                <h3 data-i18n="customerService">Customer Service</h3>
+                <p data-i18n="customerServiceText">We value our customers and their experience with our business.</p>
+            </article>
 
-      await loadComments();
+        </div>
+    </div>
+</section>
 
-    } catch (error) {
+<section class="cta">
+    <div class="container cta-inner">
+        <div>
+            <span class="eyebrow" data-i18n="letsConnect">LET'S CONNECT</span>
+            <h2 data-i18n="ctaTitle">Looking for Quality Products?</h2>
+            <p data-i18n="ctaText">Contact Softina Ventures today.</p>
+        </div>
+        <a href="contact.html" class="btn btn-light" data-i18n="contactUs">Contact Us →</a>
+    </div>
+</section>
 
-      console.error("Softina Comment Submission Error:", error);
+<!-- SOFTINA PUBLIC COMMENTS -->
+<section class="public-comments-section" id="public-comments">
 
-      showStatus(
-        error.message || "An kasa aika comment. Sake gwadawa.",
-        "error"
-      );
+    <div class="container">
 
-    } finally {
+        <div class="comments-heading">
+            <span>YOUR VOICE MATTERS</span>
+            <h2>What Do You Think?</h2>
+            <p>
+                Share your experience, feedback or suggestions.
+                Your opinion matters to Softina Ventures.
+            </p>
+        </div>
 
-      submitButton.disabled = false;
-      submitButton.textContent = "Aika Comment";
+        <div class="comments-wrapper">
 
-    }
+            <form id="publicCommentForm" class="public-comment-form">
 
-  });
+                <h3>Leave a Comment</h3>
 
-  // Loda comments lokacin buɗe shafin
-  loadComments();
+                <label for="commentName">Your Name</label>
+                <input
+                    type="text"
+                    id="commentName"
+                    name="name"
+                    maxlength="80"
+                    placeholder="Enter your name"
+                    required
+                >
 
-  // Sabunta comments idan wani ya aika sabon comment
-  supabase
-    .channel("softina-public-comments-live")
-    .on(
-      "postgres_changes",
-      {
-        event: "INSERT",
-        schema: "public",
-        table: "public_comments",
-        filter: "is_public=eq.true"
-      },
-      function () {
-        loadComments();
-      }
-    )
-    .subscribe();
+                <label for="commentMessage">Your Comment</label>
+                <textarea
+                    id="commentMessage"
+                    name="message"
+                    rows="5"
+                    maxlength="2000"
+                    placeholder="Write your comment here..."
+                    required
+                ></textarea>
 
-});
-</script>
+                <button type="submit" id="commentSubmit">
+                    Submit Comment
+                </button>
 
+                <p id="commentStatus" role="status" aria-live="polite"></p>
+
+            </form>
+
+            <div class="published-comments">
+
+                <h3>What Our Visitors Say</h3>
+
+                <div id="publicCommentsList">
+                    Comments will appear here.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
 <!-- END SOFTINA PUBLIC COMMENTS -->
 
+</main>
 
-    <p class="softina-footer-message">
-        Follow us for updates, new products and more.
-    </p>
+<footer class="footer">
+    <div class="container footer-grid">
 
-    <div class="softina-footer-copyright">
-        &copy; <span id="softina-footer-year"></span>
-        Softina Natural Ventures. All Rights Reserved.
+        <div>
+            <a href="index.html" class="brand footer-brand">
+    <img src="images/softina-ventures-logo.png"
+         alt="Softina Ventures Official Logo"
+         class="official-softina-logo">
+</a>
+            <p data-i18n="footerDescription">Quality products and trusted services for everyday needs.</p>
+        </div>
+
+        <div>
+            <h3 data-i18n="quickLinks">Quick Links</h3>
+            <a href="index.html" data-i18n="home">Home</a>
+            <a href="about.html" data-i18n="about">About Us</a>
+            <a href="products.html" data-i18n="products">Products</a>
+            <a href="services.html" data-i18n="services">Services</a>
+            <a href="partnership.html">Partnerships</a>
+            <a href="distributors.html">Distributors</a>
+            <a href="contact.html" data-i18n="contact">Contact</a>
+            <a href="index.html#public-comments">Public Comments</a>
+        </div>
+
+        <div>
+            <h3 data-i18n="customerSupport">Customer Support</h3>
+            <a href="contact.html" data-i18n="contactUs">Contact Us</a>
+            <a href="track-order.html" data-i18n="trackOrder">Track Order</a>
+            <a href="cart.html" data-i18n="shoppingCart">Shopping Cart</a>
+        </div>
+
+        <div>
+            <h3 data-i18n="myAccount">My Account</h3>
+            <a href="account.html" data-i18n="accountDashboard">Account Dashboard</a>
+            <a href="login.html" data-i18n="login">Login</a>
+            <a href="register.html" data-i18n="register">Create Account</a>
+        </div>
+
+        <div>
+            <h3 data-i18n="ourValues">Our Values</h3>
+            <p data-i18n="quality">Quality</p>
+            <p data-i18n="integrity">Integrity</p>
+            <p data-i18n="customerSatisfaction">Customer Satisfaction</p>
+        </div>
+        <!-- SOFTINA SOCIAL MEDIA -->
+<div class="footer-social">
+    <h3>Connect With Us</h3>
+    <p>Follow Softina Ventures for updates, products and business information.</p>
+
+    <div class="footer-social-links">
+        <a href="https://www.facebook.com/likitansoftina" target="_blank" rel="noopener noreferrer">Facebook</a>
+
+        <a href="https://www.facebook.com/SoftinaNaturalVentures" target="_blank" rel="noopener noreferrer">Facebook 2</a>
+
+        <a href="https://www.instagram.com/likitan_softina1/" target="_blank" rel="noopener noreferrer">Instagram</a>
+
+        <a href="https://x.com/softina_herbal" target="_blank" rel="noopener noreferrer">X Herbal</a>
+
+        <a href="https://x.com/Softina_Global" target="_blank" rel="noopener noreferrer">X Global</a>
+
+        <a href="https://www.tiktok.com/@likitan_softina" target="_blank" rel="noopener noreferrer">TikTok</a>
+
+        <a href="https://www.youtube.com/@Likitan_Softina" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </div>
+</div>
+<!-- END SOFTINA SOCIAL MEDIA -->
+
     </div>
 
+    <div class="footer-bottom">
+        <div class="container">
+            © <span id="year"></span> Softina Ventures.
+            <span data-i18n="rightsReserved">All Rights Reserved.</span>
+        </div>
+    </div>
 </footer>
 
-<style>
-.softina-footer {
-    background: #123d2a;
-    color: #fff;
-    text-align: center;
-    padding: 30px 15px 18px;
-    margin-top: 35px;
-}
-
-.softina-footer h3 {
-    margin: 0 0 12px;
-    font-size: 23px;
-}
-
-.softina-footer p {
-    max-width: 650px;
-    margin: 10px auto 18px;
-    line-height: 1.7;
-}
-
-.softina-social-icons {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin: 22px 0;
-}
-
-.softina-social-icons a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    color: #fff;
-    font-size: 21px;
-    text-decoration: none;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.softina-social-icons a:hover {
-    transform: translateY(-5px);
-    opacity: 0.85;
-}
-
-.softina-facebook {
-    background: #1877f2;
-}
-
-.softina-instagram {
-    background: linear-gradient(
-        45deg, #feda75, #fa7e1e, #d62976, #962fbf
-    );
-}
-
-.softina-x {
-    background: #000;
-}
-
-.softina-tiktok {
-    background: #111;
-}
-
-.softina-youtube {
-    background: #ff0000;
-}
-
-.softina-footer-message {
-    font-size: 14px;
-}
-
-.softina-footer-copyright {
-    border-top: 1px solid rgba(255,255,255,0.2);
-    padding-top: 16px;
-    margin-top: 22px;
-    font-size: 13px;
-}
-
-@media (max-width: 480px) {
-    .softina-footer {
-        padding: 25px 12px 15px;
-    }
-
-    .softina-social-icons {
-        gap: 12px;
-    }
-
-    .softina-social-icons a {
-        width: 42px;
-        height: 42px;
-        font-size: 19px;
-    }
-}
-</style>
+<script src="assets/js/translations.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/cart.js"></script>
 
 <script>
 (function () {
-    const yearElement =
-        document.getElementById("softina-footer-year");
+    "use strict";
 
-    if (yearElement) {
-        yearElement.textContent = new Date().getFullYear();
+    function initializeHealthSlider() {
+
+        const slider = document.getElementById("healthAwarenessSlider");
+
+        if (!slider) return;
+
+        const slides = slider.querySelectorAll(".health-slide");
+        const dots = document.querySelectorAll("#healthSliderDots button");
+
+        const previousButton = document.getElementById("healthPrev");
+        const nextButton = document.getElementById("healthNext");
+
+        if (slides.length < 2) return;
+
+        let currentSlide = 0;
+        let autoSlide = null;
+
+        function showSlide(index) {
+
+            currentSlide = (index + slides.length) % slides.length;
+
+            slides.forEach(function (slide, i) {
+                slide.classList.toggle("active", i === currentSlide);
+            });
+
+            dots.forEach(function (dot, i) {
+                dot.classList.toggle("active", i === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function startAutoSlide() {
+            clearInterval(autoSlide);
+            autoSlide = setInterval(nextSlide, 5000);
+        }
+
+        function pauseAutoSlide() {
+            clearInterval(autoSlide);
+        }
+
+        if (nextButton) {
+            nextButton.addEventListener("click", function () {
+                nextSlide();
+                startAutoSlide();
+            });
+        }
+
+        if (previousButton) {
+            previousButton.addEventListener("click", function () {
+                showSlide(currentSlide - 1);
+                startAutoSlide();
+            });
+        }
+
+        dots.forEach(function (dot, index) {
+            dot.addEventListener("click", function () {
+                showSlide(index);
+                startAutoSlide();
+            });
+        });
+
+        slider.addEventListener("mouseenter", pauseAutoSlide);
+        slider.addEventListener("mouseleave", startAutoSlide);
+
+        showSlide(0);
+        startAutoSlide();
     }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initializeHealthSlider);
+    } else {
+        initializeHealthSlider();
+    }
+
 })();
 </script>
 
+<script>
+(function () {
+    "use strict";
 
+    function updateHealthLanguage() {
+
+        const language = localStorage.getItem("softina_language") || "en";
+
+        document.querySelectorAll("[data-health-en][data-health-ha]")
+            .forEach(function (element) {
+
+                const text = language === "ha"
+                    ? element.getAttribute("data-health-ha")
+                    : element.getAttribute("data-health-en");
+
+                element.textContent = text;
+            });
+    }
+
+    updateHealthLanguage();
+
+    window.addEventListener("softinaLanguageChanged", function () {
+        updateHealthLanguage();
+    });
+
+})();
+</script>
 
 </body>
 </html>

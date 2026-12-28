@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Discover Softina Academy of Herbal Medicine, promoting education, research and knowledge in herbal medicine.">
+
+    <title>Softina Academy | Softina Ventures</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        .academy-hero {
+            padding: 100px 6%;
+            text-align: center;
+            color: #fff;
+            background: linear-gradient(135deg, #073d29, #087443);
+        }
+
+        .academy-hero-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .academy-hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .academy-hero p {
+            color: #e5f3eb;
+            line-height: 1.9;
+            font-size: 1.08rem;
+        }
+
+        .academy-section {
+            padding: 75px 6%;
+        }
+
+        .academy-container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .academy-heading {
+            max-width: 760px;
+            margin: 0 auto 45px;
+            text-align: center;
+        }
+
+        .academy-heading span {
+            color: #087443;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .academy-heading h2 {
+            color: #10251b;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin: 12px 0;
+        }
+
+        .academy-heading p {
+            color: #66756c;
+            line-height: 1.8;
+        }
+
+        .academy-intro {
+            background: #f7faf8;
+        }
+
+        .academy-intro-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .academy-intro-text h2 {
+            color: #10251b;
+            font-size: 2rem;
+            margin-bottom: 18px;
+        }
+
+        .academy-intro-text p {
+            color: #66756c;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        .academy-highlight {
+            padding: 32px;
+            background: #fff;
+            border-radius: 15px;
+            border-left: 5px solid #087443;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+        }
+
+        .academy-highlight h3 {
+            color: #087443;
+            margin-bottom: 15px;
+        }
+
+        .academy-highlight p {
+            color: #66756c;
+            line-height: 1.8;
+        }
+
+        .academy-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .academy-card {
+            padding: 32px;
+            background: #fff;
+            border: 1px solid #e7eee8;
+            border-radius: 14px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+        }
+
+        .academy-card .number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #e8f5ed;
+            color: #087443;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .academy-card h3 {
+            color: #10251b;
+            margin-bottom: 12px;
+        }
+
+        .academy-card p {
+            color: #66756c;
+            line-height: 1.8;
+        }
+
+        .academy-values {
+            background: #f7faf8;
+        }
+
+        .academy-value-list {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .academy-value {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            padding: 25px;
+            background: #fff;
+            border: 1px solid #e7eee8;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+
+        .academy-value-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #087443;
+            color: #fff;
+            border-radius: 50%;
+            font-weight: 700;
+        }
+
+        .academy-value h3 {
+            color: #10251b;
+            margin-bottom: 8px;
+        }
+
+        .academy-value p {
+            color: #66756c;
+            line-height: 1.8;
+        }
+
+        .academy-cta {
+            padding: 80px 6%;
+            text-align: center;
+            color: #fff;
+            background: linear-gradient(135deg, #073d29, #087443);
+        }
+
+        .academy-cta-content {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .academy-cta h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 18px;
+        }
+
+        .academy-cta p {
+            color: #e5f3eb;
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        .academy-button {
+            display: inline-block;
+            padding: 14px 30px;
+            background: #fff;
+            color: #087443;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: 700;
+        }
+
+        .academy-button:hover {
+            background: #e8f5ed;
+        }
+
+        @media(max-width: 768px) {
+            .academy-section {
+                padding: 55px 6%;
+            }
+
+            .academy-intro-grid,
+            .academy-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .academy-highlight {
+                padding: 25px;
+            }
+
+            .academy-value {
+                gap: 14px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+    <div class="container header-inner">
+
+        <a href="index.html" class="brand">
+            <span>Softina</span> Ventures
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-menu" id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="products.html">Products</a>
+            <a href="services.html">Services</a>
+            <a href="partnerships.html">Partnerships</a>
+            <a href="distributors.html">Distributors</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- HERO -->
+<section class="academy-hero">
+    <div class="academy-hero-content">
+
+        <h1>Softina Academy of Herbal Medicine</h1>
+
+        <p>
+            Promoting education, knowledge, research and
+            responsible understanding of herbal medicine
+            and natural health.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- INTRODUCTION -->
+<section class="academy-section academy-intro">
+    <div class="academy-container">
+
+        <div class="academy-intro-grid">
+
+            <div class="academy-intro-text">
+
+                <h2>Knowledge Through Education</h2>
+
+                <p>
+                    Softina Academy of Herbal Medicine is an
+                    educational initiative associated with
+                    Softina Ventures.
+                </p>
+
+                <p>
+                    The Academy promotes the understanding of
+                    herbal medicine, natural health and the
+                    responsible use of knowledge in health
+                    and wellness.
+                </p>
+
+                <p>
+                    We believe that education, research and
+                    continuous learning are important in
+                    developing knowledge and professional
+                    understanding of herbal medicine.
+                </p>
+
+            </div>
+
+            <div class="academy-highlight">
+
+                <h3>Our Educational Focus</h3>
+
+                <p>
+                    Encouraging learning, research awareness,
+                    responsible knowledge sharing and a better
+                    understanding of herbal medicine and
+                    natural wellness.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ACADEMY FOCUS -->
+<section class="academy-section">
+    <div class="academy-container">
+
+        <div class="academy-heading">
+
+            <span>Learning & Development</span>
+
+            <h2>Our Areas of Focus</h2>
+
+            <p>
+                The Academy is committed to promoting
+                knowledge and learning in relevant areas
+                of herbal medicine and natural health.
+            </p>
+
+        </div>
+
+        <div class="academy-grid">
+
+            <div class="academy-card">
+                <span class="number">01</span>
+
+                <h3>Herbal Medicine Education</h3>
+
+                <p>
+                    Promoting knowledge and understanding
+                    of herbal medicine, medicinal plants
+                    and their traditional applications.
+                </p>
+            </div>
+
+            <div class="academy-card">
+                <span class="number">02</span>
+
+                <h3>Research & Knowledge</h3>
+
+                <p>
+                    Encouraging interest in research,
+                    evidence-based learning and the
+                    responsible sharing of knowledge.
+                </p>
+            </div>
+
+            <div class="academy-card">
+                <span class="number">03</span>
+
+                <h3>Natural Health Awareness</h3>
+
+                <p>
+                    Supporting public education on natural
+                    health, wellness and responsible
+                    health-related decisions.
+                </p>
+            </div>
+
+            <div class="academy-card">
+                <span class="number">04</span>
+
+                <h3>Continuous Learning</h3>
+
+                <p>
+                    Encouraging continuous learning and
+                    professional development in herbal
+                    medicine and related fields.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- VALUES -->
+<section class="academy-section academy-values">
+    <div class="academy-container">
+
+        <div class="academy-heading">
+
+            <span>Our Principles</span>
+
+            <h2>What Guides the Academy</h2>
+
+            <p>
+                Our educational activities are guided by
+                principles that promote responsible
+                knowledge and learning.
+            </p>
+
+        </div>
+
+        <div class="academy-value-list">
+
+            <div class="academy-value">
+                <span class="academy-value-icon">01</span>
+
+                <div>
+                    <h3>Knowledge</h3>
+
+                    <p>
+                        Promoting access to useful and
+                        responsible educational information.
+                    </p>
+                </div>
+            </div>
+
+            <div class="academy-value">
+                <span class="academy-value-icon">02</span>
+
+                <div>
+                    <h3>Research</h3>
+
+                    <p>
+                        Encouraging research awareness,
+                        critical thinking and continuous
+                        improvement of knowledge.
+                    </p>
+                </div>
+            </div>
+
+            <div class="academy-value">
+                <span class="academy-value-icon">03</span>
+
+                <div>
+                    <h3>Responsibility</h3>
+
+                    <p>
+                        Supporting responsible communication
+                        and understanding of health-related
+                        information.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CTA -->
+<section class="academy-cta">
+    <div class="academy-cta-content">
+
+        <h2>Connect With Softina Academy</h2>
+
+        <p>
+            For enquiries about the Academy, educational
+            activities and possible learning opportunities,
+            contact Softina Ventures.
+        </p>
+
+        <a href="contact.html" class="academy-button">
+            Contact Us
+        </a>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-column">
+                <h3>Softina Ventures</h3>
+
+                <p>
+                    Amana • Gaskiya • Inganci.
+                    Promoting knowledge, quality and
+                    responsible business in natural
+                    health and wellness.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="products.html">Products</a>
+                <a href="services.html">Services</a>
+                <a href="academy.html">Academy</a>
+                <a href="partnerships.html">Partnerships</a>
+                <a href="distributors.html">Distributors</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Customer Support</h3>
+
+                <a href="contact.html">Contact Us</a>
+                <a href="account.html">My Account</a>
+                <a href="track-order.html">Track Order</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; <span class="current-year"></span>
+                Softina Ventures. All Rights Reserved.
+            </p>
+        </div>
+
+    </div>
+</footer>
+
+
+<script src="assets/js/translations.js"></script>
+<script src="assets/js/main.js"></script>
+
+</body>
+</html>
+

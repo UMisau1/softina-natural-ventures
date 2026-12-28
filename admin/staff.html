@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Staff & Permissions | Softina Ventures</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+        .staff-page {
+            padding: 30px;
+            color: #24352b;
+        }
+
+        .staff-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .staff-header h1 {
+            margin: 0 0 6px;
+        }
+
+        .staff-header p {
+            margin: 0;
+            color: #718078;
+        }
+
+        .staff-back {
+            color: #087443;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .staff-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .staff-stat {
+            background: #fff;
+            border: 1px solid #e6ece8;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .staff-stat span {
+            display: block;
+            color: #718078;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .staff-stat strong {
+            font-size: 26px;
+            color: #087443;
+        }
+
+        .staff-panel {
+            background: #fff;
+            border: 1px solid #e6ece8;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 22px;
+        }
+
+        .staff-panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .staff-panel-header h2 {
+            margin: 0;
+            font-size: 19px;
+        }
+
+        .staff-toolbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .staff-toolbar input,
+        .staff-toolbar select {
+            padding: 11px 13px;
+            border: 1px solid #dce5df;
+            border-radius: 7px;
+            min-width: 180px;
+            font: inherit;
+            background: #fff;
+        }
+
+        .staff-toolbar input {
+            flex: 1;
+        }
+
+        .staff-table-wrap {
+            overflow-x: auto;
+        }
+
+        .staff-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        .staff-table th,
+        .staff-table td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #edf1ee;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .staff-table th {
+            color: #718078;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .staff-empty {
+            text-align: center !important;
+            padding: 55px 20px !important;
+            color: #78857d;
+        }
+
+        .staff-empty h3 {
+            color: #24352b;
+            margin: 0 0 8px;
+        }
+
+        .staff-empty p {
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .staff-status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .staff-active {
+            background: #e2f5e9;
+            color: #087443;
+        }
+
+        .staff-inactive {
+            background: #f0eeee;
+            color: #696969;
+        }
+
+        .staff-role {
+            display: inline-block;
+            background: #edf3ef;
+            color: #315b42;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .staff-notice {
+            padding: 15px;
+            background: #f3f7f4;
+            border-radius: 8px;
+            color: #52665a;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .staff-primary-btn {
+            background: #087443;
+            color: #fff;
+            border: 0;
+            border-radius: 7px;
+            padding: 11px 17px;
+            font-weight: 600;
+            cursor: not-allowed;
+            opacity: .6;
+        }
+
+        .permissions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .permission-item {
+            border: 1px solid #e6ece8;
+            border-radius: 8px;
+            padding: 13px;
+        }
+
+        .permission-item strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #315b42;
+        }
+
+        .permission-item span {
+            color: #718078;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        @media(max-width: 900px) {
+            .staff-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .staff-page {
+                padding: 16px;
+            }
+
+            .staff-stats {
+                gap: 10px;
+            }
+
+            .staff-stat {
+                padding: 14px;
+            }
+
+            .staff-stat strong {
+                font-size: 21px;
+            }
+
+            .staff-panel {
+                padding: 14px;
+            }
+
+            .staff-toolbar input,
+            .staff-toolbar select {
+                width: 100%;
+            }
+
+            .permissions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="staff-page">
+
+    <header class="staff-header">
+        <div>
+            <h1>Staff & Permissions</h1>
+            <p>Manage administrators, staff accounts and access permissions.</p>
+        </div>
+
+        <a href="index.html" class="staff-back">
+            ← Back to Dashboard
+        </a>
+    </header>
+
+    <!-- STAFF STATISTICS -->
+    <section class="staff-stats">
+
+        <div class="staff-stat">
+            <span>Total Staff</span>
+            <strong>—</strong>
+        </div>
+
+        <div class="staff-stat">
+            <span>Active Staff</span>
+            <strong>—</strong>
+        </div>
+
+        <div class="staff-stat">
+            <span>Inactive Staff</span>
+            <strong>—</strong>
+        </div>
+
+        <div class="staff-stat">
+            <span>Administrators</span>
+            <strong>—</strong>
+        </div>
+
+    </section>
+
+    <!-- STAFF MANAGEMENT -->
+    <section class="staff-panel">
+
+        <div class="staff-panel-header">
+            <div>
+                <h2>Staff Accounts</h2>
+            </div>
+
+            <button class="staff-primary-btn" type="button" disabled>
+                + Add New Staff
+            </button>
+        </div>
+
+        <div class="staff-toolbar">
+
+            <input
+                type="search"
+                placeholder="Search staff name or email..."
+                disabled
+            >
+
+            <select disabled>
+                <option>All Roles</option>
+                <option>Super Admin</option>
+                <option>Administrator</option>
+                <option>Product Manager</option>
+                <option>Order Manager</option>
+                <option>Customer Support</option>
+                <option>Content Manager</option>
+            </select>
+
+            <select disabled>
+                <option>All Statuses</option>
+                <option>Active</option>
+                <option>Inactive</option>
+            </select>
+
+        </div>
+
+        <div class="staff-table-wrap">
+
+            <table class="staff-table">
+
+                <thead>
+                    <tr>
+                        <th>Staff Member</th>
+                        <th>Email Address</th>
+                        <th>Role</th>
+                        <th>Permissions</th>
+                        <th>Status</th>
+                        <th>Date Added</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td colspan="7" class="staff-empty">
+                            <h3>No Staff Accounts Available</h3>
+                            <p>
+                                Staff accounts will appear here when the
+                                administration and authentication system
+                                is connected.
+                            </p>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- ROLE MANAGEMENT -->
+    <section class="staff-panel">
+
+        <div class="staff-panel-header">
+            <h2>Staff Roles & Access Levels</h2>
+        </div>
+
+        <p style="color:#718078;line-height:1.7;margin-top:0;">
+            The following roles define the access structure planned for
+            Softina Ventures administration.
+        </p>
+
+        <div class="permissions-grid">
+
+            <div class="permission-item">
+                <strong>Super Admin</strong>
+                <span>
+                    Full administrative access, staff management,
+                    website settings and all dashboard modules.
+                </span>
+            </div>
+
+            <div class="permission-item">
+                <strong>Administrator</strong>
+                <span>
+                    General dashboard management, subject to permissions
+                    assigned by the Super Admin.
+                </span>
+            </div>
+
+            <div class="permission-item">
+                <strong>Product Manager</strong>
+                <span>
+                    Manage products, product images, prices, stock
+                    and product categories.
+                </span>
+            </div>
+
+            <div class="permission-item">
+                <strong>Order Manager</strong>
+                <span>
+                    View and manage customer orders, payment records
+                    and order status.
+                </span>
+            </div>
+
+            <div class="permission-item">
+                <strong>Customer Support</strong>
+                <span>
+                    Access customer information and handle customer
+                    support activities.
+                </span>
+            </div>
+
+            <div class="permission-item">
+                <strong>Content Manager</strong>
+                <span>
+                    Manage website content, customer reviews,
+                    comments and related information.
+                </span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PERMISSION MODULES -->
+    <section class="staff-panel">
+
+        <div class="staff-panel-header">
+            <h2>Permission Categories</h2>
+        </div>
+
+        <div class="permissions-grid">
+
+            <div class="permission-item">
+                <strong>Dashboard Access</strong>
+                <span>View dashboard statistics and activities.</span>
+            </div>
+
+            <div class="permission-item">
+                <strong>Products Management</strong>
+                <span>Create, edit, publish and manage products.</span>
+            </div>
+
+            <div class="permission-item">
+                <strong>Categories Management</strong>
+                <span>Create and manage product categories.</span>
+            </div>
+
+            <div class="permission-item">
+                <strong>Orders Management</strong>
+                <span>View orders and update order statuses.</span>
+            </div>
+
+            <div class="permission-item">
+                <strong>Customers Management</strong>
+                <span>Manage customer accounts and information.</span>
+            </div>
+
+            <div class="permission-item">
+                <strong>Reviews & Comments</strong>
+                <span>Review, approve, hide and manage customer feedback.</span>
+            </div>
+
+            <div class="permission-item">
+                <strong>Website Settings</strong>
+                <span>Manage website configuration and content settings.</span>
+            </div>
+
+            <div class="permission-item">
+                <strong>Reports & Analytics</strong>
+                <span>Access business reports and performance information.</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="staff-notice">
+        Staff accounts, role assignments and permissions are not active yet.
+        They will be implemented with secure authentication and database
+        access controls. Access restrictions must be enforced by the backend,
+        not merely by hiding dashboard pages.
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your Softina Ventures customer account.">
+    <title>My Account | Softina Ventures</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+
+        <a href="index.html" class="brand">
+            <span class="brand-name">SOFTINA</span>
+            <span class="brand-subtitle">VENTURES</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open menu" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="index.html" data-i18n="home">Home</a>
+            <a href="about.html" data-i18n="about">About Us</a>
+            <a href="products.html" data-i18n="products">Products</a>
+            <a href="services.html" data-i18n="services">Services</a>
+            <a href="contact.html" data-i18n="contact">Contact</a>
+            <a href="track-order.html" data-i18n="trackOrder">Track Order</a>
+            <a href="cart.html" class="nav-btn">
+                <span data-i18n="cart">Cart</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+            <a href="account.html" data-i18n="myAccount">My Account</a>
+        </nav>
+
+        <div class="language-switcher" aria-label="Select language">
+            <button type="button" data-language="ha">HA</button>
+            <span>|</span>
+            <button type="button" data-language="en">EN</button>
+        </div>
+
+    </div>
+</header>
+
+<section class="page-hero">
+    <div class="container">
+
+        <p class="breadcrumbs">
+            <a href="index.html" data-i18n="home">Home</a> /
+            <span data-i18n="myAccount">My Account</span>
+        </p>
+
+        <h1 data-i18n="myAccount">My Account</h1>
+
+        <p data-i18n="accountPageText">
+            Manage your customer information and view your orders.
+        </p>
+
+    </div>
+</section>
+
+<main class="container customer-account-page">
+
+    <div class="account-welcome">
+
+        <div>
+            <h2 data-i18n="welcomeToYourAccount">
+                Welcome to Your Account
+            </h2>
+
+            <p id="accountCustomerEmail"
+               data-i18n="accountEmailPlaceholder">
+                Your customer account information will appear here.
+            </p>
+        </div>
+
+        <a href="products.html"
+           class="btn btn-primary"
+           data-i18n="continueShopping">
+            Continue Shopping
+        </a>
+
+    </div>
+
+    <div class="account-dashboard-grid">
+
+        <section class="account-panel">
+
+            <h3 data-i18n="personalInformation">
+                Personal Information
+            </h3>
+
+            <div class="account-information-row">
+                <span data-i18n="fullName">Full Name</span>
+                <strong id="accountCustomerName">Not connected yet</strong>
+            </div>
+
+            <div class="account-information-row">
+                <span data-i18n="emailAddress">Email Address</span>
+                <strong id="accountEmail">Not connected yet</strong>
+            </div>
+
+            <div class="account-information-row">
+                <span data-i18n="phoneNumber">Phone Number</span>
+                <strong id="accountPhone">Not connected yet</strong>
+            </div>
+
+            <p class="account-note" data-i18n="accountProfileNote">
+                Your profile information will be loaded securely from your customer account.
+            </p>
+
+        </section>
+
+        <section class="account-panel">
+
+            <h3 data-i18n="orderHistory">
+                Order History
+            </h3>
+
+            <div id="customerOrderHistory" class="account-empty-state">
+
+                <p data-i18n="orderHistoryPlaceholder">
+                    Your previous orders will appear here after the order system is connected.
+                </p>
+
+                <a href="products.html" data-i18n="browseProducts">
+                    Browse Products
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <section class="account-panel account-security-panel">
+
+        <h3 data-i18n="accountSecurity">
+            Account Security
+        </h3>
+
+        <p data-i18n="accountSecurityText">
+            Password changes and account security settings will be managed through secure authentication.
+        </p>
+
+        <button type="button"
+                id="customerLogoutButton"
+                class="btn btn-outline"
+                data-i18n="logout">
+            Logout
+        </button>
+
+        <p id="accountMessage" class="form-status" role="status"></p>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+
+        <p>
+            &copy; <span class="current-year"></span>
+            Softina Ventures.
+            <span data-i18n="rightsReserved">All Rights Reserved.</span>
+        </p>
+
+    </div>
+</footer>
+
+<script src="assets/js/translations.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/auth.js"></script>
+
+</body>
+</html>

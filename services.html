@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the services offered by Softina Ventures.">
+    <title>Our Services | Softina Ventures</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+.professional-services {
+    padding: 80px 6%;
+    background: #f7faf8;
+}
+
+.professional-services-container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.professional-services-heading {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 40px;
+}
+
+.professional-services-heading span {
+    color: #087443;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.professional-services-heading h2 {
+    color: #10251b;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin: 12px 0;
+}
+
+.professional-services-heading p {
+    color: #66756c;
+    line-height: 1.8;
+}
+
+.professional-services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.professional-service-card {
+    background: #fff;
+    padding: 28px;
+    border: 1px solid #e5eee7;
+    border-radius: 14px;
+}
+
+.professional-service-card .service-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.professional-service-card h3 {
+    color: #10251b;
+    margin-bottom: 10px;
+}
+
+.professional-service-card p {
+    color: #66756c;
+    line-height: 1.8;
+    margin: 5px 0;
+}
+
+@media (max-width: 700px) {
+    .professional-services-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="container">
+        <span data-i18n="welcome">Welcome to Softina Ventures</span>
+        <span data-i18n="topValues">Quality • Trust • Excellence</span>
+    </div>
+</div>
+
+<header class="header">
+    <div class="container navbar">
+
+        <a href="index.html" class="brand">
+            <span class="brand-icon">S</span>
+            <span><strong>SOFTINA</strong><small>VENTURES</small></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Toggle navigation" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav id="mainNav">
+            <a href="index.html" data-i18n="home">Home</a>
+            <a href="about.html" data-i18n="about">About Us</a>
+            <a href="products.html" data-i18n="products">Products</a>
+            <a href="services.html" class="active" data-i18n="services">Services</a>
+            <a href="contact.html" data-i18n="contact">Contact</a>
+            <a href="track-order.html" data-i18n="trackOrder">Track Order</a>
+            <a href="cart.html" data-i18n="shoppingCart">Shopping Cart</a>
+            <a href="account.html" data-i18n="myAccount">My Account</a>
+        </nav>
+
+        <div class="language-switcher" aria-label="Select language">
+            <button type="button" data-language="ha">HA</button>
+            <span>|</span>
+            <button type="button" data-language="en">EN</button>
+        </div>
+
+        <a href="cart.html" class="nav-btn">
+            <span data-i18n="cart">Cart</span>
+            (<span id="cart-count">0</span>)
+        </a>
+
+    </div>
+</header>
+
+<main>
+
+    <section class="page-hero">
+        <div class="container">
+            <span class="eyebrow" data-i18n="servicesEyebrow">HOW WE CAN HELP</span>
+
+            <h1 data-i18n="servicesPageTitle">Our Services</h1>
+
+            <p data-i18n="servicesPageText">Discover how Softina Ventures aims to serve its customers.</p>
+
+            <div class="breadcrumbs">
+                <a href="index.html" data-i18n="home">Home</a> /
+                <span data-i18n="services">Services</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="eyebrow" data-i18n="businessServicesEyebrow">OUR BUSINESS SERVICES</span>
+
+                <h2 data-i18n="servicesHeading">Designed Around Our Customers</h2>
+
+                <p data-i18n="servicesIntro">Our service information can be expanded as the business catalogue develops.</p>
+            </div>
+
+            <div class="service-grid">
+
+                <article class="service-card">
+                    <span>01</span>
+                    <div>🛍️</div>
+                    <h3 data-i18n="serviceProductSales">Product Sales</h3>
+                    <p data-i18n="serviceProductSalesText">Discover and enquire about products available through Softina Ventures.</p>
+                </article>
+
+                <article class="service-card">
+                    <span>02</span>
+                    <div>📦</div>
+                    <h3 data-i18n="serviceOrderAssistance">Order Assistance</h3>
+                    <p data-i18n="serviceOrderAssistanceText">Get assistance with product enquiries and order-related questions.</p>
+                </article>
+
+                <article class="service-card">
+                    <span>03</span>
+                    <div>🤝</div>
+                    <h3 data-i18n="serviceCustomerSupport">Customer Support</h3>
+                    <p data-i18n="serviceCustomerSupportText">Contact our business for assistance and general enquiries.</p>
+                </article>
+
+                <article class="service-card">
+                    <span>04</span>
+                    <div>🏪</div>
+                    <h3 data-i18n="servicePhysicalSales">Physical Sales</h3>
+                    <p data-i18n="servicePhysicalSalesText">Our business system is being designed to support physical shop operations.</p>
+                </article>
+
+                <article class="service-card">
+                    <span>05</span>
+                    <div>🌐</div>
+                    <h3 data-i18n="serviceOnlineShopping">Online Shopping</h3>
+                    <p data-i18n="serviceOnlineShoppingText">Our online platform will support product discovery and online orders.</p>
+                </article>
+
+                <article class="service-card">
+                    <span>06</span>
+                    <div>💬</div>
+                    <h3 data-i18n="serviceGeneralEnquiries">General Enquiries</h3>
+                    <p data-i18n="serviceGeneralEnquiriesText">Reach out to us with questions about our business and offerings.</p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SOFTINA PROFESSIONAL SERVICES -->
+<section class="professional-services">
+    <div class="professional-services-container">
+
+        <div class="professional-services-heading">
+            <span>What We Offer | Ayyukanmu</span>
+            <h2>Our Professional Services</h2>
+            <p>
+                Explore our areas of service in natural health,
+                wellness, education and lifestyle.
+            </p>
+            <p>
+                Ku duba ayyukanmu a fannonin lafiya ta dabi'a,
+                walwala, ilimi da ingantaccen salon rayuwa.
+            </p>
+        </div>
+
+        <div class="professional-services-grid">
+
+            <div class="professional-service-card">
+                <div class="service-icon">🔬</div>
+                <h3>Research & Consultation</h3>
+                <p>Research-based information and professional guidance.</p>
+                <p>Bincike da shawarwari bisa ilimi da bayanan da suka dace.</p>
+            </div>
+
+            <div class="professional-service-card">
+                <div class="service-icon">🩺</div>
+                <h3>Online & Physical Consultation</h3>
+                <p>Consultation opportunities online and in person.</p>
+                <p>Shawarwari ta yanar gizo ko ganawa kai tsaye.</p>
+            </div>
+
+            <div class="professional-service-card">
+                <div class="service-icon">🧴</div>
+                <h3>Natural Cosmetics</h3>
+                <p>Natural cosmetic and personal-care products.</p>
+                <p>Kayan kwalliya da kula da jiki na dabi'a.</p>
+            </div>
+
+            <div class="professional-service-card">
+                <div class="service-icon">🌿</div>
+                <h3>Natural Supplements</h3>
+                <p>Natural supplement product offerings.</p>
+                <p>Kayan kari na abinci da sauran kayayyakin dabi'a.</p>
+            </div>
+
+            <div class="professional-service-card">
+                <div class="service-icon">🍵</div>
+                <h3>Herbal Tea</h3>
+                <p>Herbal tea products, including tea bags.</p>
+                <p>Shayin ganye, ciki har da wanda aka shirya a jakunkuna.</p>
+            </div>
+
+            <div class="professional-service-card">
+                <div class="service-icon">🥗</div>
+                <h3>Diet & Lifestyle</h3>
+                <p>Educational guidance on diet and healthy lifestyle.</p>
+                <p>Ilimi da shawarwari kan abinci da salon rayuwa mai kyau.</p>
+            </div>
+
+            <div class="professional-service-card">
+                <div class="service-icon">🌱</div>
+                <h3>Homeopathy</h3>
+                <p>Information and services relating to homeopathy.</p>
+                <p>Bayanai da ayyuka da suka shafi Homeopathy.</p>
+            </div>
+
+            <div class="professional-service-card">
+                <div class="service-icon">🎓</div>
+                <h3>Softina Academy</h3>
+                <p>Learning and educational opportunities.</p>
+                <p>Damar samun ilimi da horo ta Softina Academy.</p>
+            </div>
+
+            <div class="professional-service-card">
+                <div class="service-icon">💧</div>
+                <h3>Natural Oils</h3>
+                <p>Natural oils and related product offerings.</p>
+                <p>Man na dabi'a da sauran kayayyakin da suka danganci su.</p>
+            </div>
+
+            <div class="professional-service-card">
+                <div class="service-icon">🌶️</div>
+                <h3>Spices & Seasoning</h3>
+                <p>Spices and seasoning products.</p>
+                <p>Kayan yaji da kayan dandano na abinci.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <section class="cta">
+        <div class="container cta-inner">
+
+            <div>
+                <span class="eyebrow" data-i18n="assistanceEyebrow">NEED ASSISTANCE?</span>
+
+                <h2 data-i18n="servicesCtaTitle">Let's Talk About Your Needs.</h2>
+
+                <p data-i18n="servicesCtaText">Our contact page is available for your enquiries.</p>
+            </div>
+
+            <a href="contact.html" class="btn btn-light" data-i18n="contactUs">
+                Contact Us →
+            </a>
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+
+    <div class="container footer-grid">
+
+        <div>
+            <a href="index.html" class="brand footer-brand">
+                <span class="brand-icon">S</span>
+                <span><strong>SOFTINA</strong><small>VENTURES</small></span>
+            </a>
+
+            <p data-i18n="footerDescription">
+                Quality products and trusted services for everyday needs.
+            </p>
+        </div>
+
+        <div>
+            <h3 data-i18n="quickLinks">Quick Links</h3>
+            <a href="index.html" data-i18n="home">Home</a>
+            <a href="about.html" data-i18n="about">About Us</a>
+            <a href="products.html" data-i18n="products">Products</a>
+            <a href="services.html" data-i18n="services">Services</a>
+            <a href="contact.html" data-i18n="contact">Contact</a>
+        </div>
+
+        <div>
+            <h3 data-i18n="customerSupport">Customer Support</h3>
+            <a href="contact.html" data-i18n="contactUs">Contact Us</a>
+            <a href="track-order.html" data-i18n="trackOrder">Track Order</a>
+            <a href="cart.html" data-i18n="shoppingCart">Shopping Cart</a>
+        </div>
+
+        <div>
+            <h3 data-i18n="myAccount">My Account</h3>
+            <a href="account.html" data-i18n="accountDashboard">Account Dashboard</a>
+            <a href="login.html" data-i18n="login">Login</a>
+            <a href="register.html" data-i18n="register">Create Account</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container">
+            © <span class="current-year"></span> Softina Ventures.
+            <span data-i18n="rightsReserved">All Rights Reserved.</span>
+        </div>
+    </div>
+
+</footer>
+
+<script src="assets/js/translations.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/cart.js"></script>
+
+</body>
+</html>

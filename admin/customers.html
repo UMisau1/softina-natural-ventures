@@ -1,0 +1,919 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Customers Management | Softina Ventures</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        :root {
+            --green:#087443;
+            --dark:#10251b;
+            --light:#f5f8f6;
+            --muted:#718078;
+            --border:#e5ebe7;
+            --white:#fff;
+            --danger:#dc3545;
+        }
+
+        body {
+            font-family:Inter,sans-serif;
+            background:var(--light);
+            color:var(--dark);
+        }
+
+        button,input,select { font:inherit; }
+
+        .sidebar {
+            width:250px;
+            height:100vh;
+            position:fixed;
+            top:0;
+            left:0;
+            background:var(--dark);
+            color:white;
+            padding:25px 16px;
+            overflow-y:auto;
+            z-index:1000;
+            transition:.3s;
+        }
+
+        .brand {
+            padding:5px 12px 28px;
+            border-bottom:1px solid rgba(255,255,255,.12);
+            margin-bottom:25px;
+        }
+
+        .brand h2 { font-size:21px; }
+        .brand span { color:#d5b66e; }
+        .brand small {
+            display:block;
+            color:#aab8b0;
+            margin-top:6px;
+            font-size:11px;
+        }
+
+        .nav-label {
+            color:#8fa197;
+            font-size:10px;
+            font-weight:700;
+            letter-spacing:1.5px;
+            padding:0 12px;
+            margin:20px 0 10px;
+        }
+
+        .nav-link {
+            display:flex;
+            align-items:center;
+            gap:12px;
+            padding:12px;
+            margin-bottom:5px;
+            border-radius:8px;
+            text-decoration:none;
+            color:#c4d0c9;
+            font-size:13px;
+            transition:.2s;
+        }
+
+        .nav-link:hover,.nav-link.active {
+            background:var(--green);
+            color:white;
+        }
+
+        .nav-icon { width:20px; text-align:center; font-size:16px; }
+
+        .main { margin-left:250px; min-height:100vh; }
+
+        .topbar {
+            height:75px;
+            background:white;
+            border-bottom:1px solid var(--border);
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            padding:0 35px;
+        }
+
+        .topbar h3 { font-size:17px; }
+
+        .admin-info {
+            display:flex;
+            align-items:center;
+            gap:10px;
+            font-size:12px;
+            color:var(--muted);
+        }
+
+        .avatar {
+            width:35px;
+            height:35px;
+            border-radius:50%;
+            background:#e4f1e9;
+            color:var(--green);
+            display:grid;
+            place-items:center;
+            font-weight:800;
+        }
+
+        .content {
+            padding:35px;
+            max-width:1500px;
+            margin:auto;
+        }
+
+        .page-heading { margin-bottom:25px; }
+        .page-heading h1 { font-size:25px; margin-bottom:7px; }
+        .page-heading p { color:var(--muted); font-size:13px; }
+
+        .stats {
+            display:grid;
+            grid-template-columns:repeat(4,minmax(0,1fr));
+            gap:16px;
+            margin-bottom:25px;
+        }
+
+        .stat-card {
+            background:white;
+            padding:20px;
+            border:1px solid var(--border);
+            border-radius:10px;
+        }
+
+        .stat-card small { color:var(--muted); font-size:11px; }
+        .stat-card h2 { font-size:25px; margin-top:10px; }
+
+        .filters {
+            background:white;
+            padding:18px;
+            border:1px solid var(--border);
+            border-radius:10px;
+            display:flex;
+            gap:12px;
+            flex-wrap:wrap;
+            margin-bottom:20px;
+        }
+
+        .control {
+            padding:11px 13px;
+            border:1px solid var(--border);
+            border-radius:7px;
+            outline:none;
+            font-size:12px;
+            background:white;
+            color:var(--dark);
+        }
+
+        .control:focus { border-color:var(--green); }
+        .search { flex:1; min-width:200px; }
+
+        .table-card {
+            background:white;
+            border:1px solid var(--border);
+            border-radius:10px;
+            overflow:hidden;
+        }
+
+        .table-header {
+            padding:20px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:12px;
+            flex-wrap:wrap;
+            border-bottom:1px solid var(--border);
+        }
+
+        .table-header h3 { font-size:15px; }
+        .table-wrap { overflow-x:auto; }
+
+        table {
+            width:100%;
+            border-collapse:collapse;
+            min-width:900px;
+        }
+
+        th,td {
+            text-align:left;
+            padding:16px 18px;
+            border-bottom:1px solid var(--border);
+            font-size:12px;
+        }
+
+        th {
+            background:#f9fbf9;
+            color:var(--muted);
+            font-size:10px;
+            text-transform:uppercase;
+            letter-spacing:.6px;
+        }
+
+        td { color:#34443b; }
+
+        .customer-cell {
+            display:flex;
+            align-items:center;
+            gap:10px;
+        }
+
+        .customer-avatar {
+            width:35px;
+            height:35px;
+            border-radius:50%;
+            display:grid;
+            place-items:center;
+            background:#e7f1ea;
+            color:var(--green);
+            font-weight:800;
+            flex-shrink:0;
+        }
+
+        .customer-name {
+            font-weight:700;
+            color:var(--dark);
+        }
+
+        .customer-email {
+            color:var(--muted);
+            font-size:10px;
+            margin-top:4px;
+        }
+
+        .status {
+            display:inline-block;
+            padding:6px 10px;
+            border-radius:20px;
+            font-size:10px;
+            font-weight:700;
+        }
+
+        .active-status { background:#e7f5ec; color:#087443; }
+        .inactive-status { background:#fff0f0; color:#c52d3c; }
+
+        .action-btn {
+            border:none;
+            padding:8px 11px;
+            border-radius:6px;
+            cursor:pointer;
+            font-size:11px;
+            font-weight:600;
+            background:#edf3ff;
+            color:#315b9c;
+        }
+
+        .empty-state {
+            text-align:center;
+            padding:45px 20px;
+            color:var(--muted);
+            font-size:13px;
+        }
+
+        .pagination {
+            padding:15px 20px;
+            display:flex;
+            justify-content:space-between;
+            color:var(--muted);
+            font-size:11px;
+        }
+
+        .modal {
+            display:none;
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,.55);
+            z-index:2000;
+            align-items:center;
+            justify-content:center;
+            padding:20px;
+        }
+
+        .modal.show { display:flex; }
+
+        .modal-content {
+            background:white;
+            width:100%;
+            max-width:600px;
+            border-radius:12px;
+            padding:27px;
+            max-height:90vh;
+            overflow-y:auto;
+        }
+
+        .modal-heading {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:22px;
+        }
+
+        .modal-heading h2 { font-size:19px; }
+
+        .close-modal {
+            background:none;
+            border:none;
+            font-size:25px;
+            cursor:pointer;
+            color:var(--muted);
+        }
+
+        .profile-header {
+            display:flex;
+            align-items:center;
+            gap:15px;
+            padding-bottom:20px;
+            border-bottom:1px solid var(--border);
+            margin-bottom:20px;
+        }
+
+        .profile-avatar {
+            width:55px;
+            height:55px;
+            border-radius:50%;
+            background:#e7f1ea;
+            color:var(--green);
+            display:grid;
+            place-items:center;
+            font-size:20px;
+            font-weight:800;
+        }
+
+        .profile-header h3 { font-size:16px; margin-bottom:5px; }
+        .profile-header p { font-size:11px; color:var(--muted); }
+
+        .detail-grid {
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:18px;
+        }
+
+        .detail-item small {
+            display:block;
+            color:var(--muted);
+            font-size:10px;
+            margin-bottom:6px;
+        }
+
+        .detail-item strong {
+            font-size:12px;
+            overflow-wrap:anywhere;
+        }
+
+        .modal-actions {
+            display:flex;
+            justify-content:flex-end;
+            gap:10px;
+            margin-top:25px;
+            flex-wrap:wrap;
+        }
+
+        .btn {
+            border:none;
+            border-radius:7px;
+            padding:11px 16px;
+            cursor:pointer;
+            font-size:12px;
+            font-weight:600;
+        }
+
+        .btn-primary { background:var(--green); color:white; }
+        .btn-light { background:#edf2ee; color:var(--dark); }
+
+        .notice {
+            background:#fff8e8;
+            color:#795b19;
+            border:1px solid #f2e1b6;
+            padding:13px 15px;
+            border-radius:7px;
+            font-size:11px;
+            line-height:1.7;
+            margin-top:22px;
+        }
+
+        .menu-toggle {
+            display:none;
+            border:none;
+            background:none;
+            font-size:23px;
+            cursor:pointer;
+        }
+
+        @media(max-width:1100px) {
+            .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        }
+
+        @media(max-width:900px) {
+            .sidebar { transform:translateX(-100%); }
+            .sidebar.open { transform:translateX(0); }
+            .main { margin-left:0; }
+            .menu-toggle { display:block; }
+            .topbar { padding:0 20px; }
+            .content { padding:25px 18px; }
+        }
+
+        @media(max-width:550px) {
+            .stats { grid-template-columns:1fr 1fr; gap:10px; }
+            .stat-card { padding:15px; }
+            .stat-card h2 { font-size:20px; }
+            .page-heading h1 { font-size:21px; }
+            .detail-grid { grid-template-columns:1fr; }
+            .admin-info span { display:none; }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <h2>Softina <span>Ventures</span></h2>
+        <small>ADMINISTRATION PANEL</small>
+    </div>
+
+    <div class="nav-label">MAIN MENU</div>
+
+    <a href="index.html" class="nav-link"><span class="nav-icon">▦</span> Dashboard</a>
+    <a href="products.html" class="nav-link"><span class="nav-icon">▣</span> Products</a>
+    <a href="categories.html" class="nav-link"><span class="nav-icon">▤</span> Categories</a>
+    <a href="orders.html" class="nav-link"><span class="nav-icon">▧</span> Orders</a>
+    <a href="customers.html" class="nav-link active"><span class="nav-icon">♙</span> Customers</a>
+    <a href="reviews.html" class="nav-link"><span class="nav-icon">☆</span> Reviews</a>
+
+    <div class="nav-label">MANAGEMENT</div>
+
+    <a href="staff.html" class="nav-link"><span class="nav-icon">♧</span> Admin & Staff</a>
+    <a href="settings.html" class="nav-link"><span class="nav-icon">⚙</span> Settings</a>
+    <a href="reports.html" class="nav-link"><span class="nav-icon">▥</span> Reports</a>
+
+    <div class="nav-label">ACCOUNT</div>
+    <a href="login.html" class="nav-link"><span class="nav-icon">⇥</span> Logout</a>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <div style="display:flex;align-items:center;gap:15px;">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <h3>Customers Management</h3>
+        </div>
+
+        <div class="admin-info">
+            <div class="avatar">A</div>
+            <span>Administrator</span>
+        </div>
+    </header>
+
+    <section class="content">
+
+        <div class="page-heading">
+            <h1>Customers</h1>
+            <p>View and manage customer accounts and information.</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <small>Total Customers</small>
+                <h2 id="totalCustomers">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <small>Active Customers</small>
+                <h2 id="activeCustomers">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <small>Inactive Customers</small>
+                <h2 id="inactiveCustomers">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <small>Total Customer Spending</small>
+                <h2 id="totalSpending">₦0</h2>
+            </div>
+        </div>
+
+        <div class="filters">
+            <input
+                type="search"
+                class="control search"
+                id="searchCustomers"
+                placeholder="Search name, email or phone..."
+            >
+
+            <select class="control" id="statusFilter">
+                <option value="">All Account Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select>
+        </div>
+
+        <div class="table-card">
+
+            <div class="table-header">
+                <h3>All Customers</h3>
+                <span id="customerCount" style="font-size:11px;color:#718078;">
+                    0 customers
+                </span>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Registered</th>
+                            <th>Total Orders</th>
+                            <th>Total Spending</th>
+                            <th>Account Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="customersTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="empty-state" id="emptyState">
+                No customers available yet.
+            </div>
+
+            <div class="pagination">
+                <span id="paginationInfo">Showing 0 customers</span>
+                <span>Softina Ventures Admin</span>
+            </div>
+
+        </div>
+
+        <div class="notice">
+            <strong>Important:</strong> This is currently a frontend demonstration.
+            Sample customer records are for testing only. Real registered customer
+            information will appear here after Supabase integration. Account
+            status changes on this page do not yet block or disable real logins.
+        </div>
+
+    </section>
+</main>
+
+<!-- CUSTOMER DETAILS MODAL -->
+<div class="modal" id="customerModal">
+    <div class="modal-content">
+
+        <div class="modal-heading">
+            <h2>Customer Profile</h2>
+            <button class="close-modal" id="closeModal">&times;</button>
+        </div>
+
+        <div id="customerDetails"></div>
+
+        <div class="modal-actions">
+            <button class="btn btn-light" id="closeDetails">Close</button>
+            <button class="btn btn-primary" id="toggleCustomerStatus">
+                Change Account Status
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+(function () {
+    "use strict";
+
+    const STORAGE_KEY = "softina_admin_customers_demo";
+
+    const SAMPLE_CUSTOMERS = [
+        {
+            id: "CUS-1001",
+            name: "Amina Yusuf",
+            email: "amina@example.com",
+            phone: "08012345678",
+            address: "Kaduna, Nigeria",
+            registered: "2026-11-15",
+            orders: 3,
+            spending: 39000,
+            status: "Active"
+        },
+        {
+            id: "CUS-1002",
+            name: "Musa Ibrahim",
+            email: "musa@example.com",
+            phone: "08023456789",
+            address: "Zaria, Kaduna State",
+            registered: "2026-11-20",
+            orders: 2,
+            spending: 24000,
+            status: "Active"
+        },
+        {
+            id: "CUS-1003",
+            name: "Fatima Bello",
+            email: "fatima@example.com",
+            phone: "08034567890",
+            address: "Abuja, Nigeria",
+            registered: "2026-11-25",
+            orders: 5,
+            spending: 76000,
+            status: "Active"
+        },
+        {
+            id: "CUS-1004",
+            name: "Abdullahi Sani",
+            email: "abdullahi@example.com",
+            phone: "08045678901",
+            address: "Kano, Nigeria",
+            registered: "2026-12-01",
+            orders: 1,
+            spending: 18000,
+            status: "Inactive"
+        },
+        {
+            id: "CUS-1005",
+            name: "Zainab Ahmed",
+            email: "zainab@example.com",
+            phone: "08056789012",
+            address: "Lagos, Nigeria",
+            registered: "2026-12-05",
+            orders: 4,
+            spending: 52000,
+            status: "Active"
+        }
+    ];
+
+    const tableBody = document.getElementById("customersTableBody");
+    const modal = document.getElementById("customerModal");
+    const customerDetails = document.getElementById("customerDetails");
+
+    let customers = loadCustomers();
+    let selectedCustomerId = null;
+
+    function loadCustomers() {
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+
+            if (saved !== null) {
+                const parsed = JSON.parse(saved);
+                return Array.isArray(parsed) ? parsed : [...SAMPLE_CUSTOMERS];
+            }
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(SAMPLE_CUSTOMERS));
+            return [...SAMPLE_CUSTOMERS];
+
+        } catch (error) {
+            return [...SAMPLE_CUSTOMERS];
+        }
+    }
+
+    function saveCustomers() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(customers));
+            return true;
+        } catch (error) {
+            alert("Unable to save changes in this browser.");
+            return false;
+        }
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
+    }
+
+    function money(amount) {
+        return "₦" + Number(amount || 0).toLocaleString("en-NG");
+    }
+
+    function formatDate(date) {
+        const parsed = new Date(date);
+
+        if (Number.isNaN(parsed.getTime())) return "—";
+
+        return parsed.toLocaleDateString("en-GB", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        });
+    }
+
+    function initials(name) {
+        return String(name || "C")
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(part => part.charAt(0).toUpperCase())
+            .join("");
+    }
+
+    function updateStats() {
+        const active = customers.filter(customer => customer.status === "Active");
+        const inactive = customers.filter(customer => customer.status === "Inactive");
+
+        document.getElementById("totalCustomers").textContent = customers.length;
+        document.getElementById("activeCustomers").textContent = active.length;
+        document.getElementById("inactiveCustomers").textContent = inactive.length;
+
+        const spending = customers.reduce((sum, customer) => {
+            return sum + Number(customer.spending || 0);
+        }, 0);
+
+        document.getElementById("totalSpending").textContent = money(spending);
+    }
+
+    function renderCustomers() {
+        const search = document.getElementById("searchCustomers")
+            .value.trim().toLowerCase();
+
+        const status = document.getElementById("statusFilter").value;
+
+        const filtered = customers.filter(customer => {
+            const matchesSearch =
+                String(customer.name).toLowerCase().includes(search) ||
+                String(customer.email).toLowerCase().includes(search) ||
+                String(customer.phone).toLowerCase().includes(search);
+
+            const matchesStatus = !status || customer.status === status;
+
+            return matchesSearch && matchesStatus;
+        });
+
+        tableBody.innerHTML = filtered.map(customer => `
+            <tr>
+                <td>
+                    <div class="customer-cell">
+                        <div class="customer-avatar">
+                            ${escapeHTML(initials(customer.name))}
+                        </div>
+                        <div>
+                            <div class="customer-name">${escapeHTML(customer.name)}</div>
+                            <div class="customer-email">${escapeHTML(customer.email)}</div>
+                        </div>
+                    </div>
+                </td>
+
+                <td>${escapeHTML(customer.phone)}</td>
+                <td>${formatDate(customer.registered)}</td>
+                <td>${Number(customer.orders || 0)}</td>
+                <td><strong>${money(customer.spending)}</strong></td>
+
+                <td>
+                    <span class="status ${
+                        customer.status === "Active"
+                            ? "active-status"
+                            : "inactive-status"
+                    }">
+                        ${escapeHTML(customer.status)}
+                    </span>
+                </td>
+
+                <td>
+                    <button
+                        class="action-btn"
+                        data-customer-id="${escapeHTML(customer.id)}">
+                        View Profile
+                    </button>
+                </td>
+            </tr>
+        `).join("");
+
+        document.getElementById("customerCount").textContent =
+            filtered.length + (filtered.length === 1 ? " customer" : " customers");
+
+        document.getElementById("paginationInfo").textContent =
+            `Showing ${filtered.length} of ${customers.length} customers`;
+
+        document.getElementById("emptyState").style.display =
+            filtered.length ? "none" : "block";
+
+        updateStats();
+    }
+
+    function openCustomer(customer) {
+        selectedCustomerId = customer.id;
+
+        customerDetails.innerHTML = `
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    ${escapeHTML(initials(customer.name))}
+                </div>
+                <div>
+                    <h3>${escapeHTML(customer.name)}</h3>
+                    <p>${escapeHTML(customer.email)}</p>
+                </div>
+            </div>
+
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <small>Customer ID</small>
+                    <strong>${escapeHTML(customer.id)}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Account Status</small>
+                    <strong>${escapeHTML(customer.status)}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Phone Number</small>
+                    <strong>${escapeHTML(customer.phone)}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Registration Date</small>
+                    <strong>${formatDate(customer.registered)}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Delivery Address</small>
+                    <strong>${escapeHTML(customer.address)}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Total Orders</small>
+                    <strong>${Number(customer.orders || 0)}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Total Spending</small>
+                    <strong>${money(customer.spending)}</strong>
+                </div>
+            </div>
+        `;
+
+        document.getElementById("toggleCustomerStatus").textContent =
+            customer.status === "Active"
+                ? "Deactivate Customer"
+                : "Activate Customer";
+
+        modal.classList.add("show");
+    }
+
+    tableBody.addEventListener("click", function (event) {
+        const button = event.target.closest("[data-customer-id]");
+        if (!button) return;
+
+        const customer = customers.find(item =>
+            item.id === button.dataset.customerId
+        );
+
+        if (customer) openCustomer(customer);
+    });
+
+    document.getElementById("toggleCustomerStatus").addEventListener("click", function () {
+        const customer = customers.find(item => item.id === selectedCustomerId);
+        if (!customer) return;
+
+        const nextStatus = customer.status === "Active" ? "Inactive" : "Active";
+
+        const confirmed = confirm(
+            `Are you sure you want to change this customer account to ${nextStatus}?`
+        );
+
+        if (!confirmed) return;
+
+        customer.status = nextStatus;
+
+        if (!saveCustomers()) return;
+
+        renderCustomers();
+        openCustomer(customer);
+
+        alert("Customer status updated in this browser.");
+    });
+
+    function closeModal() {
+        modal.classList.remove("show");
+        selectedCustomerId = null;
+    }
+
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    document.getElementById("closeDetails").addEventListener("click", closeModal);
+
+    modal.addEventListener("click", function (event) {
+        if (event.target === modal) closeModal();
+    });
+
+    document.getElementById("searchCustomers").addEventListener("input", renderCustomers);
+    document.getElementById("statusFilter").addEventListener("change", renderCustomers);
+
+    document.getElementById("menuToggle").addEventListener("click", function () {
+        document.getElementById("sidebar").classList.toggle("open");
+    });
+
+    renderCustomers();
+
+})();
+</script>
+
+</body>
+</html>

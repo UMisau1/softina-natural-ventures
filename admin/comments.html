@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Comments Management | Softina Ventures</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+        .comments-admin {
+            padding: 35px 5%;
+            max-width: 1400px;
+            margin: auto;
+            color: #24352c;
+        }
+
+        .comments-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .comments-header h1 {
+            color: #087443;
+            margin-bottom: 8px;
+        }
+
+        .comments-header p {
+            color: #66756c;
+        }
+
+        .comments-back {
+            display: inline-block;
+            padding: 11px 20px;
+            background: #087443;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .comments-back:hover {
+            background: #065b35;
+        }
+
+        .comments-info {
+            background: #eef8f1;
+            border-left: 4px solid #087443;
+            padding: 18px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .comments-panel {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+            overflow-x: auto;
+        }
+
+        .comments-panel h2 {
+            color: #087443;
+            margin-bottom: 20px;
+        }
+
+        .comments-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        .comments-table th,
+        .comments-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e8eee9;
+        }
+
+        .comments-table th {
+            background: #f3f8f4;
+            color: #24352c;
+        }
+
+        .comments-empty {
+            text-align: center !important;
+            padding: 45px 15px !important;
+            color: #718078;
+        }
+
+        .comments-empty strong {
+            display: block;
+            color: #087443;
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .comments-notice {
+            margin-top: 20px;
+            color: #718078;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .comments-admin {
+                padding: 25px 4%;
+            }
+
+            .comments-panel {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="comments-admin">
+
+        <header class="comments-header">
+
+            <div>
+                <h1>Comments Management</h1>
+                <p>Manage comments submitted by visitors on Softina Ventures.</p>
+            </div>
+
+            <a href="index.html" class="comments-back">
+                Back to Dashboard
+            </a>
+
+        </header>
+
+        <div class="comments-info">
+            <strong>Comments Administration</strong><br>
+            This section will allow administrators to review submitted
+            comments, approve publication, hide comments and delete
+            inappropriate submissions.
+        </div>
+
+        <section class="comments-panel">
+
+            <h2>Visitor Comments</h2>
+
+            <table class="comments-table">
+
+                <thead>
+                    <tr>
+                        <th>Visitor Name</th>
+                        <th>Comment</th>
+                        <th>Date Submitted</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td colspan="5" class="comments-empty">
+                            <strong>No Comments Loaded Yet</strong>
+                            Comments will appear here after the
+                            database integration is completed.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+            <p class="comments-notice">
+                Comment approval, hiding and deletion will become
+                functional after Supabase integration.
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

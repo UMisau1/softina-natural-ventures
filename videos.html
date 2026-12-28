@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Watch Softina Ventures health awareness, medicine education, product and Academy videos.">
+
+    <title>Videos | Softina Ventures</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        .videos-hero {
+            padding: 90px 6%;
+            text-align: center;
+            color: #fff;
+            background: linear-gradient(135deg, #073d29, #087443);
+        }
+
+        .videos-hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            margin-bottom: 18px;
+        }
+
+        .videos-hero p {
+            max-width: 750px;
+            margin: auto;
+            color: #e5f3eb;
+            line-height: 1.8;
+        }
+
+        .videos-section {
+            padding: 75px 6%;
+        }
+
+        .videos-container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .videos-heading {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 40px;
+        }
+
+        .videos-heading span {
+            color: #087443;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .videos-heading h2 {
+            color: #10251b;
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+            margin: 12px 0;
+        }
+
+        .videos-heading p {
+            color: #66756c;
+            line-height: 1.8;
+        }
+
+        .videos-section:nth-of-type(even) {
+            background: #f7faf8;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .video-card {
+            background: #fff;
+            border: 1px solid #e7eee8;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+        }
+
+        .video-placeholder {
+            min-height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 15px;
+            background: linear-gradient(135deg, #e8f5ed, #d5eadc);
+            color: #087443;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .play-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #087443;
+            color: #fff;
+            border-radius: 50%;
+            font-size: 25px;
+        }
+
+        .video-placeholder p {
+            font-weight: 600;
+        }
+
+        .video-info {
+            padding: 25px;
+        }
+
+        .video-info h3 {
+            color: #10251b;
+            margin-bottom: 10px;
+        }
+
+        .video-info p {
+            color: #66756c;
+            line-height: 1.8;
+        }
+
+        .video-status {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 6px 12px;
+            background: #e8f5ed;
+            color: #087443;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .videos-note {
+            margin-top: 35px;
+            padding: 25px;
+            background: #f7faf8;
+            border-left: 4px solid #087443;
+            border-radius: 8px;
+            color: #66756c;
+            line-height: 1.8;
+        }
+
+        .videos-cta {
+            padding: 75px 6%;
+            text-align: center;
+            color: #fff;
+            background: linear-gradient(135deg, #073d29, #087443);
+        }
+
+        .videos-cta h2 {
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+            margin-bottom: 15px;
+        }
+
+        .videos-cta p {
+            max-width: 700px;
+            margin: 0 auto 25px;
+            color: #e5f3eb;
+            line-height: 1.8;
+        }
+
+        .videos-button {
+            display: inline-block;
+            padding: 14px 30px;
+            background: #fff;
+            color: #087443;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .videos-button:hover {
+            background: #e8f5ed;
+        }
+
+        @media(max-width: 768px) {
+            .videos-section {
+                padding: 55px 6%;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .video-placeholder {
+                min-height: 190px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+    <div class="container header-inner">
+
+        <a href="index.html" class="brand">
+            <span>Softina</span> Ventures
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-menu" id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="products.html">Products</a>
+            <a href="services.html">Services</a>
+            <a href="partnerships.html">Partnerships</a>
+            <a href="distributors.html">Distributors</a>
+            <a href="academy.html">Academy</a>
+            <a href="videos.html">Videos</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- HERO -->
+<section class="videos-hero">
+
+    <h1>Softina Videos & Learning Centre</h1>
+
+    <p>
+        Explore educational videos, health awareness messages,
+        product information and learning resources from
+        Softina Ventures and Softina Academy of Herbal Medicine.
+    </p>
+
+</section>
+
+
+<!-- HEALTH AWARENESS -->
+<section class="videos-section">
+    <div class="videos-container">
+
+        <div class="videos-heading">
+            <span>Health Education</span>
+            <h2>Health Awareness Videos</h2>
+            <p>
+                Educational content promoting health awareness
+                and responsible health decisions.
+            </p>
+        </div>
+
+        <div class="video-grid">
+
+            <article class="video-card">
+                <div class="video-placeholder">
+                    <span class="play-icon">▶</span>
+                    <p>Health Awareness Video</p>
+                </div>
+
+                <div class="video-info">
+                    <h3>General Health Awareness</h3>
+                    <p>
+                        Educational messages about maintaining
+                        good health and making informed
+                        health-related decisions.
+                    </p>
+                    <span class="video-status">Video Coming Soon</span>
+                </div>
+            </article>
+
+            <article class="video-card">
+                <div class="video-placeholder">
+                    <span class="play-icon">▶</span>
+                    <p>Vaccination Awareness Video</p>
+                </div>
+
+                <div class="video-info">
+                    <h3>Vaccination & Disease Prevention</h3>
+                    <p>
+                        Awareness and educational information
+                        about vaccination and disease prevention.
+                    </p>
+                    <span class="video-status">Video Coming Soon</span>
+                </div>
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- MEDICINE EDUCATION -->
+<section class="videos-section">
+    <div class="videos-container">
+
+        <div class="videos-heading">
+            <span>Medicine Education</span>
+            <h2>Safe Medicine Use</h2>
+            <p>
+                Educational resources about medicines,
+                responsible use and general medicine awareness.
+            </p>
+        </div>
+
+        <div class="video-grid">
+
+            <article class="video-card">
+                <div class="video-placeholder">
+                    <span class="play-icon">▶</span>
+                    <p>Medicine Education Video</p>
+                </div>
+
+                <div class="video-info">
+                    <h3>Responsible Medicine Use</h3>
+                    <p>
+                        Learn general principles of safe medicine
+                        use and the importance of following
+                        qualified healthcare advice.
+                    </p>
+                    <span class="video-status">Video Coming Soon</span>
+                </div>
+            </article>
+
+            <article class="video-card">
+                <div class="video-placeholder">
+                    <span class="play-icon">▶</span>
+                    <p>Natural Health Education</p>
+                </div>
+
+                <div class="video-info">
+                    <h3>Understanding Natural Health</h3>
+                    <p>
+                        Educational discussions about natural
+                        health, wellness and responsible
+                        information sharing.
+                    </p>
+                    <span class="video-status">Video Coming Soon</span>
+                </div>
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PRODUCT VIDEOS -->
+<section class="videos-section">
+    <div class="videos-container">
+
+        <div class="videos-heading">
+            <span>Our Products</span>
+            <h2>Product Information Videos</h2>
+            <p>
+                Discover product introductions and
+                information from Softina Ventures.
+            </p>
+        </div>
+
+        <div class="video-grid">
+
+            <article class="video-card">
+                <div class="video-placeholder">
+                    <span class="play-icon">▶</span>
+                    <p>Product Presentation</p>
+                </div>
+
+                <div class="video-info">
+                    <h3>Natural Supplements</h3>
+                    <p>
+                        Product introductions and general
+                        information about our natural
+                        supplement category.
+                    </p>
+                    <span class="video-status">Video Coming Soon</span>
+                </div>
+            </article>
+
+            <article class="video-card">
+                <div class="video-placeholder">
+                    <span class="play-icon">▶</span>
+                    <p>Product Presentation</p>
+                </div>
+
+                <div class="video-info">
+                    <h3>Natural Cosmetics & Oils</h3>
+                    <p>
+                        Explore product presentations and
+                        information about our natural
+                        cosmetics and oils.
+                    </p>
+                    <span class="video-status">Video Coming Soon</span>
+                </div>
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ACADEMY VIDEOS -->
+<section class="videos-section">
+    <div class="videos-container">
+
+        <div class="videos-heading">
+            <span>Learning & Development</span>
+            <h2>Academy & Training Videos</h2>
+            <p>
+                Educational resources and learning materials
+                associated with Softina Academy of Herbal Medicine.
+            </p>
+        </div>
+
+        <div class="video-grid">
+
+            <article class="video-card">
+                <div class="video-placeholder">
+                    <span class="play-icon">▶</span>
+                    <p>Academy Learning Video</p>
+                </div>
+
+                <div class="video-info">
+                    <h3>Introduction to Herbal Medicine</h3>
+                    <p>
+                        General educational introductions
+                        to herbal medicine and medicinal plants.
+                    </p>
+                    <span class="video-status">Video Coming Soon</span>
+                </div>
+            </article>
+
+            <article class="video-card">
+                <div class="video-placeholder">
+                    <span class="play-icon">▶</span>
+                    <p>Training Video</p>
+                </div>
+
+                <div class="video-info">
+                    <h3>Herbal Medicine Learning Resources</h3>
+                    <p>
+                        Learning resources and educational
+                        discussions for people interested
+                        in herbal medicine.
+                    </p>
+                    <span class="video-status">Video Coming Soon</span>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="videos-note">
+            <strong>Educational Notice:</strong>
+            Videos on this page are intended for general
+            educational and awareness purposes. They do not
+            replace professional medical advice, diagnosis
+            or treatment.
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="videos-cta">
+
+    <h2>Learn More With Softina</h2>
+
+    <p>
+        Visit Softina Academy to explore our educational
+        activities and learning resources.
+    </p>
+
+    <a href="academy.html" class="videos-button">
+        Visit Softina Academy
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-column">
+                <h3>Softina Ventures</h3>
+                <p>
+                    Amana • Gaskiya • Inganci.
+                    Promoting knowledge, quality and responsible
+                    business in natural health and wellness.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="products.html">Products</a>
+                <a href="services.html">Services</a>
+                <a href="partnerships.html">Partnerships</a>
+                <a href="distributors.html">Distributors</a>
+                <a href="academy.html">Academy</a>
+                <a href="videos.html">Videos</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Customer Support</h3>
+                <a href="contact.html">Contact Us</a>
+                <a href="account.html">My Account</a>
+                <a href="track-order.html">Track Order</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; <span class="current-year"></span>
+                Softina Ventures. All Rights Reserved.
+            </p>
+        </div>
+
+    </div>
+</footer>
+
+
+<script src="assets/js/translations.js"></script>
+<script src="assets/js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Reviews Management | Softina Ventures</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+        .reviews-page { padding:30px; color:#24352b; }
+        .reviews-header { display:flex; justify-content:space-between; align-items:center; gap:15px; flex-wrap:wrap; margin-bottom:25px; }
+        .reviews-header h1 { margin:0 0 6px; }
+        .reviews-header p { margin:0; color:#718078; }
+        .review-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:25px; }
+        .review-stat { background:#fff; border:1px solid #e6ece8; border-radius:12px; padding:20px; }
+        .review-stat span { display:block; color:#718078; font-size:13px; margin-bottom:9px; }
+        .review-stat strong { font-size:26px; color:#087443; }
+        .reviews-panel { background:#fff; border:1px solid #e6ece8; border-radius:12px; padding:20px; }
+        .reviews-toolbar { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
+        .reviews-toolbar input, .reviews-toolbar select {
+            padding:11px 13px; border:1px solid #dce5df; border-radius:7px;
+            min-width:180px; font:inherit; background:#fff;
+        }
+        .reviews-toolbar input { flex:1; }
+        .reviews-table-wrap { overflow-x:auto; }
+        .reviews-table { width:100%; border-collapse:collapse; min-width:850px; }
+        .reviews-table th, .reviews-table td { padding:14px 12px; border-bottom:1px solid #edf1ee; text-align:left; }
+        .reviews-table th { color:#718078; font-size:12px; text-transform:uppercase; }
+        .empty-reviews { text-align:center; padding:55px 20px; color:#78857d; }
+        .empty-reviews .empty-icon { font-size:38px; margin-bottom:12px; }
+        .empty-reviews h3 { color:#24352b; margin:0 0 8px; }
+        .empty-reviews p { margin:0; line-height:1.7; }
+        .review-status { display:inline-block; padding:5px 10px; border-radius:20px; font-size:12px; font-weight:600; }
+        .status-pending { background:#fff4dc; color:#986500; }
+        .status-published { background:#e2f5e9; color:#087443; }
+        .status-hidden { background:#f0eeee; color:#696969; }
+        .review-stars { color:#e6a323; letter-spacing:2px; }
+        .reviews-info { margin-top:18px; padding:13px 15px; background:#f3f7f4; border-radius:8px; color:#52665a; font-size:13px; line-height:1.7; }
+        @media(max-width:900px) { .review-stats { grid-template-columns:repeat(2,1fr); } }
+        @media(max-width:600px) {
+            .reviews-page { padding:16px; }
+            .review-stats { gap:10px; }
+            .review-stat { padding:14px; }
+            .review-stat strong { font-size:21px; }
+            .reviews-panel { padding:13px; }
+            .reviews-toolbar input, .reviews-toolbar select { width:100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="reviews-page">
+
+    <header class="reviews-header">
+        <div>
+            <h1>Reviews & Comments</h1>
+            <p>Manage customer reviews, comments and ratings.</p>
+        </div>
+
+        <a href="index.html" style="color:#087443;text-decoration:none;font-weight:600;">
+            ← Back to Dashboard
+        </a>
+    </header>
+
+    <section class="review-stats">
+
+        <div class="review-stat">
+            <span>Total Reviews</span>
+            <strong>—</strong>
+        </div>
+
+        <div class="review-stat">
+            <span>Pending Reviews</span>
+            <strong>—</strong>
+        </div>
+
+        <div class="review-stat">
+            <span>Published Reviews</span>
+            <strong>—</strong>
+        </div>
+
+        <div class="review-stat">
+            <span>Average Rating</span>
+            <strong>—</strong>
+        </div>
+
+    </section>
+
+    <section class="reviews-panel">
+
+        <div class="reviews-toolbar">
+
+            <input
+                type="search"
+                placeholder="Search customer, product or comment..."
+                disabled
+            >
+
+            <select disabled>
+                <option>All Statuses</option>
+                <option>Pending</option>
+                <option>Published</option>
+                <option>Hidden</option>
+            </select>
+
+            <select disabled>
+                <option>All Ratings</option>
+                <option>5 Stars</option>
+                <option>4 Stars</option>
+                <option>3 Stars</option>
+                <option>2 Stars</option>
+                <option>1 Star</option>
+            </select>
+
+        </div>
+
+        <div class="reviews-table-wrap">
+
+            <table class="reviews-table">
+
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Product</th>
+                        <th>Rating</th>
+                        <th>Comment</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td colspan="7">
+                            <div class="empty-reviews">
+                                <div class="empty-icon">☆</div>
+                                <h3>No Reviews Available</h3>
+                                <p>
+                                    Customer reviews and comments will appear here
+                                    when the review system is connected.
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="reviews-info">
+            Review management includes customer feedback, product ratings,
+            approval, publishing, hiding and deletion. These operations will
+            be activated when the dashboard is connected to its database.
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Products Management | Softina Ventures</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #087443;
+            --dark: #123d2a;
+            --light: #eaf4ed;
+            --gold: #c99b43;
+            --bg: #f5f7f5;
+            --text: #26372d;
+            --muted: #849087;
+            --border: #e8ede9;
+            --white: #fff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        button, input, select { font-family: inherit; }
+
+        .sidebar {
+            width: 255px;
+            background: var(--dark);
+            color: white;
+            padding: 25px 17px;
+            position: fixed;
+            inset: 0 auto 0 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            transition: transform .3s;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px 30px;
+            border-bottom: 1px solid #ffffff20;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--green);
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .brand-name { font-size: 15px; font-weight: 800; }
+        .brand-subtitle { font-size: 10px; color: #b9cbbf; margin-top: 3px; }
+        .nav-label { font-size: 10px; color: #9eb7a6; padding: 25px 12px 12px; letter-spacing: 1px; font-weight: 700; }
+        .nav-menu { list-style: none; }
+        .nav-menu li { margin-bottom: 5px; }
+
+        .nav-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            color: #d0ded4;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            background: var(--green);
+            color: white;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid #ffffff20;
+        }
+
+        .sidebar-bottom a {
+            display: block;
+            padding: 12px;
+            color: #d0ded4;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .main {
+            margin-left: 255px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 76px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 35px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .topbar h2 { font-size: 17px; color: var(--dark); }
+        .topbar p { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+        .admin-profile { display: flex; align-items: center; gap: 10px; }
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--light);
+            color: var(--green);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+        }
+
+        .admin-profile strong { font-size: 12px; display: block; }
+        .admin-profile small { color: var(--muted); font-size: 10px; }
+
+        .menu-toggle {
+            display: none;
+            border: 0;
+            background: transparent;
+            font-size: 24px;
+            color: var(--green);
+            cursor: pointer;
+        }
+
+        .content { padding: 32px 35px; max-width: 1600px; margin: auto; }
+
+        .page-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 { color: var(--dark); font-size: 25px; }
+        .page-heading p { color: var(--muted); font-size: 12px; margin-top: 7px; line-height: 1.6; }
+
+        .primary-btn {
+            background: var(--green);
+            color: white;
+            border: 0;
+            padding: 12px 17px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .primary-btn:hover { background: #065b35; }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 19px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+        }
+
+        .summary-card span { color: var(--muted); font-size: 11px; }
+        .summary-card strong { display: block; font-size: 25px; color: var(--dark); margin-top: 9px; }
+
+        .products-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .toolbar {
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .search-box {
+            width: 270px;
+            max-width: 100%;
+            height: 41px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0 12px;
+            outline: none;
+            font-size: 12px;
+        }
+
+        .search-box:focus { border-color: var(--green); }
+
+        .filter-select {
+            height: 41px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0 10px;
+            outline: none;
+            font-size: 11px;
+            background: white;
+        }
+
+        .table-wrapper { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 760px;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px 17px;
+            background: #fafcfb;
+            color: var(--muted);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        td {
+            padding: 15px 17px;
+            border-top: 1px solid var(--border);
+            font-size: 11px;
+            vertical-align: middle;
+        }
+
+        .product-cell {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .product-image {
+            width: 43px;
+            height: 43px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: var(--light);
+            flex-shrink: 0;
+        }
+
+        .product-name { font-weight: 700; color: var(--dark); }
+        .product-category { font-size: 10px; color: var(--muted); margin-top: 4px; }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .status.active { background: #e6f5eb; color: #087443; }
+        .status.inactive { background: #f0f1f0; color: #727b74; }
+
+        .actions { display: flex; gap: 7px; }
+
+        .action-btn {
+            border: 1px solid var(--border);
+            background: white;
+            padding: 7px 9px;
+            border-radius: 6px;
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+        .edit-btn { color: var(--green); }
+        .delete-btn { color: #c13e3e; }
+
+        .empty-state {
+            padding: 55px 20px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .empty-state span { font-size: 35px; display: block; margin-bottom: 12px; }
+        .empty-state strong { color: var(--dark); font-size: 14px; }
+        .empty-state p { font-size: 11px; margin-top: 7px; }
+
+        .footer { text-align: center; padding: 22px; color: var(--muted); font-size: 10px; }
+
+        .overlay {
+            display: none;
+        }
+
+        /* PRODUCT MODAL */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.55);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.show { display: flex; }
+
+        .modal-card {
+            width: 100%;
+            max-width: 650px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: white;
+            border-radius: 13px;
+            padding: 25px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .modal-header h2 { font-size: 18px; color: var(--dark); }
+
+        .close-modal {
+            border: 0;
+            background: transparent;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--muted);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group.full { grid-column: 1 / -1; }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            border: 1px solid #dfe7e1;
+            border-radius: 7px;
+            padding: 11px;
+            outline: none;
+            font-size: 12px;
+            background: white;
+        }
+
+        .form-group textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus { border-color: var(--green); }
+
+        .form-note {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 11px;
+            margin: 8px 0 20px;
+        }
+
+        .checkbox-row input { accent-color: var(--green); }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .secondary-btn {
+            background: #f0f3f0;
+            color: var(--text);
+            border: 0;
+            border-radius: 8px;
+            padding: 12px 17px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .notice {
+            background: #fff8e9;
+            border: 1px solid #f0e1bf;
+            color: #80612a;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 10px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+
+            .overlay.show {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: #0006;
+                z-index: 90;
+            }
+
+            .main { margin-left: 0; }
+            .menu-toggle { display: block; }
+            .topbar { padding: 0 17px; }
+            .content { padding: 25px 17px; }
+        }
+
+        @media (max-width: 600px) {
+            .page-heading { align-items: flex-start; flex-direction: column; }
+            .summary-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .toolbar { align-items: stretch; flex-direction: column; }
+            .search-box { width: 100%; }
+            .filter-select { width: 100%; }
+            .form-grid { grid-template-columns: 1fr; gap: 0; }
+            .form-group.full { grid-column: auto; }
+            .modal-card { padding: 20px; }
+            .admin-profile > div:last-child { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <div class="brand-logo">S</div>
+        <div>
+            <div class="brand-name">Softina Ventures</div>
+            <div class="brand-subtitle">ADMINISTRATION PORTAL</div>
+        </div>
+    </div>
+
+    <div class="nav-label">MAIN MENU</div>
+    <ul class="nav-menu">
+        <li><a href="index.html">▦ Dashboard</a></li>
+        <li><a href="products.html" class="active">▣ Products</a></li>
+        <li><a href="categories.html">▤ Categories</a></li>
+        <li><a href="orders.html">▧ Orders</a></li>
+        <li><a href="customers.html">♙ Customers</a></li>
+        <li><a href="reviews.html">☆ Reviews & Comments</a></li>
+    </ul>
+
+    <div class="nav-label">MANAGEMENT</div>
+    <ul class="nav-menu">
+        <li><a href="staff.html">♧ Admin & Permissions</a></li>
+        <li><a href="settings.html">⚙ Website Settings</a></li>
+        <li><a href="reports.html">▥ Reports</a></li>
+    </ul>
+
+    <div class="sidebar-bottom">
+        <a href="../index.html">↗ View Website</a>
+        <a href="login.html">⇥ Sign Out</a>
+    </div>
+</aside>
+
+<div class="overlay" id="overlay"></div>
+
+<main class="main">
+
+    <header class="topbar">
+        <div style="display:flex;align-items:center;gap:14px;">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <div>
+                <h2>Products Management</h2>
+                <p>Manage your product catalogue</p>
+            </div>
+        </div>
+
+        <div class="admin-profile">
+            <div class="avatar">A</div>
+            <div>
+                <strong>Administrator</strong><br>
+                <small>Admin Account</small>
+            </div>
+        </div>
+    </header>
+
+    <div class="content">
+
+        <section class="page-heading">
+            <div>
+                <h1>Products</h1>
+                <p>Add, edit, organise and manage products displayed on your website.</p>
+            </div>
+
+            <button class="primary-btn" id="addProductBtn">＋ Add New Product</button>
+        </section>
+
+        <section class="summary-grid">
+            <div class="summary-card">
+                <span>Total Products</span>
+                <strong id="totalProducts">0</strong>
+            </div>
+            <div class="summary-card">
+                <span>Active Products</span>
+                <strong id="activeProducts">0</strong>
+            </div>
+            <div class="summary-card">
+                <span>Inactive Products</span>
+                <strong id="inactiveProducts">0</strong>
+            </div>
+        </section>
+
+        <section class="products-panel">
+
+            <div class="toolbar">
+                <input
+                    type="search"
+                    class="search-box"
+                    id="searchInput"
+                    placeholder="Search products..."
+                >
+
+                <select class="filter-select" id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="Natural Supplements">Natural Supplements</option>
+                    <option value="Health & Wellness">Health & Wellness</option>
+                    <option value="Beauty & Personal Care">Beauty & Personal Care</option>
+                    <option value="Other Products">Other Products</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="empty-state" id="emptyState">
+                <span>▣</span>
+                <strong>No products added yet</strong>
+                <p>Click “Add New Product” to start building your catalogue.</p>
+            </div>
+
+        </section>
+
+        <div class="notice" style="margin-top:20px;">
+            <strong>Important:</strong> This is currently a frontend demonstration.
+            Products entered here are stored only in this browser for testing.
+            They are not yet saved to Supabase or displayed to website visitors.
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        © <span id="year"></span> Softina Ventures. All rights reserved.
+    </footer>
+
+</main>
+
+<!-- ADD / EDIT PRODUCT MODAL -->
+
+<div class="modal" id="productModal">
+    <div class="modal-card">
+
+        <div class="modal-header">
+            <h2 id="modalTitle">Add New Product</h2>
+            <button class="close-modal" id="closeModal">&times;</button>
+        </div>
+
+        <form id="productForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="productName">Product Name (English) *</label>
+                    <input type="text" id="productName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="productNameHa">Product Name (Hausa)</label>
+                    <input type="text" id="productNameHa">
+                </div>
+
+                <div class="form-group">
+                    <label for="productPrice">Price (₦) *</label>
+                    <input type="number" id="productPrice" min="0" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="productOldPrice">Previous Price (₦)</label>
+                    <input type="number" id="productOldPrice" min="0" step="0.01">
+                </div>
+
+                <div class="form-group">
+                    <label for="productCategory">Category *</label>
+                    <select id="productCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Natural Supplements">Natural Supplements</option>
+                        <option value="Health & Wellness">Health & Wellness</option>
+                        <option value="Beauty & Personal Care">Beauty & Personal Care</option>
+                        <option value="Other Products">Other Products</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="productStock">Stock Quantity</label>
+                    <input type="number" id="productStock" min="0" value="0">
+                </div>
+
+                <div class="form-group full">
+                    <label for="productDescription">Description (English) *</label>
+                    <textarea id="productDescription" required></textarea>
+                </div>
+
+                <div class="form-group full">
+                    <label for="productDescriptionHa">Description (Hausa)</label>
+                    <textarea id="productDescriptionHa"></textarea>
+                </div>
+
+                <div class="form-group full">
+    <label for="productImage">Product Image</label>
+
+    <div class="image-upload-box">
+        <input
+            type="file"
+            id="productImage"
+            accept="image/*"
+        >
+
+        <p class="image-upload-text">
+            Select an AI-generated product image from your computer.
+            Supported formats: JPG, PNG and WebP.
+        </p>
+
+        <img
+            id="imagePreview"
+            class="image-preview"
+            alt="Product image preview"
+        >
+    </div>
+</div>
+
+            </div>
+
+            <label class="checkbox-row">
+                <input type="checkbox" id="productAvailable" checked>
+                Make this product available on the website
+            </label>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelModal">Cancel</button>
+                <button type="submit" class="primary-btn">Save Product</button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+
+(function () {
+    "use strict";
+
+    const STORAGE_KEY = "softina_admin_products_demo";
+
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+    const modal = document.getElementById("productModal");
+    const form = document.getElementById("productForm");
+    const tableBody = document.getElementById("productsTableBody");
+    const emptyState = document.getElementById("emptyState");
+
+    const imageInput = document.getElementById("productImage");
+    const imagePreview = document.getElementById("imagePreview");
+
+    let products = [];
+    let editingId = null;
+    let selectedImage = null;
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+    function money(value) {
+        return "₦" + Number(value || 0).toLocaleString("en-NG");
+    }
+
+    function loadProducts() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            products = Array.isArray(saved) ? saved : [];
+        } catch (error) {
+            products = [];
+        }
+    }
+
+    function saveProducts() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+            return true;
+        } catch (error) {
+            alert("Unable to save product. The browser storage may be full. Try using a smaller image.");
+            return false;
+        }
+    }
+
+    function updateSummary() {
+        document.getElementById("totalProducts").textContent = products.length;
+
+        document.getElementById("activeProducts").textContent =
+            products.filter(product => product.available).length;
+
+        document.getElementById("inactiveProducts").textContent =
+            products.filter(product => !product.available).length;
+    }
+
+    function renderProducts() {
+        const search = document.getElementById("searchInput").value.toLowerCase();
+        const category = document.getElementById("categoryFilter").value;
+
+        const filtered = products.filter(product => {
+            const matchesSearch =
+                (product.name || "").toLowerCase().includes(search) ||
+                (product.category || "").toLowerCase().includes(search);
+
+            const matchesCategory = !category || product.category === category;
+
+            return matchesSearch && matchesCategory;
+        });
+
+        tableBody.innerHTML = filtered.map(product => {
+            const image = product.image ? escapeHTML(product.image) : "";
+
+            return `
+                <tr>
+                    <td>
+                        <div class="product-cell">
+                            <img
+                                class="product-image"
+                                src="${image}"
+                                alt=""
+                                onerror="this.style.display='none'"
+                                style="${image ? "" : "display:none"}"
+                            >
+                            <div>
+                                <div class="product-name">${escapeHTML(product.name)}</div>
+                                <div class="product-category">${escapeHTML(product.nameHa || "")}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${money(product.price)}</td>
+                    <td>${escapeHTML(product.category)}</td>
+                    <td>
+                        <span class="status ${product.available ? "active" : "inactive"}">
+                            ${product.available ? "Active" : "Inactive"}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="actions">
+                            <button class="action-btn edit-btn" data-edit="${escapeHTML(product.id)}">Edit</button>
+                            <button class="action-btn delete-btn" data-delete="${escapeHTML(product.id)}">Delete</button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+
+        emptyState.style.display = filtered.length ? "none" : "block";
+        tableBody.parentElement.style.display = filtered.length ? "table" : "none";
+
+        updateSummary();
+    }
+
+    function showImagePreview(image) {
+        if (image) {
+            imagePreview.src = image;
+            imagePreview.style.display = "block";
+        } else {
+            imagePreview.removeAttribute("src");
+            imagePreview.style.display = "none";
+        }
+    }
+
+    function compressImage(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+
+            reader.onload = event => {
+                const image = new Image();
+
+                image.onload = () => {
+                    const maxSize = 1000;
+                    let width = image.width;
+                    let height = image.height;
+
+                    if (width > maxSize || height > maxSize) {
+                        const scale = Math.min(maxSize / width, maxSize / height);
+                        width *= scale;
+                        height *= scale;
+                    }
+
+                    const canvas = document.createElement("canvas");
+                    canvas.width = width;
+                    canvas.height = height;
+
+                    const context = canvas.getContext("2d");
+                    context.drawImage(image, 0, 0, width, height);
+
+                    resolve(canvas.toDataURL("image/webp", 0.75));
+                };
+
+                image.onerror = () => reject(new Error("Invalid image."));
+                image.src = event.target.result;
+            };
+
+            reader.onerror = () => reject(new Error("Could not read image."));
+            reader.readAsDataURL(file);
+        });
+    }
+
+    imageInput.addEventListener("change", () => {
+        const file = imageInput.files[0];
+
+        if (!file) {
+            selectedImage = null;
+            return;
+        }
+
+        if (!file.type.startsWith("image/")) {
+            alert("Please select a valid image file.");
+            imageInput.value = "";
+            selectedImage = null;
+            return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+            alert("Image is too large. Please select an image below 10MB.");
+            imageInput.value = "";
+            selectedImage = null;
+            return;
+        }
+
+        selectedImage = file;
+
+        const reader = new FileReader();
+
+        reader.onload = event => {
+            showImagePreview(event.target.result);
+        };
+
+        reader.readAsDataURL(file);
+    });
+
+    function openModal(product = null) {
+        form.reset();
+        editingId = product ? product.id : null;
+        selectedImage = null;
+
+        document.getElementById("modalTitle").textContent =
+            product ? "Edit Product" : "Add New Product";
+
+        showImagePreview(null);
+
+        if (product) {
+            document.getElementById("productName").value = product.name || "";
+            document.getElementById("productNameHa").value = product.nameHa || "";
+            document.getElementById("productPrice").value = product.price || "";
+            document.getElementById("productOldPrice").value = product.oldPrice || "";
+            document.getElementById("productCategory").value = product.category || "";
+            document.getElementById("productStock").value = product.stock || 0;
+            document.getElementById("productDescription").value = product.description || "";
+            document.getElementById("productDescriptionHa").value = product.descriptionHa || "";
+            document.getElementById("productAvailable").checked = product.available;
+
+            showImagePreview(product.image || "");
+        }
+
+        modal.classList.add("show");
+    }
+
+    function closeModal() {
+        modal.classList.remove("show");
+        editingId = null;
+        selectedImage = null;
+        showImagePreview(null);
+    }
+
+    document.getElementById("addProductBtn").addEventListener("click", () => {
+        openModal();
+    });
+
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    document.getElementById("cancelModal").addEventListener("click", closeModal);
+
+    modal.addEventListener("click", event => {
+        if (event.target === modal) closeModal();
+    });
+
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const submitButton = form.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        submitButton.textContent = "Saving...";
+
+        try {
+            let image = "";
+
+            if (editingId) {
+                const existingProduct = products.find(item => item.id === editingId);
+                image = existingProduct ? existingProduct.image || "" : "";
+            }
+
+            if (selectedImage) {
+                image = await compressImage(selectedImage);
+            }
+
+            const product = {
+                id: editingId || (
+                    crypto.randomUUID
+                        ? crypto.randomUUID()
+                        : String(Date.now())
+                ),
+
+                name: document.getElementById("productName").value.trim(),
+                nameHa: document.getElementById("productNameHa").value.trim(),
+                price: Number(document.getElementById("productPrice").value),
+                oldPrice: Number(document.getElementById("productOldPrice").value) || 0,
+                category: document.getElementById("productCategory").value,
+                stock: Number(document.getElementById("productStock").value) || 0,
+                description: document.getElementById("productDescription").value.trim(),
+                descriptionHa: document.getElementById("productDescriptionHa").value.trim(),
+                image: image,
+                available: document.getElementById("productAvailable").checked
+            };
+
+            if (editingId) {
+                products = products.map(item =>
+                    item.id === editingId ? product : item
+                );
+            } else {
+                products.unshift(product);
+            }
+
+            if (saveProducts()) {
+                renderProducts();
+                closeModal();
+            }
+
+        } catch (error) {
+            alert("There was a problem processing the product image. Please try another image.");
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Save Product";
+        }
+    });
+
+    tableBody.addEventListener("click", event => {
+        const editButton = event.target.closest("[data-edit]");
+        const deleteButton = event.target.closest("[data-delete]");
+
+        if (editButton) {
+            const product = products.find(item =>
+                item.id === editButton.dataset.edit
+            );
+
+            if (product) openModal(product);
+        }
+
+        if (deleteButton) {
+            const confirmed = confirm("Are you sure you want to delete this product?");
+
+            if (!confirmed) return;
+
+            products = products.filter(item =>
+                item.id !== deleteButton.dataset.delete
+            );
+
+            if (saveProducts()) renderProducts();
+        }
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderProducts);
+    document.getElementById("categoryFilter").addEventListener("change", renderProducts);
+
+    document.getElementById("menuToggle").addEventListener("click", () => {
+        sidebar.classList.toggle("open");
+        overlay.classList.toggle("show");
+    });
+
+    overlay.addEventListener("click", () => {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    loadProducts();
+    renderProducts();
+
+})();
+
+</script>
+
+</body>
+</html>

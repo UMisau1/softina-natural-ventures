@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your customer account at Softina Ventures.">
+    <title>Create Account | Softina Ventures</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+
+        <a href="index.html" class="brand">
+            <span class="brand-name">SOFTINA</span>
+            <span class="brand-subtitle">VENTURES</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open menu" aria-expanded="false">☰</button>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="index.html" data-i18n="home">Home</a>
+            <a href="about.html" data-i18n="about">About Us</a>
+            <a href="products.html" data-i18n="products">Products</a>
+            <a href="services.html" data-i18n="services">Services</a>
+            <a href="contact.html" data-i18n="contact">Contact</a>
+            <a href="track-order.html" data-i18n="trackOrder">Track Order</a>
+            <a href="cart.html" data-i18n="shoppingCart">Shopping Cart</a>
+            <a href="account.html" data-i18n="myAccount">My Account</a>
+        </nav>
+
+        <div class="language-switcher" aria-label="Select language">
+            <button type="button" data-language="ha">HA</button>
+            <span>|</span>
+            <button type="button" data-language="en">EN</button>
+        </div>
+
+        <a href="cart.html" class="nav-btn">
+            <span data-i18n="cart">Cart</span>
+            <span class="cart-count" id="cartCount">0</span>
+        </a>
+
+    </div>
+</header>
+
+<section class="page-hero">
+    <div class="container">
+
+        <p class="breadcrumbs">
+            <a href="index.html" data-i18n="home">Home</a> /
+            <span data-i18n="createAccount">Create Account</span>
+        </p>
+
+        <h1 data-i18n="createYourAccount">Create Your Account</h1>
+
+        <p data-i18n="registerPageText">
+            Join Softina Ventures for a more convenient shopping experience.
+        </p>
+
+    </div>
+</section>
+
+<main class="container account-auth-page">
+
+    <section class="auth-card">
+
+        <h2 data-i18n="register">Register</h2>
+
+        <p class="auth-intro" data-i18n="registerIntro">
+            Enter your details to create a customer account.
+        </p>
+
+        <form id="registerForm">
+
+            <div class="form-group">
+
+                <label for="registerName" data-i18n="fullNameRequired">
+                    Full Name *
+                </label>
+
+                <input type="text" id="registerName" name="name"
+                       autocomplete="name" required
+                       data-i18n-placeholder="enterFullName">
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="registerEmail" data-i18n="emailRequired">
+                    Email Address *
+                </label>
+
+                <input type="email" id="registerEmail" name="email"
+                       autocomplete="email" required
+                       data-i18n-placeholder="enterEmail">
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="registerPhone" data-i18n="phoneRequired">
+                    Phone Number *
+                </label>
+
+                <input type="tel" id="registerPhone" name="phone"
+                       autocomplete="tel" required
+                       data-i18n-placeholder="enterPhone">
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="registerPassword" data-i18n="passwordRequired">
+                    Password *
+                </label>
+
+                <input type="password" id="registerPassword" name="password"
+                       autocomplete="new-password" minlength="8" required
+                       data-i18n-placeholder="createPassword">
+
+                <small data-i18n="passwordHint">
+                    Use at least 8 characters.
+                </small>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="registerConfirmPassword"
+                       data-i18n="confirmPasswordRequired">
+                    Confirm Password *
+                </label>
+
+                <input type="password" id="registerConfirmPassword"
+                       name="confirmPassword" autocomplete="new-password"
+                       minlength="8" required
+                       data-i18n-placeholder="confirmYourPassword">
+
+            </div>
+
+            <label class="auth-checkbox">
+
+                <input type="checkbox" id="acceptTerms" required>
+
+                <span data-i18n="agreeTerms">
+                    I agree to the website's terms and privacy policy.
+                </span>
+
+            </label>
+
+            <button type="submit" class="btn btn-primary auth-submit"
+                    data-i18n="createAccountButton">
+                Create Account
+            </button>
+
+            <p id="registerMessage" class="form-status" role="status"></p>
+
+        </form>
+
+        <p class="auth-switch">
+
+            <span data-i18n="alreadyHaveAccount">
+                Already have an account?
+            </span>
+
+            <a href="login.html" data-i18n="loginHere">Login here</a>
+
+        </p>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+
+    <div class="container footer-grid">
+
+        <div class="footer-brand">
+
+            <a href="index.html" class="brand">
+                <span class="brand-name">SOFTINA</span>
+                <span class="brand-subtitle">VENTURES</span>
+            </a>
+
+            <p data-i18n="footerDescription">
+                Your trusted destination for quality products and reliable services.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3 data-i18n="quickLinks">Quick Links</h3>
+
+            <a href="index.html" data-i18n="home">Home</a>
+            <a href="about.html" data-i18n="about">About Us</a>
+            <a href="products.html" data-i18n="products">Products</a>
+            <a href="services.html" data-i18n="services">Services</a>
+            <a href="contact.html" data-i18n="contact">Contact</a>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3 data-i18n="customerSupport">Customer Support</h3>
+
+            <a href="contact.html" data-i18n="contactUs">Contact Us</a>
+            <a href="track-order.html" data-i18n="trackOrder">Track Order</a>
+            <a href="cart.html" data-i18n="shoppingCart">Shopping Cart</a>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3 data-i18n="myAccount">My Account</h3>
+
+            <a href="account.html" data-i18n="accountDashboard">Account Dashboard</a>
+            <a href="login.html" data-i18n="login">Login</a>
+            <a href="register.html" data-i18n="register">Create Account</a>
+
+        </div>
+
+    </div>
+
+    <div class="container footer-bottom">
+
+        <p>
+            &copy; <span class="current-year"></span>
+            Softina Ventures.
+            <span data-i18n="rightsReserved">All Rights Reserved.</span>
+        </p>
+
+    </div>
+
+</footer>
+
+<script src="assets/js/translations.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/auth.js"></script>
+
+</body>
+</html>

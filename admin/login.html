@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Login | Softina Ventures</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "DM Sans", sans-serif;
+            background: #f4f7f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            color: #173326;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .brand-mark {
+            width: 62px;
+            height: 62px;
+            margin: 0 auto 14px;
+            border-radius: 18px;
+            background: #087443;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .brand h1 {
+            font-size: 25px;
+            font-weight: 800;
+            color: #123d2a;
+        }
+
+        .brand p {
+            margin-top: 6px;
+            color: #718078;
+            font-size: 13px;
+        }
+
+        .login-card {
+            background: #fff;
+            padding: 36px;
+            border-radius: 18px;
+            border: 1px solid #e5ece7;
+            box-shadow: 0 15px 45px rgba(20, 55, 38, .07);
+        }
+
+        .login-card h2 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .login-description {
+            color: #758078;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 49px;
+            border: 1px solid #dce5de;
+            border-radius: 9px;
+            padding: 0 14px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            background: #fff;
+        }
+
+        .form-group input:focus {
+            border-color: #087443;
+            box-shadow: 0 0 0 3px rgba(8, 116, 67, .09);
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 75px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #087443;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .login-button {
+            width: 100%;
+            height: 50px;
+            border: none;
+            border-radius: 9px;
+            background: #087443;
+            color: #fff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .2s;
+        }
+
+        .login-button:hover {
+            background: #065b35;
+        }
+
+        .login-button:disabled {
+            opacity: .65;
+            cursor: not-allowed;
+        }
+
+        .message {
+            display: none;
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #fff6e7;
+            color: #805313;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #087443;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .copyright {
+            text-align: center;
+            color: #89948d;
+            font-size: 11px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 27px 22px;
+            }
+
+            .brand h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-wrapper">
+
+        <div class="brand">
+            <div class="brand-mark">S</div>
+            <h1>Softina Ventures</h1>
+            <p>Administration Portal</p>
+        </div>
+
+        <section class="login-card">
+
+            <h2>Admin Login - TEST 123</h2>
+
+            <p id="jsTest" style="color:green;font-weight:bold;">
+    JavaScript bai fara aiki ba.
+</p>
+
+<script>
+document.getElementById("jsTest").textContent =
+    "JavaScript yana aiki!";
+</script>
+
+            <p class="login-description">
+                Sign in to access and manage your Softina Ventures website.
+            </p>
+
+            <form id="adminLoginForm">
+
+                <div class="form-group">
+                    <label for="adminEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="adminEmail"
+                        placeholder="Enter your admin email"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="adminPassword"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            id="togglePassword"
+                        >
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-button">
+                    Sign In
+                </button>
+
+                <div class="message" id="loginMessage">
+                    Admin authentication has not been connected yet.
+                    This page is currently a frontend preview.
+                </div>
+
+            </form>
+
+        </section>
+
+        <a href="../index.html" class="back-link">
+            ← Back to Website
+        </a>
+
+        <p class="copyright">
+            © <span id="currentYear"></span> Softina Ventures. All rights reserved.
+        </p>
+
+    </main>
+
+    <script type="module">
+import { supabase } from "./assets/supabase/client.js";
+
+console.log("SUPABASE CLIENT TEST STARTED");
+
+console.log("Supabase client:", supabase);
+
+const form = document.getElementById("adminLoginForm");
+const emailInput = document.getElementById("adminEmail");
+const passwordInput = document.getElementById("adminPassword");
+const message = document.getElementById("loginMessage");
+const button = form.querySelector(".login-button");
+const toggle = document.getElementById("togglePassword");
+
+document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+
+function showMessage(text, success = false) {
+    message.textContent = text;
+    message.style.display = "block";
+    message.style.background = success ? "#e8f7ee" : "#fff6e7";
+    message.style.color = success ? "#087443" : "#805313";
+}
+
+toggle.addEventListener("click", () => {
+    const hidden = passwordInput.type === "password";
+    passwordInput.type = hidden ? "text" : "password";
+    toggle.textContent = hidden ? "Hide" : "Show";
+});
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    button.disabled = true;
+    button.textContent = "Signing in...";
+    message.style.display = "none";
+
+    try {
+        const { data, error } = await supabase.auth.signInWithPassword({
+            email: emailInput.value.trim(),
+            password: passwordInput.value
+        });
+
+        if (error) throw error;
+
+        const { data: profile, error: profileError } = await supabase
+            .from("profiles")
+            .select("role, is_active")
+            .eq("id", data.user.id)
+            .single();
+
+        if (profileError) throw profileError;
+
+        const allowedRoles = [
+            "super_admin",
+            "admin",
+            "manager",
+            "editor",
+            "staff"
+        ];
+
+        if (!profile || !profile.is_active ||
+            !allowedRoles.includes(profile.role)) {
+
+            await supabase.auth.signOut();
+            throw new Error("You do not have permission to access Admin Portal.");
+        }
+
+        showMessage("Login successful. Redirecting...", true);
+
+        window.location.href = "index.html";
+
+    } catch (error) {
+        console.error("Admin Login Error:", error);
+        showMessage(error.message || "Login failed. Please try again.");
+
+        button.disabled = false;
+        button.textContent = "Sign In";
+    }
+});
+</script>
+    
+</body>
+</html>

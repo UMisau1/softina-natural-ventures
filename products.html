@@ -1,147 +1,215 @@
+
 <!DOCTYPE html>
-<html lang="ha">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the product collection at Softina Ventures.">
+    <title>Our Products | Softina Ventures</title>
 
-    <title>Our Products | Softina Natural Ventures</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <meta name="description" content="Explore natural products from Softina Natural Ventures.">
-
-    <link rel="stylesheet" href="css/products.css">
-
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
-
 <body>
 
-<header class="products-header">
+<div class="topbar">
+    <div class="container">
+        <span data-i18n="welcome">Welcome to Softina Ventures</span>
+        <span data-i18n="topValues">Quality • Trust • Excellence</span>
+    </div>
+</div>
 
-    <a href="index.html" class="brand">
-        <i class="fa-solid fa-leaf"></i>
-        SOFTINA NATURAL VENTURES
-    </a>
+<header class="header">
+    <div class="container navbar">
 
-    <nav class="products-nav">
-
-        <a href="index.html">
-            <i class="fa-solid fa-house"></i>
-            Home
+        <a href="index.html" class="brand">
+            <span class="brand-icon">S</span>
+            <span><strong>SOFTINA</strong><small>VENTURES</small></span>
         </a>
 
-        <a href="products.html" class="active">
-            <i class="fa-solid fa-store"></i>
-            Products
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Toggle navigation" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav id="mainNav">
+            <a href="index.html" data-i18n="home">Home</a>
+            <a href="about.html" data-i18n="about">About Us</a>
+            <a href="products.html" class="active" data-i18n="products">Products</a>
+            <a href="services.html" data-i18n="services">Services</a>
+            <a href="contact.html" data-i18n="contact">Contact</a>
+            <a href="track-order.html" data-i18n="trackOrder">Track Order</a>
+            <a href="cart.html" data-i18n="shoppingCart">Shopping Cart</a>
+            <a href="account.html" data-i18n="myAccount">My Account</a>
+        </nav>
+
+        <div class="language-switcher" aria-label="Select language">
+            <button type="button" data-language="ha">HA</button>
+            <span>|</span>
+            <button type="button" data-language="en">EN</button>
+        </div>
+
+        <a href="cart.html" class="nav-btn">
+            <span data-i18n="cart">Cart</span>
+            (<span id="cart-count">0</span>)
         </a>
 
-        <a href="cart.html" class="cart-link">
-
-            <i class="fa-solid fa-cart-shopping"></i>
-            Cart
-
-            <span id="cartCount">
-                0
-            </span>
-
-        </a>
-
-    </nav>
-
+    </div>
 </header>
 
-<section class="products-hero">
-    <h1>Our Natural Products</h1>
-    <p>
-        Explore our range of natural products and discover
-        what Softina Natural Ventures offers.
-    </p>
-</section>
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <span class="eyebrow" data-i18n="productsEyebrow">THE SOFTINA COLLECTION</span>
 
-<section class="catalog">
+            <h1 data-i18n="productsPageTitle">Explore Our Products</h1>
 
-    <div class="catalog-heading">
-        <h2>Products Catalog</h2>
-        <p>Browse our available products.</p>
+            <p data-i18n="productsPageText">Discover products across our growing collection.</p>
+
+            <div class="breadcrumbs">
+                <a href="index.html" data-i18n="home">Home</a> /
+                <span data-i18n="products">Products</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+
+            <div class="catalogue-heading">
+                <div>
+                    <span class="eyebrow" data-i18n="catalogueEyebrow">OUR CATALOGUE</span>
+                    <h2 data-i18n="findWhatYouNeed">Find What You Need</h2>
+                    <p data-i18n="catalogueText">Browse our product categories and explore the collection.</p>
+                </div>
+            </div>
+
+            <div class="catalogue-tools">
+
+                <div class="search-field">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="productSearch"
+                        placeholder="Search products..."
+                        data-i18n-placeholder="searchProducts"
+                        aria-label="Search products">
+                </div>
+
+                <select id="categoryFilter" aria-label="Filter by category">
+                    <option value="" data-i18n="allCategories">All Categories</option>
+                    <option value="natural-supplements" data-i18n="naturalSupplements">Natural Supplements</option>
+                    <option value="health-wellness" data-i18n="healthWellness">Health & Wellness</option>
+                    <option value="beauty-care" data-i18n="beautyCare">Beauty & Personal Care</option>
+                    <option value="other-products" data-i18n="otherProducts">Other Products</option>
+                </select>
+
+            </div>
+
+            <div class="catalogue-layout">
+
+                <aside class="catalogue-sidebar">
+                    <h3 data-i18n="categories">Categories</h3>
+
+                    <a href="products.html" data-i18n="allProducts">All Products</a>
+
+                    <a href="products.html?category=natural-supplements" data-i18n="naturalSupplements">Natural Supplements</a>
+
+                    <a href="products.html?category=health-wellness" data-i18n="healthWellness">Health & Wellness</a>
+
+                    <a href="products.html?category=beauty-care" data-i18n="beautyCare">Beauty & Personal Care</a>
+
+                    <a href="products.html?category=other-products" data-i18n="otherProducts">Other Products</a>
+                </aside>
+
+                <div class="catalogue-results">
+
+                    <div class="catalogue-status">
+                        <span id="productCount" data-i18n="productCollection">Product collection</span>
+
+                        <select id="productSort" aria-label="Sort products">
+                            <option value="latest" data-i18n="sortLatest">Latest</option>
+                            <option value="name-asc" data-i18n="sortNameAsc">Name: A to Z</option>
+                            <option value="name-desc" data-i18n="sortNameDesc">Name: Z to A</option>
+                            <option value="price-asc" data-i18n="sortPriceAsc">Price: Low to High</option>
+                            <option value="price-desc" data-i18n="sortPriceDesc">Price: High to Low</option>
+                        </select>
+                    </div>
+
+                    <div id="productsGrid" class="product-grid">
+
+                        <div class="empty-catalogue">
+                            <div>🛍️</div>
+
+                            <h3 data-i18n="ourProductCollection">Our Product Collection</h3>
+
+                            <p data-i18n="productsEmptyText">
+                                Products will appear here when they are added to the Softina Ventures catalogue.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+
+    <div class="container footer-grid">
+
+        <div>
+            <a href="index.html" class="brand footer-brand">
+                <span class="brand-icon">S</span>
+                <span><strong>SOFTINA</strong><small>VENTURES</small></span>
+            </a>
+
+            <p data-i18n="footerDescription">
+                Quality products and trusted services for everyday needs.
+            </p>
+        </div>
+
+        <div>
+            <h3 data-i18n="quickLinks">Quick Links</h3>
+            <a href="index.html" data-i18n="home">Home</a>
+            <a href="about.html" data-i18n="about">About Us</a>
+            <a href="products.html" data-i18n="products">Products</a>
+            <a href="services.html" data-i18n="services">Services</a>
+            <a href="contact.html" data-i18n="contact">Contact</a>
+        </div>
+
+        <div>
+            <h3 data-i18n="customerSupport">Customer Support</h3>
+            <a href="contact.html" data-i18n="contactUs">Contact Us</a>
+            <a href="track-order.html" data-i18n="trackOrder">Track Order</a>
+            <a href="cart.html" data-i18n="shoppingCart">Shopping Cart</a>
+        </div>
+
+        <div>
+            <h3 data-i18n="myAccount">My Account</h3>
+            <a href="account.html" data-i18n="accountDashboard">Account Dashboard</a>
+            <a href="login.html" data-i18n="login">Login</a>
+            <a href="register.html" data-i18n="register">Create Account</a>
+        </div>
+
     </div>
 
-    <div class="catalog-controls">
-
-        <input
-            type="search"
-            id="productSearch"
-            placeholder="Search products..."
-        >
-
-        <select id="categoryFilter">
-
-    <option value="all">
-        All Categories
-    </option>
-
-    <option value="supplements">
-        Natural Supplements
-    </option>
-
-    <option value="herbal-tea">
-        Herbal Tea
-    </option>
-
-    <option value="cosmetics">
-        Natural Cosmetics
-    </option>
-
-    <option value="oils">
-        Natural Oils
-    </option>
-
-    <option value="spices">
-        Spices & Natural Seasoning
-    </option>
-
-    <option value="diet-lifestyle">
-        Diet & Lifestyle Plan
-    </option>
-
-    <option value="homeopathy">
-        Homeopathy
-    </option>
-
-    <option value="academy">
-        Softina Academy
-    </option>
-
-    <option value="research-consultation">
-        Research & Consultation
-    </option>
-
-    <option value="consultation">
-        Online & Physical Consultation
-    </option>
-
-</select>
-
+    <div class="footer-bottom">
+        <div class="container">
+            © <span class="current-year"></span> Softina Ventures.
+            <span data-i18n="rightsReserved">All Rights Reserved.</span>
+        </div>
     </div>
 
-    <div class="products-grid" id="productsGrid"></div>
-
-    <div id="noProducts" class="no-products" hidden>
-        No products found.
-    </div>
-
-</section>
-
-<footer>
-    <p>
-        &copy; <span id="year"></span>
-        Softina Natural Ventures. All Rights Reserved.
-    </p>
 </footer>
 
-<script src="js/products-data.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase-config.js"></script>
-<script src="js/products.js"></script>
+<script src="assets/js/translations.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/cart.js"></script>
 
 </body>
 </html>

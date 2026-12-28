@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Website Settings | Softina Ventures</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+        .settings-page { padding:30px; color:#24352b; }
+        .settings-header { display:flex; justify-content:space-between; align-items:center; gap:15px; flex-wrap:wrap; margin-bottom:25px; }
+        .settings-header h1 { margin:0 0 6px; }
+        .settings-header p { margin:0; color:#718078; }
+        .settings-back { color:#087443; text-decoration:none; font-weight:600; }
+        .settings-layout { display:grid; grid-template-columns:230px minmax(0,1fr); gap:22px; align-items:start; }
+        .settings-nav, .settings-panel { background:#fff; border:1px solid #e6ece8; border-radius:12px; }
+        .settings-nav { padding:12px; }
+        .settings-nav a { display:block; padding:12px 13px; color:#53645a; text-decoration:none; border-radius:7px; font-size:14px; margin-bottom:4px; }
+        .settings-nav a:hover, .settings-nav a.active { background:#eaf4ed; color:#087443; font-weight:600; }
+        .settings-panel { padding:25px; margin-bottom:20px; scroll-margin-top:20px; }
+        .settings-panel h2 { font-size:19px; margin:0 0 7px; }
+        .settings-description { color:#718078; font-size:13px; margin:0 0 22px; line-height:1.7; }
+        .settings-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+        .settings-field { display:flex; flex-direction:column; gap:8px; }
+        .settings-field.full { grid-column:1/-1; }
+        .settings-field label { font-size:13px; font-weight:600; color:#405247; }
+        .settings-field input, .settings-field select, .settings-field textarea {
+            width:100%; box-sizing:border-box; padding:12px; border:1px solid #dce5df; border-radius:7px; font:inherit; background:#fff;
+        }
+        .settings-field textarea { min-height:100px; resize:vertical; }
+        .settings-field small { color:#829087; font-size:12px; line-height:1.5; }
+        .settings-divider { border:0; border-top:1px solid #edf1ee; margin:22px 0; }
+        .settings-switch-row { display:flex; justify-content:space-between; align-items:center; gap:15px; padding:14px 0; border-bottom:1px solid #edf1ee; }
+        .settings-switch-row:last-child { border-bottom:0; }
+        .settings-switch-row strong { display:block; font-size:14px; margin-bottom:5px; }
+        .settings-switch-row span { color:#718078; font-size:12px; line-height:1.5; }
+        .settings-switch-row input { width:19px; height:19px; accent-color:#087443; }
+        .settings-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:22px; flex-wrap:wrap; }
+        .settings-btn { padding:11px 18px; border-radius:7px; font-weight:600; border:0; cursor:not-allowed; opacity:.6; }
+        .settings-btn.primary { background:#087443; color:#fff; }
+        .settings-btn.secondary { background:#edf2ee; color:#405247; }
+        .settings-note { padding:14px 16px; background:#f3f7f4; color:#52665a; border-radius:8px; font-size:13px; line-height:1.7; margin-bottom:20px; }
+        .settings-logo-preview { width:90px; height:90px; border:1px dashed #bdcfc2; border-radius:9px; display:flex; align-items:center; justify-content:center; color:#829087; font-size:12px; }
+        @media(max-width:850px) { .settings-layout { grid-template-columns:1fr; } .settings-nav { display:grid; grid-template-columns:repeat(2,1fr); } }
+        @media(max-width:600px) {
+            .settings-page { padding:16px; }
+            .settings-panel { padding:16px; }
+            .settings-form-grid { grid-template-columns:1fr; }
+            .settings-field.full { grid-column:auto; }
+            .settings-nav { grid-template-columns:1fr 1fr; }
+            .settings-nav a { font-size:12px; padding:10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="settings-page">
+
+    <header class="settings-header">
+        <div>
+            <h1>Website Settings</h1>
+            <p>Manage your website configuration and business information.</p>
+        </div>
+        <a href="index.html" class="settings-back">← Back to Dashboard</a>
+    </header>
+
+    <div class="settings-note">
+        These settings define the configuration of Softina Ventures.
+        Changes will become active when the settings management system
+        is connected to the website backend.
+    </div>
+
+    <div class="settings-layout">
+
+        <nav class="settings-nav">
+            <a href="#general" class="active">General Settings</a>
+            <a href="#contact">Contact Information</a>
+            <a href="#appearance">Website Appearance</a>
+            <a href="#language">Language Settings</a>
+            <a href="#store">Store Settings</a>
+            <a href="#seo">SEO Settings</a>
+            <a href="#maintenance">Maintenance</a>
+        </nav>
+
+        <main>
+
+            <!-- GENERAL SETTINGS -->
+            <section class="settings-panel" id="general">
+                <h2>General Settings</h2>
+                <p class="settings-description">Basic identity and information about your business website.</p>
+
+                <div class="settings-form-grid">
+
+                    <div class="settings-field">
+                        <label for="siteName">Website Name</label>
+                        <input id="siteName" type="text" value="Softina Ventures" disabled>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="siteUrl">Website URL</label>
+                        <input id="siteUrl" type="url" value="https://softinaventures.com" disabled>
+                    </div>
+
+                    <div class="settings-field full">
+                        <label for="siteDescription">Website Description</label>
+                        <textarea id="siteDescription" disabled></textarea>
+                    </div>
+
+                    <div class="settings-field">
+                        <label>Website Logo</label>
+                        <div class="settings-logo-preview">Logo Preview</div>
+                        <input type="file" accept="image/*" disabled>
+                    </div>
+
+                    <div class="settings-field">
+                        <label>Favicon</label>
+                        <div class="settings-logo-preview">Icon Preview</div>
+                        <input type="file" accept="image/*" disabled>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- CONTACT INFORMATION -->
+            <section class="settings-panel" id="contact">
+                <h2>Contact Information</h2>
+                <p class="settings-description">Official business contact details displayed on your website.</p>
+
+                <div class="settings-form-grid">
+
+                    <div class="settings-field">
+                        <label for="businessEmail">Business Email</label>
+                        <input id="businessEmail" type="email" placeholder="Enter business email" disabled>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="businessPhone">Phone Number</label>
+                        <input id="businessPhone" type="tel" placeholder="Enter business phone" disabled>
+                    </div>
+
+                    <div class="settings-field full">
+                        <label for="businessAddress">Business Address</label>
+                        <textarea id="businessAddress" placeholder="Enter business address" disabled></textarea>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="whatsapp">WhatsApp Number</label>
+                        <input id="whatsapp" type="tel" placeholder="Enter WhatsApp number" disabled>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="facebook">Facebook URL</label>
+                        <input id="facebook" type="url" placeholder="Facebook page URL" disabled>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="instagram">Instagram URL</label>
+                        <input id="instagram" type="url" placeholder="Instagram profile URL" disabled>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="tiktok">TikTok URL</label>
+                        <input id="tiktok" type="url" placeholder="TikTok profile URL" disabled>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- APPEARANCE -->
+            <section class="settings-panel" id="appearance">
+                <h2>Website Appearance</h2>
+                <p class="settings-description">Control the visual identity of the website.</p>
+
+                <div class="settings-form-grid">
+
+                    <div class="settings-field">
+                        <label for="primaryColor">Primary Brand Colour</label>
+                        <input id="primaryColor" type="color" value="#087443" disabled>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="secondaryColor">Secondary Brand Colour</label>
+                        <input id="secondaryColor" type="color" value="#10251b" disabled>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="fontStyle">Website Font</label>
+                        <select id="fontStyle" disabled>
+                            <option>Default Website Font</option>
+                            <option>Arial</option>
+                            <option>Roboto</option>
+                            <option>Inter</option>
+                        </select>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="layoutStyle">Website Layout</label>
+                        <select id="layoutStyle" disabled>
+                            <option>Default Layout</option>
+                            <option>Compact Layout</option>
+                            <option>Wide Layout</option>
+                        </select>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- LANGUAGE -->
+            <section class="settings-panel" id="language">
+                <h2>Language Settings</h2>
+                <p class="settings-description">Manage the languages available to website visitors.</p>
+
+                <div class="settings-switch-row">
+                    <div>
+                        <strong>English Language</strong>
+                        <span>Enable English as a website language.</span>
+                    </div>
+                    <input type="checkbox" checked disabled>
+                </div>
+
+                <div class="settings-switch-row">
+                    <div>
+                        <strong>Hausa Language</strong>
+                        <span>Enable Hausa as a website language.</span>
+                    </div>
+                    <input type="checkbox" checked disabled>
+                </div>
+
+                <div class="settings-form-grid" style="margin-top:20px;">
+                    <div class="settings-field">
+                        <label for="defaultLanguage">Default Website Language</label>
+                        <select id="defaultLanguage" disabled>
+                            <option>English</option>
+                            <option>Hausa</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STORE -->
+            <section class="settings-panel" id="store">
+                <h2>Store Settings</h2>
+                <p class="settings-description">Basic settings for online shopping and product display.</p>
+
+                <div class="settings-form-grid">
+
+                    <div class="settings-field">
+                        <label for="currency">Store Currency</label>
+                        <select id="currency" disabled>
+                            <option value="NGN">Nigerian Naira (₦)</option>
+                            <option value="USD">US Dollar ($)</option>
+                            <option value="GBP">British Pound (£)</option>
+                        </select>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="currencyPosition">Currency Position</label>
+                        <select id="currencyPosition" disabled>
+                            <option>Before Amount</option>
+                            <option>After Amount</option>
+                        </select>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="productsPerPage">Products Per Page</label>
+                        <select id="productsPerPage" disabled>
+                            <option>12</option>
+                            <option>16</option>
+                            <option>20</option>
+                            <option>24</option>
+                        </select>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="stockManagement">Stock Management</label>
+                        <select id="stockManagement" disabled>
+                            <option>Enable Stock Management</option>
+                            <option>Disable Stock Management</option>
+                        </select>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SEO -->
+            <section class="settings-panel" id="seo">
+                <h2>SEO Settings</h2>
+                <p class="settings-description">Configure search engine information for your website.</p>
+
+                <div class="settings-form-grid">
+
+                    <div class="settings-field full">
+                        <label for="seoTitle">SEO Title</label>
+                        <input id="seoTitle" type="text" placeholder="Enter website SEO title" disabled>
+                    </div>
+
+                    <div class="settings-field full">
+                        <label for="seoDescription">Meta Description</label>
+                        <textarea id="seoDescription" placeholder="Enter website meta description" disabled></textarea>
+                    </div>
+
+                    <div class="settings-field full">
+                        <label for="seoKeywords">SEO Keywords</label>
+                        <textarea id="seoKeywords" placeholder="Enter keywords separated by commas" disabled></textarea>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- MAINTENANCE -->
+            <section class="settings-panel" id="maintenance">
+                <h2>Maintenance Settings</h2>
+                <p class="settings-description">Settings reserved for managing website maintenance mode.</p>
+
+                <div class="settings-switch-row">
+                    <div>
+                        <strong>Maintenance Mode</strong>
+                        <span>Temporarily restrict public access while updates are performed.</span>
+                    </div>
+                    <input type="checkbox" disabled>
+                </div>
+
+                <div class="settings-switch-row">
+                    <div>
+                        <strong>Display Maintenance Message</strong>
+                        <span>Show a maintenance notice to visitors.</span>
+                    </div>
+                    <input type="checkbox" checked disabled>
+                </div>
+
+                <div class="settings-field" style="margin-top:18px;">
+                    <label for="maintenanceMessage">Maintenance Message</label>
+                    <textarea id="maintenanceMessage" placeholder="Enter maintenance message" disabled></textarea>
+                </div>
+            </section>
+
+            <div class="settings-actions">
+                <button class="settings-btn secondary" type="button" disabled>Reset Changes</button>
+                <button class="settings-btn primary" type="button" disabled>Save Settings</button>
+            </div>
+
+        </main>
+    </div>
+
+</div>
+
+<script>
+    document.querySelectorAll(".settings-nav a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            document.querySelectorAll(".settings-nav a").forEach(function (item) {
+                item.classList.remove("active");
+            });
+
+            this.classList.add("active");
+        });
+    });
+</script>
+
+</body>
+</html>
