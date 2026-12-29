@@ -2401,3 +2401,150 @@ h2 { font: bold clamp(29px, 4vw, 42px)/1.25 "Playfair Display", serif; color: va
         height: 250px;
     }
 }
+/* =====================================
+   SOFTINA CONTACT PAGE IMPROVEMENTS
+   ===================================== */
+
+.contact-section {
+    padding: 75px 6%;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 55px;
+    align-items: start;
+}
+
+.contact-intro h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.25;
+    margin: 15px 0;
+}
+
+.contact-intro > p {
+    line-height: 1.8;
+    color: #66756c;
+    margin-bottom: 25px;
+}
+
+.contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    margin-bottom: 13px;
+    background: #f7faf8;
+    border: 1px solid #e5eee7;
+    border-radius: 10px;
+}
+
+.contact-detail > span {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: #e5f2e9;
+    color: #087443;
+    border-radius: 50%;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.contact-detail small {
+    display: block;
+    color: #849087;
+    margin-bottom: 5px;
+}
+
+.contact-detail strong {
+    display: block;
+    color: #123d2a;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.contact-form {
+    width: 100%;
+    padding: 30px;
+    background: #fff;
+    border: 1px solid #e5eee7;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.05);
+}
+
+.contact-form h3 {
+    font-size: 23px;
+    color: #123d2a;
+    margin-bottom: 22px;
+}
+
+.contact-form label {
+    display: block;
+    margin: 15px 0 7px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #26372d;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid #dfe7e1;
+    border-radius: 8px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.contact-form textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    border-color: #087443;
+    box-shadow: 0 0 0 3px rgba(8,116,67,.08);
+}
+
+.contact-form .form-submit {
+    margin-top: 20px;
+    min-height: 48px;
+    width: 100%;
+    cursor: pointer;
+}
+
+.contact-form .form-note {
+    margin-top: 15px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #849087;
+}
+
+@media (max-width: 850px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+}
+
+@media (max-width: 550px) {
+    .contact-section {
+        padding: 45px 5%;
+    }
+
+    .contact-form {
+        padding: 20px;
+    }
+
+    .contact-form h3 {
+        font-size: 20px;
+    }
+}
