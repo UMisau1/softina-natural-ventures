@@ -708,12 +708,14 @@
     </div>
 </div>
 
-<script>
+<script type="module">
+
+import { supabase } from "../assets/supabase/client.js";
 
 (function () {
     "use strict";
 
-    const STORAGE_KEY = "softina_admin_products_demo";
+    const BUCKET = "product-images";
 
     const sidebar = document.getElementById("sidebar");
     const overlay = document.getElementById("overlay");
@@ -721,11 +723,11 @@
     const form = document.getElementById("productForm");
     const tableBody = document.getElementById("productsTableBody");
     const emptyState = document.getElementById("emptyState");
-
     const imageInput = document.getElementById("productImage");
     const imagePreview = document.getElementById("imagePreview");
 
     let products = [];
+    let categories = [];
     let editingId = null;
     let selectedImage = null;
 
@@ -743,90 +745,11 @@
         return "₦" + Number(value || 0).toLocaleString("en-NG");
     }
 
-    function loadProducts() {
-        try {
-            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-            products = Array.isArray(saved) ? saved : [];
-        } catch (error) {
-            products = [];
-        }
-    }
-
-    function saveProducts() {
-        try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
-            return true;
-        } catch (error) {
-            alert("Unable to save product. The browser storage may be full. Try using a smaller image.");
-            return false;
-        }
-    }
-
-    function updateSummary() {
-        document.getElementById("totalProducts").textContent = products.length;
-
-        document.getElementById("activeProducts").textContent =
-            products.filter(product => product.available).length;
-
-        document.getElementById("inactiveProducts").textContent =
-            products.filter(product => !product.available).length;
-    }
-
-    function renderProducts() {
-        const search = document.getElementById("searchInput").value.toLowerCase();
-        const category = document.getElementById("categoryFilter").value;
-
-        const filtered = products.filter(product => {
-            const matchesSearch =
-                (product.name || "").toLowerCase().includes(search) ||
-                (product.category || "").toLowerCase().includes(search);
-
-            const matchesCategory = !category || product.category === category;
-
-            return matchesSearch && matchesCategory;
-        });
-
-        tableBody.innerHTML = filtered.map(product => {
-            const image = product.image ? escapeHTML(product.image) : "";
-
-            return `
-                <tr>
-                    <td>
-                        <div class="product-cell">
-                            <img
-                                class="product-image"
-                                src="${image}"
-                                alt=""
-                                onerror="this.style.display='none'"
-                                style="${image ? "" : "display:none"}"
-                            >
-                            <div>
-                                <div class="product-name">${escapeHTML(product.name)}</div>
-                                <div class="product-category">${escapeHTML(product.nameHa || "")}</div>
-                            </div>
-                        </div>
-                    </td>
-                    <td>${money(product.price)}</td>
-                    <td>${escapeHTML(product.category)}</td>
-                    <td>
-                        <span class="status ${product.available ? "active" : "inactive"}">
-                            ${product.available ? "Active" : "Inactive"}
-                        </span>
-                    </td>
-                    <td>
-                        <div class="actions">
-                            <button class="action-btn edit-btn" data-edit="${escapeHTML(product.id)}">Edit</button>
-                            <button class="action-btn delete-btn" data-delete="${escapeHTML(product.id)}">Delete</button>
-                        </div>
-                    </td>
-                </tr>
-            `;
-        }).join("");
-
-        emptyState.style.display = filtered.length ? "none" : "block";
-        tableBody.parentElement.style.display = filtered.length ? "table" : "none";
-
-        updateSummary();
+    function slugify(value) {
+        return value.toLowerCase()
+            .trim()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
     }
 
     function showImagePreview(image) {
@@ -839,78 +762,203 @@
         }
     }
 
-    function compressImage(file) {
-        return new Promise((resolve, reject) => {
-            const reader = new FileReader();
+    async function checkAdminAccess() {
+        const { data, error } = await supabase.auth.getSession();
 
-            reader.onload = event => {
-                const image = new Image();
+        if (error || !data.session) {
+            alert("Please login to access Product Management.");
+            window.location.href = "login.html";
+            return false;
+        }
 
-                image.onload = () => {
-                    const maxSize = 1000;
-                    let width = image.width;
-                    let height = image.height;
+        return true;
+    }
 
-                    if (width > maxSize || height > maxSize) {
-                        const scale = Math.min(maxSize / width, maxSize / height);
-                        width *= scale;
-                        height *= scale;
-                    }
+    async function loadCategories() {
+        const { data, error } = await supabase
+            .from("categories")
+            .select("id, name")
+            .eq("is_active", true)
+            .order("sort_order");
 
-                    const canvas = document.createElement("canvas");
-                    canvas.width = width;
-                    canvas.height = height;
+        if (error) {
+            throw error;
+        }
 
-                    const context = canvas.getContext("2d");
-                    context.drawImage(image, 0, 0, width, height);
+        categories = data || [];
 
-                    resolve(canvas.toDataURL("image/webp", 0.75));
-                };
+        const select = document.getElementById("productCategory");
 
-                image.onerror = () => reject(new Error("Invalid image."));
-                image.src = event.target.result;
-            };
+        select.innerHTML =
+            '<option value="">Select Category</option>';
 
-            reader.onerror = () => reject(new Error("Could not read image."));
-            reader.readAsDataURL(file);
+        categories.forEach(category => {
+            const option = document.createElement("option");
+            option.value = category.id;
+            option.textContent = category.name;
+            select.appendChild(option);
         });
     }
 
-    imageInput.addEventListener("change", () => {
-        const file = imageInput.files[0];
+    async function loadProducts() {
+        const { data, error } = await supabase
+            .from("products")
+            .select("*, categories(name)")
+            .order("created_at", { ascending: false });
 
-        if (!file) {
-            selectedImage = null;
-            return;
+        if (error) {
+            throw error;
         }
 
-        if (!file.type.startsWith("image/")) {
-            alert("Please select a valid image file.");
-            imageInput.value = "";
-            selectedImage = null;
-            return;
-        }
+        products = (data || []).map(product => ({
+            ...product,
+            category: product.categories?.name || "Uncategorized",
+            nameHa: product.name_ha || "",
+            descriptionHa: product.description_ha || "",
+            oldPrice: product.previous_price || "",
+            stock: product.stock_quantity || 0,
+            image: product.image_url || "",
+            available: product.is_available
+        }));
 
-        if (file.size > 10 * 1024 * 1024) {
-            alert("Image is too large. Please select an image below 10MB.");
-            imageInput.value = "";
-            selectedImage = null;
-            return;
-        }
+        renderProducts();
+    }
 
-        selectedImage = file;
+    function updateSummary() {
+        document.getElementById("totalProducts").textContent =
+            products.length;
 
-        const reader = new FileReader();
+        document.getElementById("activeProducts").textContent =
+            products.filter(p => p.is_available).length;
 
-        reader.onload = event => {
-            showImagePreview(event.target.result);
-        };
+        document.getElementById("inactiveProducts").textContent =
+            products.filter(p => !p.is_available).length;
+    }
 
-        reader.readAsDataURL(file);
-    });
+    function renderProducts() {
+        const search = document.getElementById("searchInput")
+            .value.toLowerCase();
+
+        const categoryFilter =
+            document.getElementById("categoryFilter").value;
+
+        const filtered = products.filter(product => {
+
+            const matchesSearch =
+                (product.name || "").toLowerCase().includes(search) ||
+                (product.category || "").toLowerCase().includes(search);
+
+            const matchesCategory =
+                !categoryFilter || product.category === categoryFilter;
+
+            return matchesSearch && matchesCategory;
+        });
+
+        tableBody.innerHTML = filtered.map(product => {
+
+            const image = product.image
+                ? escapeHTML(product.image)
+                : "";
+
+            return `
+                <tr>
+                    <td>
+                        <div class="product-cell">
+
+                            <img
+                                class="product-image"
+                                src="${image}"
+                                alt=""
+                                style="${image ? "" : "display:none"}"
+                                onerror="this.style.display='none'"
+                            >
+
+                            <div>
+                                <div class="product-name">
+                                    ${escapeHTML(product.name)}
+                                </div>
+
+                                <div class="product-category">
+                                    ${escapeHTML(product.nameHa)}
+                                </div>
+                            </div>
+
+                        </div>
+                    </td>
+
+                    <td>${money(product.price)}</td>
+
+                    <td>${escapeHTML(product.category)}</td>
+
+                    <td>
+                        <span class="status ${
+                            product.is_available ? "active" : "inactive"
+                        }">
+                            ${product.is_available ? "Active" : "Inactive"}
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="actions">
+
+                            <button
+                                class="action-btn edit-btn"
+                                data-edit="${escapeHTML(product.id)}">
+                                Edit
+                            </button>
+
+                            <button
+                                class="action-btn delete-btn"
+                                data-delete="${escapeHTML(product.id)}">
+                                Delete
+                            </button>
+
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+
+        emptyState.style.display =
+            filtered.length ? "none" : "block";
+
+        tableBody.parentElement.style.display =
+            filtered.length ? "table" : "none";
+
+        updateSummary();
+    }
+
+    async function uploadProductImage(file) {
+
+        if (!file) return null;
+
+        const extension =
+            file.name.split(".").pop().toLowerCase();
+
+        const filePath =
+            `${crypto.randomUUID()}.${extension}`;
+
+        const { error } = await supabase.storage
+            .from(BUCKET)
+            .upload(filePath, file, {
+                cacheControl: "3600",
+                upsert: false,
+                contentType: file.type
+            });
+
+        if (error) throw error;
+
+        const { data } = supabase.storage
+            .from(BUCKET)
+            .getPublicUrl(filePath);
+
+        return data.publicUrl;
+    }
 
     function openModal(product = null) {
+
         form.reset();
+
         editingId = product ? product.id : null;
         selectedImage = null;
 
@@ -920,15 +968,33 @@
         showImagePreview(null);
 
         if (product) {
-            document.getElementById("productName").value = product.name || "";
-            document.getElementById("productNameHa").value = product.nameHa || "";
-            document.getElementById("productPrice").value = product.price || "";
-            document.getElementById("productOldPrice").value = product.oldPrice || "";
-            document.getElementById("productCategory").value = product.category || "";
-            document.getElementById("productStock").value = product.stock || 0;
-            document.getElementById("productDescription").value = product.description || "";
-            document.getElementById("productDescriptionHa").value = product.descriptionHa || "";
-            document.getElementById("productAvailable").checked = product.available;
+
+            document.getElementById("productName").value =
+                product.name || "";
+
+            document.getElementById("productNameHa").value =
+                product.nameHa || "";
+
+            document.getElementById("productPrice").value =
+                product.price || "";
+
+            document.getElementById("productOldPrice").value =
+                product.oldPrice || "";
+
+            document.getElementById("productCategory").value =
+                product.category_id || "";
+
+            document.getElementById("productStock").value =
+                product.stock_quantity || 0;
+
+            document.getElementById("productDescription").value =
+                product.description || "";
+
+            document.getElementById("productDescriptionHa").value =
+                product.descriptionHa || "";
+
+            document.getElementById("productAvailable").checked =
+                product.is_available;
 
             showImagePreview(product.image || "");
         }
@@ -943,118 +1009,253 @@
         showImagePreview(null);
     }
 
-    document.getElementById("addProductBtn").addEventListener("click", () => {
-        openModal();
+    imageInput.addEventListener("change", () => {
+
+        const file = imageInput.files[0];
+
+        if (!file) {
+            selectedImage = null;
+            return;
+        }
+
+        if (!file.type.startsWith("image/")) {
+            alert("Please select a valid image.");
+            imageInput.value = "";
+            return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+            alert("Image must be below 10MB.");
+            imageInput.value = "";
+            return;
+        }
+
+        selectedImage = file;
+
+        showImagePreview(URL.createObjectURL(file));
     });
 
-    document.getElementById("closeModal").addEventListener("click", closeModal);
-    document.getElementById("cancelModal").addEventListener("click", closeModal);
+    document.getElementById("addProductBtn")
+        .addEventListener("click", () => openModal());
+
+    document.getElementById("closeModal")
+        .addEventListener("click", closeModal);
+
+    document.getElementById("cancelModal")
+        .addEventListener("click", closeModal);
 
     modal.addEventListener("click", event => {
         if (event.target === modal) closeModal();
     });
 
     form.addEventListener("submit", async event => {
+
         event.preventDefault();
 
-        const submitButton = form.querySelector('button[type="submit"]');
+        const submitButton =
+            form.querySelector('button[type="submit"]');
+
         submitButton.disabled = true;
         submitButton.textContent = "Saving...";
 
         try {
-            let image = "";
 
-            if (editingId) {
-                const existingProduct = products.find(item => item.id === editingId);
-                image = existingProduct ? existingProduct.image || "" : "";
-            }
+            const name =
+                document.getElementById("productName").value.trim();
+
+            const nameHa =
+                document.getElementById("productNameHa").value.trim();
+
+            const price =
+                Number(document.getElementById("productPrice").value);
+
+            const oldPrice =
+                Number(document.getElementById("productOldPrice").value) || null;
+
+            const categoryId =
+                document.getElementById("productCategory").value;
+
+            const stock =
+                Number(document.getElementById("productStock").value) || 0;
+
+            const description =
+                document.getElementById("productDescription").value.trim();
+
+            const descriptionHa =
+                document.getElementById("productDescriptionHa").value.trim();
+
+            const available =
+                document.getElementById("productAvailable").checked;
+
+            const existingProduct =
+                products.find(p => p.id === editingId);
+
+            let imageUrl =
+                existingProduct?.image_url || null;
 
             if (selectedImage) {
-                image = await compressImage(selectedImage);
+                imageUrl = await uploadProductImage(selectedImage);
             }
 
-            const product = {
-                id: editingId || (
-                    crypto.randomUUID
-                        ? crypto.randomUUID()
-                        : String(Date.now())
-                ),
+            const productData = {
 
-                name: document.getElementById("productName").value.trim(),
-                nameHa: document.getElementById("productNameHa").value.trim(),
-                price: Number(document.getElementById("productPrice").value),
-                oldPrice: Number(document.getElementById("productOldPrice").value) || 0,
-                category: document.getElementById("productCategory").value,
-                stock: Number(document.getElementById("productStock").value) || 0,
-                description: document.getElementById("productDescription").value.trim(),
-                descriptionHa: document.getElementById("productDescriptionHa").value.trim(),
-                image: image,
-                available: document.getElementById("productAvailable").checked
+                name: name,
+
+                name_ha: nameHa,
+
+                slug: slugify(name) + "-" + Date.now(),
+
+                description: description,
+
+                description_ha: descriptionHa,
+
+                price: price,
+
+                previous_price: oldPrice,
+
+                category_id: categoryId,
+
+                stock_quantity: stock,
+
+                image_url: imageUrl,
+
+                is_available: available,
+
+                status: available ? "active" : "inactive"
+
             };
 
+            let result;
+
             if (editingId) {
-                products = products.map(item =>
-                    item.id === editingId ? product : item
-                );
+
+                result = await supabase
+                    .from("products")
+                    .update(productData)
+                    .eq("id", editingId);
+
             } else {
-                products.unshift(product);
+
+                result = await supabase
+                    .from("products")
+                    .insert(productData);
+
             }
 
-            if (saveProducts()) {
-                renderProducts();
-                closeModal();
-            }
+            if (result.error) throw result.error;
+
+            alert("Product saved successfully!");
+
+            closeModal();
+
+            await loadProducts();
 
         } catch (error) {
-            alert("There was a problem processing the product image. Please try another image.");
+
+            console.error(error);
+
+            alert("Error saving product: " + error.message);
+
         } finally {
+
             submitButton.disabled = false;
             submitButton.textContent = "Save Product";
+
         }
+
     });
 
-    tableBody.addEventListener("click", event => {
+    tableBody.addEventListener("click", async event => {
+
         const editButton = event.target.closest("[data-edit]");
         const deleteButton = event.target.closest("[data-delete]");
 
         if (editButton) {
-            const product = products.find(item =>
-                item.id === editButton.dataset.edit
+
+            const product = products.find(
+                p => p.id === editButton.dataset.edit
             );
 
             if (product) openModal(product);
         }
 
         if (deleteButton) {
-            const confirmed = confirm("Are you sure you want to delete this product?");
+
+            const confirmed = confirm(
+                "Are you sure you want to delete this product?"
+            );
 
             if (!confirmed) return;
 
-            products = products.filter(item =>
-                item.id !== deleteButton.dataset.delete
-            );
+            try {
 
-            if (saveProducts()) renderProducts();
+                const { error } = await supabase
+                    .from("products")
+                    .delete()
+                    .eq("id", deleteButton.dataset.delete);
+
+                if (error) throw error;
+
+                alert("Product deleted successfully!");
+
+                await loadProducts();
+
+            } catch (error) {
+
+                alert("Delete failed: " + error.message);
+
+            }
         }
+
     });
 
-    document.getElementById("searchInput").addEventListener("input", renderProducts);
-    document.getElementById("categoryFilter").addEventListener("change", renderProducts);
+    document.getElementById("searchInput")
+        .addEventListener("input", renderProducts);
 
-    document.getElementById("menuToggle").addEventListener("click", () => {
-        sidebar.classList.toggle("open");
-        overlay.classList.toggle("show");
-    });
+    document.getElementById("categoryFilter")
+        .addEventListener("change", renderProducts);
+
+    document.getElementById("menuToggle")
+        .addEventListener("click", () => {
+
+            sidebar.classList.toggle("open");
+            overlay.classList.toggle("show");
+
+        });
 
     overlay.addEventListener("click", () => {
+
         sidebar.classList.remove("open");
         overlay.classList.remove("show");
+
     });
 
-    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
 
-    loadProducts();
-    renderProducts();
+    async function initialize() {
+
+        try {
+
+            const allowed = await checkAdminAccess();
+
+            if (!allowed) return;
+
+            await loadCategories();
+
+            await loadProducts();
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert("Unable to load products: " + error.message);
+
+        }
+
+    }
+
+    initialize();
 
 })();
 
