@@ -1,251 +1,160 @@
-/* =========================================
-   SOFTINA NATURAL VENTURES
-   CHECKOUT + SUPABASE ORDER SUBMISSION
-========================================= */
+import { supabase } from "../supabase/client.js";
 
-"use strict";
+(function () {
+    "use strict";
 
-const whatsappNumber = "2347036270880";
-const cartStorageKey = "softinaCart";
+    const CART_KEY = "softina_ventures_cart";
 
-function getCart() {
-    try {
-        const cart = JSON.parse(localStorage.getItem(cartStorageKey) || "[]");
-        return Array.isArray(cart) ? cart : [];
-    } catch (error) {
-        console.error("Unable to read cart:", error);
-        return [];
+    const form = document.getElementById("checkoutForm");
+    const message = document.getElementById("checkoutMessage");
+    const submitButton = document.getElementById("placeOrderButton");
+
+    function getCart() {
+        try {
+            const cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+
+            if (!Array.isArray(cart)) return [];
+
+            return cart.filter(item =>
+                item &&
+                item.id &&
+                Number.isInteger(Number(item.quantity)) &&
+                Number(item.quantity) > 0
+            );
+        } catch {
+            return [];
+        }
     }
-}
 
-function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, character => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    }[character]));
-}
+    function showMessage(text, type) {
+        if (!message) return;
 
-function updateCartCount() {
-    const totalQuantity = getCart().reduce(
-        (total, item) => total + Math.max(0, Number(item.quantity || 0)),
-        0
-    );
+        message.textContent = text;
+        message.className = "form-status " + type;
+    }
 
-    document.querySelectorAll("#cartCount").forEach(element => {
-        element.textContent = totalQuantity;
+    function setLoading(loading) {
+        if (!submitButton) return;
+
+        submitButton.disabled = loading;
+        submitButton.textContent = loading ? "Submitting Order..." : "Place Order";
+    }
+
+    function getField(id) {
+        const field = document.getElementById(id);
+        return field ? field.value.trim() : "";
+    }
+
+    if (!form) return;
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const cart = getCart();
+
+        if (cart.length === 0) {
+            showMessage("Your cart is empty. Please add products first.", "error");
+            return;
+        }
+
+        const customer = {
+            name: getField("customerName"),
+            email: getField("customerEmail"),
+            phone: getField("customerPhone"),
+            state: getField("customerState"),
+            address: getField("customerAddress"),
+            city: getField("customerCity"),
+            note: getField("orderNote"),
+            payment: getField("paymentMethod")
+        };
+
+        if (
+            !customer.name ||
+            !customer.phone ||
+            !customer.state ||
+            !customer.address ||
+            !customer.city ||
+            !customer.payment
+        ) {
+            showMessage("Please complete all required fields.", "error");
+            return;
+        }
+
+        const items = cart.map(item => ({
+            product_id: String(item.id),
+            quantity: Number(item.quantity)
+        }));
+
+        const orderData = {
+            p_customer_name: customer.name,
+            p_customer_email: customer.email,
+            p_customer_phone: customer.phone,
+            p_customer_state: customer.state,
+            p_customer_city: customer.city,
+            p_customer_address: customer.address,
+            p_order_note: customer.note,
+            p_payment_method: customer.payment,
+            p_items: items
+        };
+
+        setLoading(true);
+        showMessage("Submitting your order. Please wait...", "info");
+
+        try {
+            const { data, error } = await supabase.rpc(
+                "submit_softina_order",
+                orderData
+            );
+
+            if (error) {
+                console.error("Softina order error:", error);
+                throw new Error(error.message || "Order submission failed.");
+            }
+
+            if (!data || data.success !== true) {
+                throw new Error("The order could not be confirmed.");
+            }
+
+            localStorage.removeItem(CART_KEY);
+
+            form.reset();
+
+            showMessage(
+                "Order submitted successfully! Your Order Number is: " +
+                data.order_number +
+                ". Total: ₦" +
+                Number(data.total_amount).toLocaleString("en-NG"),
+                "success"
+            );
+
+            document.dispatchEvent(new Event("softina:cart-updated"));
+
+            const cartItems = document.getElementById("checkoutItems");
+            const subtotal = document.getElementById("checkoutSubtotal");
+            const total = document.getElementById("checkoutTotal");
+
+            if (cartItems) {
+                cartItems.innerHTML = "<p>Your order has been submitted.</p>";
+            }
+
+            if (subtotal) subtotal.textContent = "₦0";
+            if (total) total.textContent = "₦0";
+
+            if (submitButton) {
+                submitButton.textContent = "Order Submitted";
+                submitButton.disabled = true;
+            }
+
+        } catch (error) {
+            console.error(error);
+
+            showMessage(
+                error.message || "Something went wrong. Please try again.",
+                "error"
+            );
+
+            setLoading(false);
+        }
     });
-}
 
-function displayCheckout() {
-    const container = document.getElementById("checkoutItems");
-    const totalItems = document.getElementById("totalItems");
-    if (!container) return;
-
-    const cart = getCart();
-
-    if (cart.length === 0) {
-        container.innerHTML = `
-            <div class="empty-checkout">
-                <i class="fa-solid fa-cart-shopping"></i>
-                <h3>Your Order is Empty</h3>
-                <p>Please select a product before proceeding.</p>
-                <a href="products.html">
-                    <i class="fa-solid fa-store"></i>
-                    Browse Products
-                </a>
-            </div>
-        `;
-        if (totalItems) totalItems.textContent = "0";
-        updateCartCount();
-        return;
-    }
-
-    let totalQuantity = 0;
-    container.innerHTML = cart.map(item => {
-        const quantity = Math.max(0, Number(item.quantity || 0));
-        totalQuantity += quantity;
-
-        return `
-            <div class="checkout-item">
-                <img src="${escapeHTML(item.image || "images/products/product-1.jpg")}"
-                     alt="${escapeHTML(item.name || "Product")}">
-                <div class="checkout-item-info">
-                    <h3>${escapeHTML(item.name || "Product")}</h3>
-                    <p>${escapeHTML(item.category || "")}</p>
-                    <strong>Quantity: ${quantity}</strong>
-                </div>
-            </div>
-        `;
-    }).join("");
-
-    if (totalItems) totalItems.textContent = totalQuantity;
-    updateCartCount();
-}
-
-function showCheckoutError(message) {
-    alert(message);
-}
-
-function getFieldValue(id) {
-    const field = document.getElementById(id);
-    return field ? field.value.trim() : "";
-}
-
-function buildWhatsAppMessage(customer, deliveryMethod, notes, order) {
-    const itemLines = (order.items || []).map((item, index) => {
-        const lineTotal = Number(item.line_total || 0).toLocaleString("en-NG");
-        const unitPrice = Number(item.unit_price || 0).toLocaleString("en-NG");
-
-        return [
-            `${index + 1}. ${item.product_name}`,
-            `Quantity: ${item.quantity}`,
-            `Unit Price: ₦${unitPrice}`,
-            `Line Total: ₦${lineTotal}`
-        ].join("\n");
-    }).join("\n\n");
-
-    const total = Number(order.total || 0).toLocaleString("en-NG");
-
-    return [
-        "Hello Softina Natural Ventures,",
-        "",
-        "NEW PRODUCT ORDER",
-        `Order Number: ${order.order_number}`,
-        "",
-        "CUSTOMER INFORMATION",
-        `Name: ${customer.full_name}`,
-        `Phone: ${customer.phone}`,
-        customer.email ? `Email: ${customer.email}` : "",
-        `State: ${customer.state}`,
-        `LGA: ${customer.lga}`,
-        `Delivery Address: ${customer.address}`,
-        `Delivery Method: ${deliveryMethod}`,
-        "",
-        "ORDER DETAILS",
-        itemLines,
-        "",
-        `Order Total: ₦${total}`,
-        "Delivery Fee: To be confirmed",
-        "",
-        notes ? `CUSTOMER NOTES\n${notes}\n` : "",
-        "Please confirm this order and provide delivery arrangements.",
-        "Thank you."
-    ].filter(Boolean).join("\n");
-}
-
-async function submitCheckout(event) {
-    event.preventDefault();
-
-    const cart = getCart();
-    if (cart.length === 0) {
-        showCheckoutError("Your order is empty. Please select a product first.");
-        return;
-    }
-
-    const customer = {
-        full_name: getFieldValue("customerName"),
-        phone: getFieldValue("phone"),
-        state: getFieldValue("state"),
-        lga: getFieldValue("lga"),
-        address: getFieldValue("address"),
-        email: getFieldValue("email") || null
-    };
-
-    const deliveryMethod = getFieldValue("deliveryMethod");
-    const notes = getFieldValue("notes");
-
-    if (!customer.full_name || !customer.phone || !customer.state ||
-        !customer.lga || !customer.address || !deliveryMethod) {
-        showCheckoutError("Please complete all required customer information.");
-        return;
-    }
-
-    const items = cart.map(item => ({
-        id: item.id,
-        quantity: Number(item.quantity || 0)
-    }));
-
-    if (items.some(item => !item.id || !Number.isInteger(item.quantity) ||
-        item.quantity < 1 || item.quantity > 99)) {
-        showCheckoutError("Your cart contains an invalid item or quantity. Please review your cart.");
-        return;
-    }
-
-    const supabase = window.softinaSupabase;
-    if (!supabase || typeof supabase.rpc !== "function") {
-        showCheckoutError("The order service is not connected. Please refresh the page and try again.");
-        return;
-    }
-
-    const submitButton = checkoutForm.querySelector('button[type="submit"]');
-    const originalButtonHTML = submitButton ? submitButton.innerHTML : "";
-
-    if (submitButton) {
-        submitButton.disabled = true;
-        submitButton.textContent = "Saving Order...";
-    }
-
-    // Open a temporary tab immediately to avoid browser popup blocking after the database request.
-    const whatsappWindow = window.open("about:blank", "_blank");
-
-    try {
-        const { data, error } = await supabase.rpc("submit_softina_order", {
-            p_customer: customer,
-            p_items: items,
-            p_delivery_method: deliveryMethod,
-            p_customer_note: notes || null
-        });
-
-        if (error) throw error;
-        if (!data || data.success !== true || !data.order_number) {
-            throw new Error("The order could not be confirmed by the order service.");
-        }
-
-        const message = buildWhatsAppMessage(customer, deliveryMethod, notes, data);
-        const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-
-        if (whatsappWindow && !whatsappWindow.closed) {
-            whatsappWindow.location.href = whatsappURL;
-        } else {
-            window.location.href = whatsappURL;
-        }
-
-        // Keep the cart intact so the customer can still review it after submitting.
-    } catch (error) {
-        console.error("Order submission failed:", error);
-
-        if (whatsappWindow && !whatsappWindow.closed) {
-            whatsappWindow.close();
-        }
-
-        let message = error && error.message ? error.message : "Unable to save your order.";
-        if (message.includes("price has not yet been entered")) {
-            message += "\n\nPlease contact Softina or choose another item whose price is available.";
-        } else if (message.includes("currently unavailable")) {
-            message += "\n\nPlease remove that item from your cart or contact Softina.";
-        }
-
-        showCheckoutError(`Order not saved.\n\n${message}`);
-    } finally {
-        if (submitButton) {
-            submitButton.disabled = false;
-            submitButton.innerHTML = originalButtonHTML;
-        }
-    }
-}
-
-const checkoutForm = document.getElementById("checkoutForm");
-if (checkoutForm) {
-    checkoutForm.addEventListener("submit", submitCheckout);
-}
-
-const yearElement = document.getElementById("year");
-if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-}
-
-updateCartCount();
-displayCheckout();
+})();

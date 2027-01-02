@@ -1,109 +1,97 @@
-
 (function () {
     "use strict";
 
     const CART_KEY = "softina_ventures_cart";
 
-    // CART TRANSLATIONS
-    const CART_TEXT = {
+    const TEXT = {
         en: {
-            emptyTitle: "Your cart is empty",
-            emptyDescription: "You have not added any products to your cart yet.",
+            empty: "Your cart is empty",
+            description: "You have not added any products to your cart yet.",
             explore: "Explore Products",
+            remove: "Remove",
             decrease: "Decrease quantity",
             increase: "Increase quantity",
-            remove: "Remove",
-            browse: "Browse products",
-            emptyCheckout: "Your cart is empty.",
-            checkedMessage: "Your details have been checked in this browser. Order submission will be enabled after the secure backend is connected.",
-            emptyMessage: "Your cart is empty. Please add a product first.",
-            storageError: "Your cart could not be saved. Please check your browser storage.",
-            invalidProduct: "This product information is invalid.",
-            quantityError: "The requested quantity is invalid."
+            summary: "Order Summary",
+            items: "Total Items",
+            subtotal: "Subtotal",
+            total: "Total",
+            checkout: "Proceed to Checkout",
+            continue: "Continue Shopping"
         },
         ha: {
-            emptyTitle: "Kwandon sayayya babu komai",
-            emptyDescription: "Ba ka saka wani kaya a cikin kwandon sayayyarka ba tukuna.",
+            empty: "Kwandon sayayya babu komai",
+            description: "Ba ka saka wani kaya a cikin kwandon sayayyarka ba tukuna.",
             explore: "Duba Kayayyaki",
+            remove: "Cire",
             decrease: "Rage adadin kaya",
             increase: "Ƙara adadin kaya",
-            remove: "Cire",
-            browse: "Duba kayayyaki",
-            emptyCheckout: "Kwandon sayayya babu komai.",
-            checkedMessage: "An duba bayananka a wannan browser. Za a kunna aika oda bayan haɗa ingantaccen tsarin backend.",
-            emptyMessage: "Kwandon sayayya babu komai. Da fatan za ka fara saka kaya.",
-            storageError: "Ba a iya adana kwandon sayayyarka ba. Duba ajiyar browser ɗinka.",
-            invalidProduct: "Bayanan wannan kaya ba su inganta ba.",
-            quantityError: "Adadin kayan da aka nema bai inganta ba."
+            summary: "Takaitaccen Oda",
+            items: "Jimillar Kaya",
+            subtotal: "Jimilla",
+            total: "Jimillar Kuɗi",
+            checkout: "Ci gaba zuwa Biyan Kuɗi",
+            continue: "Ci gaba da Sayayya"
         }
     };
 
-    function getLanguage() {
-        try {
-            const language = localStorage.getItem("softina_language");
-            return CART_TEXT[language] ? language : "en";
-        } catch (error) {
-            return "en";
-        }
+    function language() {
+        return localStorage.getItem("softina_language") === "ha" ? "ha" : "en";
     }
 
-    function translate(key) {
-        const language = getLanguage();
-        return CART_TEXT[language][key] || CART_TEXT.en[key] || key;
+    function t(key) {
+        return TEXT[language()][key] || TEXT.en[key] || key;
     }
 
-    // GET CART
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, function (char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[char];
+        });
+    }
+
     function getCart() {
         try {
-            const storedCart = JSON.parse(localStorage.getItem(CART_KEY));
+            const cart = JSON.parse(localStorage.getItem(CART_KEY));
+            if (!Array.isArray(cart)) return [];
 
-            if (!Array.isArray(storedCart)) {
-                return [];
-            }
-
-            return storedCart
-                .filter(function (item) {
-                    return (
-                        item &&
-                        item.id !== undefined &&
-                        item.id !== null &&
-                        String(item.id).trim() !== "" &&
-                        typeof item.name === "string" &&
-                        Number.isFinite(Number(item.price)) &&
-                        Number(item.price) >= 0 &&
-                        Number.isInteger(Number(item.quantity)) &&
-                        Number(item.quantity) > 0
-                    );
-                })
-                .map(function (item) {
-                    return {
-                        id: String(item.id),
-                        name: String(item.name),
-                        price: Number(item.price),
-                        image: typeof item.image === "string" ? item.image : "",
-                        quantity: Number(item.quantity)
-                    };
-                });
-
+            return cart.filter(item =>
+                item &&
+                item.id !== undefined &&
+                typeof item.name === "string" &&
+                Number.isFinite(Number(item.price)) &&
+                Number(item.price) >= 0 &&
+                Number.isInteger(Number(item.quantity)) &&
+                Number(item.quantity) > 0
+            ).map(item => ({
+                id: String(item.id),
+                name: item.name,
+                price: Number(item.price),
+                image: typeof item.image === "string" ? item.image : "",
+                quantity: Number(item.quantity)
+            }));
         } catch (error) {
+            console.error("Cart loading error:", error);
             return [];
         }
     }
 
-    // SAVE CART
     function saveCart(cart) {
         try {
             localStorage.setItem(CART_KEY, JSON.stringify(cart));
             updateCartCount();
             return true;
         } catch (error) {
-            console.error("Softina cart storage error:", error);
+            console.error("Cart saving error:", error);
             return false;
         }
     }
 
-    // FORMAT MONEY
-    function formatMoney(amount) {
+    function money(amount) {
         return new Intl.NumberFormat("en-NG", {
             style: "currency",
             currency: "NGN",
@@ -111,425 +99,279 @@
         }).format(Number(amount) || 0);
     }
 
-    // CART CALCULATIONS
-    function cartQuantity(cart) {
-        return cart.reduce(function (total, item) {
-            return total + Number(item.quantity || 0);
-        }, 0);
+    function totalQuantity(cart) {
+        return cart.reduce((sum, item) => sum + item.quantity, 0);
     }
 
-    function cartSubtotal(cart) {
-        return cart.reduce(function (total, item) {
-            return total + (Number(item.price) * Number(item.quantity));
-        }, 0);
+    function subtotal(cart) {
+        return cart.reduce((sum, item) =>
+            sum + item.price * item.quantity, 0
+        );
     }
 
-    // ESCAPE HTML
-    function escapeHTML(value) {
-        return String(value).replace(/[&<>"']/g, function (character) {
-            return {
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#039;"
-            }[character];
-        });
-    }
-
-    // VALIDATE IMAGE URL
-    function safeImageURL(value) {
-        if (typeof value !== "string" || !value.trim()) {
-            return "";
-        }
+    function safeImage(value) {
+        if (!value) return "";
 
         try {
             const url = new URL(value, window.location.href);
-
-            if (url.protocol !== "http:" && url.protocol !== "https:") {
-                return "";
-            }
-
-            return url.href;
-        } catch (error) {
+            return ["http:", "https:"].includes(url.protocol)
+                ? url.href
+                : "";
+        } catch {
             return "";
         }
     }
 
-    // UPDATE CART COUNT
     function updateCartCount() {
-        const count = cartQuantity(getCart());
+        const count = totalQuantity(getCart());
 
-        document.querySelectorAll(".cart-count").forEach(function (element) {
-            element.textContent = count;
+        document.querySelectorAll(".cart-count, #cartCount").forEach(el => {
+            el.textContent = count;
         });
     }
 
-    // ADD PRODUCT TO CART
+    // ADD PRODUCT
     window.addToCart = function (product) {
-
         if (
             !product ||
             product.id === undefined ||
-            product.id === null ||
-            String(product.id).trim() === "" ||
-            typeof product.name !== "string" ||
-            !product.name.trim() ||
+            !product.name ||
             !Number.isFinite(Number(product.price)) ||
             Number(product.price) < 0
         ) {
-            alert(translate("invalidProduct"));
+            alert("Invalid product information.");
             return false;
         }
 
         const cart = getCart();
-
-        const existing = cart.find(function (item) {
-            return String(item.id) === String(product.id);
-        });
+        const existing = cart.find(item => item.id === String(product.id));
 
         if (existing) {
-            if (!Number.isSafeInteger(existing.quantity + 1)) {
-                alert(translate("quantityError"));
-                return false;
-            }
-
-            existing.quantity += 1;
-
+            existing.quantity++;
         } else {
             cart.push({
                 id: String(product.id),
-                name: product.name.trim(),
+                name: String(product.name),
                 price: Number(product.price),
-                image: typeof product.image === "string" ? product.image : "",
+                image: product.image || product.image_url || "",
                 quantity: 1
             });
         }
 
-        const saved = saveCart(cart);
-
-        if (saved) {
-            renderCart();
-            renderCheckout();
-        } else {
-            alert(translate("storageError"));
+        if (!saveCart(cart)) {
+            alert("Unable to save your cart.");
+            return false;
         }
 
-        return saved;
+        renderCart();
+        renderCheckout();
+        return true;
     };
 
     // REMOVE PRODUCT
-    window.removeFromCart = function (productId) {
+    window.removeFromCart = function (id) {
+        const cart = getCart().filter(item => item.id !== String(id));
 
-        const updatedCart = getCart().filter(function (item) {
-            return String(item.id) !== String(productId);
-        });
-
-        if (!saveCart(updatedCart)) {
-            alert(translate("storageError"));
-            return false;
-        }
-
+        saveCart(cart);
         renderCart();
         renderCheckout();
-
-        return true;
     };
 
-    // CHANGE PRODUCT QUANTITY
-    window.changeCartQuantity = function (productId, change) {
-
-        const quantityChange = Number(change);
-
-        if (!Number.isInteger(quantityChange) || quantityChange === 0) {
-            return false;
-        }
-
+    // CHANGE QUANTITY
+    window.changeCartQuantity = function (id, change) {
         const cart = getCart();
+        const item = cart.find(product => product.id === String(id));
 
-        const item = cart.find(function (product) {
-            return String(product.id) === String(productId);
-        });
+        if (!item) return;
 
-        if (!item) return false;
+        item.quantity += Number(change);
 
-        const newQuantity = item.quantity + quantityChange;
+        const updated = cart.filter(product => product.quantity > 0);
 
-        if (!Number.isSafeInteger(newQuantity)) {
-            alert(translate("quantityError"));
-            return false;
-        }
-
-        item.quantity = newQuantity;
-
-        const updatedCart = cart.filter(function (product) {
-            return product.quantity > 0;
-        });
-
-        if (!saveCart(updatedCart)) {
-            alert(translate("storageError"));
-            return false;
-        }
-
+        saveCart(updated);
         renderCart();
         renderCheckout();
-
-        return true;
     };
 
-    // RENDER CART PAGE
+    // OLD CART FUNCTION COMPATIBILITY
+    window.displayCart = renderCart;
+    window.getTotalQuantity = function () {
+        return totalQuantity(getCart());
+    };
+    window.increaseQuantity = function (id) {
+        changeCartQuantity(id, 1);
+    };
+    window.decreaseQuantity = function (id) {
+        changeCartQuantity(id, -1);
+    };
+    window.removeItem = removeFromCart;
+
+    // DISPLAY CART
     function renderCart() {
-
-        const container = document.getElementById("cartItems");
-
-        if (!container) return;
-
-        const cart = getCart();
-
-        if (cart.length === 0) {
-
-            container.innerHTML = `
-                <div class="empty-cart">
-                    <h3>${escapeHTML(translate("emptyTitle"))}</h3>
-                    <p>${escapeHTML(translate("emptyDescription"))}</p>
-                    <a href="products.html" class="btn btn-primary">
-                        ${escapeHTML(translate("explore"))}
-                    </a>
-                </div>
-            `;
-
-        } else {
-
-            container.innerHTML = cart.map(function (item) {
-
-                const imageURL = safeImageURL(item.image);
-
-                return `
-                    <article class="cart-item">
-
-                        <div class="cart-item-image">
-                            ${
-                                imageURL
-                                    ? `<img src="${escapeHTML(imageURL)}" alt="${escapeHTML(item.name)}" loading="lazy">`
-                                    : `<div class="cart-image-placeholder">Softina</div>`
-                            }
-                        </div>
-
-                        <div class="cart-item-details">
-
-                            <h3>${escapeHTML(item.name)}</h3>
-
-                            <strong>${formatMoney(item.price)}</strong>
-
-                            <div class="quantity-control">
-
-                                <button
-                                    type="button"
-                                    data-cart-action="decrease"
-                                    data-id="${escapeHTML(item.id)}"
-                                    aria-label="${escapeHTML(translate("decrease"))}">
-                                    −
-                                </button>
-
-                                <span>${item.quantity}</span>
-
-                                <button
-                                    type="button"
-                                    data-cart-action="increase"
-                                    data-id="${escapeHTML(item.id)}"
-                                    aria-label="${escapeHTML(translate("increase"))}">
-                                    +
-                                </button>
-
-                            </div>
-
-                            <button
-                                type="button"
-                                class="remove-cart-item"
-                                data-cart-action="remove"
-                                data-id="${escapeHTML(item.id)}">
-                                ${escapeHTML(translate("remove"))}
-                            </button>
-
-                        </div>
-
-                        <div class="cart-item-total">
-                            ${formatMoney(item.price * item.quantity)}
-                        </div>
-
-                    </article>
-                `;
-
-            }).join("");
-
-        }
-
-        const subtotal = cartSubtotal(cart);
-
-        const subtotalElement = document.getElementById("cartSubtotal");
-        const totalElement = document.getElementById("cartTotal");
-        const checkoutButton = document.getElementById("checkoutButton");
-
-        if (subtotalElement) {
-            subtotalElement.textContent = formatMoney(subtotal);
-        }
-
-        if (totalElement) {
-            totalElement.textContent = formatMoney(subtotal);
-        }
-
-        if (checkoutButton) {
-            checkoutButton.style.pointerEvents = cart.length ? "auto" : "none";
-            checkoutButton.style.opacity = cart.length ? "1" : "0.5";
-            checkoutButton.setAttribute("aria-disabled", String(cart.length === 0));
-        }
-    }
-
-    // RENDER CHECKOUT SUMMARY
-    function renderCheckout() {
-
-        const container = document.getElementById("checkoutItems");
+        const container =
+            document.getElementById("cartContainer") ||
+            document.getElementById("cartItems");
 
         if (!container) return;
 
         const cart = getCart();
 
         if (!cart.length) {
-
             container.innerHTML = `
-                <p>
-                    ${escapeHTML(translate("emptyCheckout"))}
-                    <a href="products.html">${escapeHTML(translate("browse"))}</a>.
-                </p>
+                <div class="empty-cart">
+                    <h3>${escapeHTML(t("empty"))}</h3>
+                    <p>${escapeHTML(t("description"))}</p>
+                    <a href="products.html" class="btn btn-primary">
+                        ${escapeHTML(t("explore"))}
+                    </a>
+                </div>
             `;
-
-        } else {
-
-            container.innerHTML = cart.map(function (item) {
-
-                return `
-                    <div class="checkout-item">
-
-                        <span>
-                            ${escapeHTML(item.name)} × ${item.quantity}
-                        </span>
-
-                        <strong>
-                            ${formatMoney(item.price * item.quantity)}
-                        </strong>
-
-                    </div>
-                `;
-
-            }).join("");
-
-        }
-
-        const subtotal = cartSubtotal(cart);
-
-        const subtotalElement = document.getElementById("checkoutSubtotal");
-        const totalElement = document.getElementById("checkoutTotal");
-
-        if (subtotalElement) {
-            subtotalElement.textContent = formatMoney(subtotal);
-        }
-
-        if (totalElement) {
-            totalElement.textContent = formatMoney(subtotal);
-        }
-    }
-
-    // CART BUTTON ACTIONS
-    document.addEventListener("click", function (event) {
-
-        const target = event.target;
-
-        if (!target || typeof target.closest !== "function") return;
-
-        const button = target.closest("[data-cart-action]");
-
-        if (!button) return;
-
-        const action = button.dataset.cartAction;
-        const id = button.dataset.id;
-
-        if (action === "increase") {
-            changeCartQuantity(id, 1);
-        }
-
-        if (action === "decrease") {
-            changeCartQuantity(id, -1);
-        }
-
-        if (action === "remove") {
-            removeFromCart(id);
-        }
-    });
-
-    // CHECKOUT FORM
-    function setupCheckoutForm() {
-
-        const checkoutForm = document.getElementById("checkoutForm");
-
-        if (!checkoutForm || checkoutForm.dataset.cartHandlerReady === "true") {
+            updateCartCount();
             return;
         }
 
-        checkoutForm.dataset.cartHandlerReady = "true";
+        const itemsHTML = cart.map(item => {
+            const image = safeImage(item.image);
 
-        checkoutForm.addEventListener("submit", function (event) {
+            return `
+                <article class="cart-item">
+                    <div class="cart-item-image">
+                        ${
+                            image
+                            ? `<img src="${escapeHTML(image)}"
+                                alt="${escapeHTML(item.name)}">`
+                            : `<div class="cart-image-placeholder">Softina</div>`
+                        }
+                    </div>
 
-            event.preventDefault();
+                    <div class="cart-item-details">
+                        <h3>${escapeHTML(item.name)}</h3>
+                        <strong>${money(item.price)}</strong>
 
-            const cart = getCart();
+                        <div class="quantity-control">
+                            <button type="button"
+                                data-cart-action="decrease"
+                                data-id="${escapeHTML(item.id)}"
+                                aria-label="${escapeHTML(t("decrease"))}">−</button>
 
-            const message = document.getElementById("checkoutMessage");
+                            <span>${item.quantity}</span>
 
-            if (!cart.length) {
+                            <button type="button"
+                                data-cart-action="increase"
+                                data-id="${escapeHTML(item.id)}"
+                                aria-label="${escapeHTML(t("increase"))}">+</button>
+                        </div>
 
-                if (message) {
-                    message.textContent = translate("emptyMessage");
-                }
+                        <button type="button"
+                            class="remove-cart-item"
+                            data-cart-action="remove"
+                            data-id="${escapeHTML(item.id)}">
+                            ${escapeHTML(t("remove"))}
+                        </button>
+                    </div>
 
-                return;
-            }
+                    <div class="cart-item-total">
+                        ${money(item.price * item.quantity)}
+                    </div>
+                </article>
+            `;
+        }).join("");
 
-            if (!checkoutForm.reportValidity()) {
-                return;
-            }
+        const total = subtotal(cart);
 
-            if (message) {
-                message.textContent = translate("checkedMessage");
-            }
+        container.innerHTML = `
+            <div class="cart-items">
+                ${itemsHTML}
+            </div>
 
-            // REAL ORDER SUBMISSION WILL BE CONNECTED
-            // WHEN THE SUPABASE BACKEND IS READY.
-        });
+            <div class="cart-summary">
+                <h3>${escapeHTML(t("summary"))}</h3>
+
+                <p>
+                    ${escapeHTML(t("items"))}:
+                    <strong>${totalQuantity(cart)}</strong>
+                </p>
+
+                <p>
+                    ${escapeHTML(t("subtotal"))}:
+                    <strong>${money(total)}</strong>
+                </p>
+
+                <hr>
+
+                <h3>
+                    ${escapeHTML(t("total"))}:
+                    ${money(total)}
+                </h3>
+
+                <a href="checkout.html" class="checkout-button">
+                    ${escapeHTML(t("checkout"))}
+                </a>
+
+                <a href="products.html" class="continue-shopping">
+                    ${escapeHTML(t("continue"))}
+                </a>
+            </div>
+        `;
+
+        updateCartCount();
     }
 
-    // INITIALIZE CART
+    // CHECKOUT SUMMARY
+    function renderCheckout() {
+        const container = document.getElementById("checkoutItems");
+        if (!container) return;
+
+        const cart = getCart();
+
+        if (!cart.length) {
+            container.innerHTML = `<p>${escapeHTML(t("empty"))}</p>`;
+        } else {
+            container.innerHTML = cart.map(item => `
+                <div class="checkout-item">
+                    <span>
+                        ${escapeHTML(item.name)} × ${item.quantity}
+                    </span>
+                    <strong>${money(item.price * item.quantity)}</strong>
+                </div>
+            `).join("");
+        }
+
+        const total = subtotal(cart);
+
+        const sub = document.getElementById("checkoutSubtotal");
+        const grand = document.getElementById("checkoutTotal");
+
+        if (sub) sub.textContent = money(total);
+        if (grand) grand.textContent = money(total);
+    }
+
+    // CART BUTTONS
+    document.addEventListener("click", function (event) {
+        const button = event.target.closest("[data-cart-action]");
+        if (!button) return;
+
+        const id = button.dataset.id;
+        const action = button.dataset.cartAction;
+
+        if (action === "increase") changeCartQuantity(id, 1);
+        if (action === "decrease") changeCartQuantity(id, -1);
+        if (action === "remove") removeFromCart(id);
+    });
+
+    // INITIALIZE
     document.addEventListener("DOMContentLoaded", function () {
-
         updateCartCount();
-
         renderCart();
-
         renderCheckout();
-
-        setupCheckoutForm();
     });
 
-    // UPDATE DYNAMIC CONTENT WHEN LANGUAGE CHANGES
     document.addEventListener("softinaLanguageChanged", function () {
-
         updateCartCount();
-
         renderCart();
-
         renderCheckout();
     });
 
-    // INITIAL CART COUNT
     updateCartCount();
 
 })();
